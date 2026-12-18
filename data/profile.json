@@ -1,0 +1,266 @@
+{
+  "profile": {
+    "name": "Krish Hitendra Mistry",
+    "title": "AI/ML Developer & Full-Stack Engineer",
+    "brand": "krish.dev",
+    "location": "Mumbai, India",
+    "availability": "Open to graduate engineering opportunities"
+  },
+  "education": {
+    "institution": "St. Francis Institute of Technology",
+    "degree": "B.E. Information Technology",
+    "startYear": 2023,
+    "graduationYear": 2027,
+    "cgpa": 9.2
+  },
+  "experience": [
+    {
+      "company": "OVA × ORELSE",
+      "role": "AI/ML Developer Intern",
+      "start": "2026-07-20",
+      "end": "2026-10-19",
+      "status": "completed"
+    },
+    {
+      "company": "FlyRank AI",
+      "role": "Machine Learning Intern",
+      "start": "2026-07-01",
+      "end": "2026-09-03",
+      "status": "completed"
+    },
+    {
+      "company": "FlyRank AI",
+      "role": "AI Fluency",
+      "start": "2026-07-01",
+      "end": "2026-09-13",
+      "status": "completed"
+    },
+    {
+      "company": "InAmigos Foundation",
+      "role": "Web Development Intern",
+      "start": "2026-06-03",
+      "end": "2026-06-18",
+      "status": "completed"
+    }
+  ],
+  "projects": [
+    {
+      "name": "ImpactGlobe",
+      "status": "completed",
+      "description": "Real-time geopolitical and financial intelligence dashboard with a 3D globe.",
+      "technologies": [
+        "Next.js",
+        "TypeScript"
+      ]
+    },
+    {
+      "name": "TransitOps",
+      "status": "completed",
+      "description": "Enterprise fleet & logistics command center.",
+      "technologies": [
+        "React 19",
+        "TypeScript",
+        "Firebase",
+        "Tailwind"
+      ]
+    },
+    {
+      "name": "CrowdPulse",
+      "status": "completed",
+      "description": "Real-time Crowd Analysis Dashboard.",
+      "technologies": [
+        "Python",
+        "Flask",
+        "YOLOv8",
+        "PyTorch",
+        "CUDA",
+        "Hugging Face Spaces"
+      ]
+    },
+    {
+      "name": "AyurWell",
+      "status": "completed",
+      "description": "Educational wellness and Dosha assessment prototype.",
+      "technologies": [
+        "Vite",
+        "React",
+        "Django REST",
+        "Tailwind",
+        "LLMs"
+      ]
+    },
+    {
+      "name": "ChessAnalyzer",
+      "status": "completed",
+      "description": "Browser-based Stockfish engine.",
+      "technologies": [
+        "Next.js 15",
+        "TypeScript",
+        "Stockfish WASM",
+        "Web Workers"
+      ]
+    },
+    {
+      "name": "HeritageGuide",
+      "status": "completed",
+      "description": "Interactive map with routing.",
+      "technologies": [
+        "Django 5",
+        "Leaflet",
+        "Firebase",
+        "Redis",
+        "OpenRouteService APIs"
+      ]
+    },
+    {
+      "name": "EduCycle",
+      "status": "completed",
+      "description": "Verified peer-to-peer marketplace for students.",
+      "technologies": [
+        "Django REST",
+        "React.js",
+        "Stripe",
+        "Redis",
+        "WebSockets"
+      ]
+    },
+    {
+      "name": "WatchParty",
+      "status": "completed",
+      "description": "Real-time synchronized video streaming.",
+      "technologies": [
+        "WebRTC",
+        "Socket.IO",
+        "Node.js"
+      ]
+    },
+    {
+      "name": "Nexus Financial",
+      "status": "completed",
+      "description": "High-performance fintech dashboard.",
+      "technologies": [
+        "Java 22",
+        "MySQL 8",
+        "JDBC"
+      ]
+    },
+    {
+      "name": "HemiSphere",
+      "status": "completed",
+      "description": "Community safety and incident reporting mobile application.",
+      "technologies": [
+        "Flutter",
+        "Firebase"
+      ]
+    },
+    {
+      "name": "Symphonix",
+      "status": "in-development",
+      "description": "Intelligent GPU inference scheduling and governance stack.",
+      "technologies": [
+        "Python",
+        "FastAPI",
+        "React"
+      ]
+    }
+  ],
+  "skills": {
+    "Frontend": [
+      "React 19",
+      "Next.js 15",
+      "Vite",
+      "Tailwind",
+      "HTML",
+      "CSS",
+      "TypeScript",
+      "JavaScript"
+    ],
+    "Backend": [
+      "Node.js",
+      "Django 5",
+      "Django REST",
+      "Flask",
+      "Java 22",
+      "Spring Boot",
+      "Python",
+      "FastAPI"
+    ],
+    "AI/ML": [
+      "TensorFlow",
+      "PyTorch",
+      "CUDA 12.1",
+      "YOLOv8",
+      "MobileNetV3",
+      "LLMs",
+      "Machine Learning",
+      "AI Integrations"
+    ],
+    "Databases": [
+      "Firebase",
+      "Firestore",
+      "Redis",
+      "MySQL 8",
+      "MongoDB",
+      "NoSQL",
+      "DuckDB",
+      "SQLite"
+    ],
+    "Mobile": [
+      "Flutter"
+    ],
+    "Tools": [
+      "WebRTC",
+      "Socket.IO",
+      "Leaflet",
+      "Stripe",
+      "Docker",
+      "Git",
+      "GitHub",
+      "Vercel"
+    ]
+  },
+  "leadership": [
+    {
+      "role": "Google Student Ambassador",
+      "start": "2026-05",
+      "end": "2026-12"
+    },
+    {
+      "role": "Head of NSS",
+      "start": "2025-03",
+      "end": "2026-05"
+    }
+  ],
+  "contact": {
+    "email": "mistrykrish2005@gmail.com",
+    "github": "https://github.com/KrishMistry18",
+    "linkedin": "https://www.linkedin.com/in/krish-mistry/",
+    "portfolio": "https://portfolio-eta-pied-17.vercel.app/"
+  },
+  "achievements": [
+    "Google Student Ambassador (Semester 1)",
+    "India College Chess Championship Autumn 2026 (Chess.com)",
+    "OVA & ORELSE AI/ML Internship Completion",
+    "Colloquium 25 - 2nd Prize",
+    "Head of NSS - SFIT",
+    "NSS Volunteer - SFIT",
+    "AI Agent Builder Workshop",
+    "Machine Learning Mastery (GDG)",
+    "Machine Learning Mastery (MSIT)",
+    "Claude 101",
+    "AI Capabilities & Limitations",
+    "NoSQL & MongoDB (GDG)",
+    "NoSQL & MongoDB (MSIT)",
+    "Web Auth Intensive (GDG)",
+    "Web Auth Intensive (MSIT)",
+    "NoviTech Data Analytics",
+    "AI Fluency for Students",
+    "AI Fluency Framework & Foundation",
+    "AI Fluency for Small Businesses",
+    "Google Cloud GEN AI",
+    "Introduction to Claude Cowork",
+    "BotCampusAI Certificate",
+    "Devtown Participation",
+    "Prayas Certificate"
+  ]
+}
