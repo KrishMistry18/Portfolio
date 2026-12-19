@@ -3,11 +3,13 @@ import type {
   ContactInfo,
   EducationInfo,
   ExperienceEntry,
+  ExperienceProgramGroup,
   JourneyMilestone,
   LeadershipEntry,
   ProfileData,
   ProfileIdentity,
   ProjectEntry,
+  SkillCategoryCatalog,
   SkillsTaxonomy,
 } from '../types/profile';
 
@@ -58,6 +60,17 @@ const ARCHITECTURE_STATUSES = new Set([
   'in-development',
   'planned',
 ]);
+
+const WORK_MODES = new Set(['Remote', 'On-site', 'Hybrid']);
+const SKILL_CLASSIFICATIONS = new Set(['verified', 'foundational']);
+const SKILL_KINDS = new Set(['technology', 'capability']);
+const SKILL_EVIDENCE_LEVELS = new Set([
+  'completed-project',
+  'in-development-prototype',
+  'internship',
+  'coursework-foundational',
+]);
+const PERCENTAGE_RATING_RE = /(?:^|\s)\d{1,3}%/;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -200,17 +213,30 @@ function validateExperience(raw: unknown, issues: string[]): ExperienceEntry[] {
     issues.push('experience must be an array');
     return [];
   }
+  const seenIds = new Set<string>();
   raw.forEach((entry, idx) => {
     const p = `experience[${idx}]`;
     if (!isRecord(entry)) {
       issues.push(`${p} must be an object`);
       return;
     }
+    if (assertNonEmptyString(entry.id, `${p}.id`, issues)) {
+      if (seenIds.has(entry.id)) {
+        issues.push(`${p}.id ("${entry.id}") is duplicated`);
+      }
+      seenIds.add(entry.id);
+    }
     assertNonEmptyString(entry.company, `${p}.company`, issues);
+    assertOptionalString(entry.organizationFull, `${p}.organizationFull`, issues);
     assertNonEmptyString(entry.role, `${p}.role`, issues);
     if (entry.programType !== 'internship' && entry.programType !== 'training') {
       issues.push(`${p}.programType must be "internship" or "training"`);
     }
+    if (entry.mode !== undefined && (typeof entry.mode !== 'string' || !WORK_MODES.has(entry.mode))) {
+      issues.push(`${p}.mode must be Remote, On-site, or Hybrid`);
+    }
+    assertOptionalString(entry.durationLabel, `${p}.durationLabel`, issues);
+    assertOptionalString(entry.trackGroupId, `${p}.trackGroupId`, issues);
     if (assertNonEmptyString(entry.start, `${p}.start`, issues) && !isIsoDateOrMonth(entry.start)) {
       issues.push(`${p}.start must match YYYY-MM or YYYY-MM-DD`);
     }
@@ -224,11 +250,90 @@ function validateExperience(raw: unknown, issues: string[]): ExperienceEntry[] {
       issues.push(`${p}.status must be "completed" or "active"`);
     }
     assertOptionalString(entry.logoPath, `${p}.logoPath`, issues);
+    assertOptionalString(entry.logoOptimizedPath, `${p}.logoOptimizedPath`, issues);
+    if (entry.verifiedCourseCount !== undefined && (typeof entry.verifiedCourseCount !== 'number' || entry.verifiedCourseCount < 0)) {
+      issues.push(`${p}.verifiedCourseCount must be a non-negative number`);
+    }
+    assertOptionalString(entry.capstoneTitle, `${p}.capstoneTitle`, issues);
     assertNonEmptyString(entry.summary, `${p}.summary`, issues);
     assertStringArray(entry.highlights, `${p}.highlights`, issues);
+    if (entry.capabilities !== undefined) {
+      assertStringArray(entry.capabilities, `${p}.capabilities`, issues);
+    }
     assertStringArray(entry.technologies, `${p}.technologies`, issues);
+    assertOptionalString(entry.documentStatusNote, `${p}.documentStatusNote`, issues);
   });
   return raw as unknown as ExperienceEntry[];
+}
+
+function validateExperiencePrograms(
+  raw: unknown,
+  validExperienceIds: Set<string>,
+  issues: string[]
+): ExperienceProgramGroup[] {
+  if (raw === undefined) return [];
+  if (!Array.isArray(raw)) {
+    issues.push('experiencePrograms must be an array');
+    return [];
+  }
+  const seenIds = new Set<string>();
+  raw.forEach((group, idx) => {
+    const gp = `experiencePrograms[${idx}]`;
+    if (!isRecord(group)) {
+      issues.push(`${gp} must be an object`);
+      return;
+    }
+    if (assertNonEmptyString(group.id, `${gp}.id`, issues)) {
+      if (seenIds.has(group.id)) issues.push(`${gp}.id ("${group.id}") is duplicated`);
+      seenIds.add(group.id);
+    }
+    assertNonEmptyString(group.organization, `${gp}.organization`, issues);
+    assertNonEmptyString(group.title, `${gp}.title`, issues);
+    if (assertNonEmptyString(group.periodStart, `${gp}.periodStart`, issues) && !isIsoDateOrMonth(group.periodStart)) {
+      issues.push(`${gp}.periodStart must match YYYY-MM or YYYY-MM-DD`);
+    }
+    if (assertNonEmptyString(group.periodEnd, `${gp}.periodEnd`, issues) && !isIsoDateOrMonth(group.periodEnd)) {
+      issues.push(`${gp}.periodEnd must match YYYY-MM or YYYY-MM-DD`);
+    }
+    if (assertStringArray(group.memberExperienceIds, `${gp}.memberExperienceIds`, issues)) {
+      group.memberExperienceIds.forEach((expId) => {
+        if (!validExperienceIds.has(expId)) {
+          issues.push(`${gp}.memberExperienceIds references unknown experience id "${expId}"`);
+        }
+      });
+    }
+    if (!Array.isArray(group.sharedMetrics) || group.sharedMetrics.length === 0) {
+      issues.push(`${gp}.sharedMetrics must be a non-empty array`);
+    } else {
+      group.sharedMetrics.forEach((m, mi) => {
+        const mp = `${gp}.sharedMetrics[${mi}]`;
+        if (!isRecord(m)) {
+          issues.push(`${mp} must be an object`);
+          return;
+        }
+        assertNonEmptyString(m.value, `${mp}.value`, issues);
+        assertNonEmptyString(m.label, `${mp}.label`, issues);
+        assertNonEmptyString(m.detail, `${mp}.detail`, issues);
+      });
+    }
+    if (!Array.isArray(group.trackAttributions)) {
+      issues.push(`${gp}.trackAttributions must be an array`);
+    } else {
+      group.trackAttributions.forEach((attr, ai) => {
+        const ap = `${gp}.trackAttributions[${ai}]`;
+        if (!isRecord(attr)) {
+          issues.push(`${ap} must be an object`);
+          return;
+        }
+        if (assertNonEmptyString(attr.experienceId, `${ap}.experienceId`, issues) && !validExperienceIds.has(attr.experienceId)) {
+          issues.push(`${ap}.experienceId references unknown experience id "${attr.experienceId}"`);
+        }
+        assertNonEmptyString(attr.label, `${ap}.label`, issues);
+        assertNonEmptyString(attr.value, `${ap}.value`, issues);
+      });
+    }
+  });
+  return raw as unknown as ExperienceProgramGroup[];
 }
 
 function validateCaseStudy(raw: unknown, path: string, issues: string[]): void {
@@ -392,10 +497,110 @@ function validateSkills(raw: unknown, issues: string[]): SkillsTaxonomy {
     issues.push('skills must be an object');
     return {};
   }
+  const seenSkills = new Set<string>();
   for (const [category, list] of Object.entries(raw)) {
-    assertStringArray(list, `skills.${category}`, issues);
+    if (assertStringArray(list, `skills.${category}`, issues)) {
+      list.forEach((skill, idx) => {
+        if (PERCENTAGE_RATING_RE.test(skill)) {
+          issues.push(`skills.${category}[${idx}] ("${skill}") must not contain percentage proficiency ratings`);
+        }
+        const key = skill.trim().toLowerCase();
+        if (seenSkills.has(key)) {
+          issues.push(`skills.${category}[${idx}] ("${skill}") duplicates an existing skill`);
+        }
+        seenSkills.add(key);
+      });
+    }
   }
   return raw as unknown as SkillsTaxonomy;
+}
+
+function validateSkillCatalog(
+  raw: unknown,
+  validProjectSlugs: Set<string>,
+  validExperienceIds: Set<string>,
+  issues: string[]
+): SkillCategoryCatalog[] {
+  if (raw === undefined) return [];
+  if (!Array.isArray(raw)) {
+    issues.push('skillCatalog must be an array');
+    return [];
+  }
+  const seenCatIds = new Set<string>();
+  const seenItemIds = new Set<string>();
+  const seenItemNames = new Set<string>();
+  raw.forEach((cat, ci) => {
+    const cp = `skillCatalog[${ci}]`;
+    if (!isRecord(cat)) {
+      issues.push(`${cp} must be an object`);
+      return;
+    }
+    if (assertNonEmptyString(cat.id, `${cp}.id`, issues)) {
+      if (seenCatIds.has(cat.id)) issues.push(`${cp}.id ("${cat.id}") is duplicated`);
+      seenCatIds.add(cat.id);
+    }
+    assertNonEmptyString(cat.title, `${cp}.title`, issues);
+    assertNonEmptyString(cat.capabilitySummary, `${cp}.capabilitySummary`, issues);
+    if (!Array.isArray(cat.items) || cat.items.length === 0) {
+      issues.push(`${cp}.items must be a non-empty array`);
+      return;
+    }
+    cat.items.forEach((item, ii) => {
+      const ip = `${cp}.items[${ii}]`;
+      if (!isRecord(item)) {
+        issues.push(`${ip} must be an object`);
+        return;
+      }
+      if (assertNonEmptyString(item.id, `${ip}.id`, issues)) {
+        if (seenItemIds.has(item.id)) issues.push(`${ip}.id ("${item.id}") is duplicated`);
+        seenItemIds.add(item.id);
+      }
+      if (assertNonEmptyString(item.name, `${ip}.name`, issues)) {
+        if (PERCENTAGE_RATING_RE.test(item.name)) {
+          issues.push(`${ip}.name ("${item.name}") must not include proficiency percentages`);
+        }
+        const normName = item.name.trim().toLowerCase();
+        if (seenItemNames.has(normName)) issues.push(`${ip}.name ("${item.name}") is duplicated`);
+        seenItemNames.add(normName);
+      }
+      if (typeof item.classification !== 'string' || !SKILL_CLASSIFICATIONS.has(item.classification)) {
+        issues.push(`${ip}.classification must be "verified" or "foundational"`);
+      }
+      if (typeof item.kind !== 'string' || !SKILL_KINDS.has(item.kind)) {
+        issues.push(`${ip}.kind must be "technology" or "capability"`);
+      }
+      if (assertStringArray(item.evidenceTypes, `${ip}.evidenceTypes`, issues)) {
+        if (item.evidenceTypes.length === 0) issues.push(`${ip}.evidenceTypes must be non-empty`);
+        item.evidenceTypes.forEach((ev) => {
+          if (!SKILL_EVIDENCE_LEVELS.has(ev)) {
+            issues.push(`${ip}.evidenceTypes contains invalid level "${ev}"`);
+          }
+        });
+      }
+      if (assertStringArray(item.projectSlugs, `${ip}.projectSlugs`, issues)) {
+        item.projectSlugs.forEach((slug) => {
+          if (!validProjectSlugs.has(slug)) {
+            issues.push(`${ip}.projectSlugs references unknown project slug "${slug}"`);
+          }
+        });
+      }
+      if (item.labReference !== undefined && typeof item.labReference !== 'boolean') {
+        issues.push(`${ip}.labReference must be a boolean when provided`);
+      }
+      if (assertStringArray(item.experienceIds, `${ip}.experienceIds`, issues)) {
+        item.experienceIds.forEach((expId) => {
+          if (!validExperienceIds.has(expId)) {
+            issues.push(`${ip}.experienceIds references unknown experience id "${expId}"`);
+          }
+        });
+      }
+      if (assertStringArray(item.aliases, `${ip}.aliases`, issues) && item.aliases.length === 0) {
+        issues.push(`${ip}.aliases must be non-empty`);
+      }
+      assertOptionalString(item.evidenceNote, `${ip}.evidenceNote`, issues);
+    });
+  });
+  return raw as unknown as SkillCategoryCatalog[];
 }
 
 function validateLeadership(raw: unknown, issues: string[]): LeadershipEntry[] {
@@ -497,9 +702,13 @@ export function validateProfile(raw: unknown): ProfileData {
   validateProfileIdentity(raw.profile, issues);
   validateEducation(raw.education, issues);
   validateAbout(raw.about, issues);
-  validateExperience(raw.experience, issues);
-  validateProjects(raw.projects, issues);
+  const experience = validateExperience(raw.experience, issues);
+  const validExpIds = new Set(experience.map((e) => e.id).filter(Boolean));
+  validateExperiencePrograms(raw.experiencePrograms, validExpIds, issues);
+  const projects = validateProjects(raw.projects, issues);
+  const validProjectSlugs = new Set(projects.map((p) => p.slug).filter(Boolean));
   validateSkills(raw.skills, issues);
+  validateSkillCatalog(raw.skillCatalog, validProjectSlugs, validExpIds, issues);
   validateLeadership(raw.leadership, issues);
   validateJourney(raw.journey, issues);
   validateContact(raw.contact, issues);

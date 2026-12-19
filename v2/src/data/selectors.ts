@@ -1,4 +1,12 @@
-import type { ProfileData, ProjectCategory, ProjectEntry } from '../types/profile';
+import type {
+  ExperienceEntry,
+  ExperienceProgramGroup,
+  ProfileData,
+  ProjectCategory,
+  ProjectEntry,
+  SkillCategoryCatalog,
+  SkillCatalogItem,
+} from '../types/profile';
 
 export const PROJECT_CATEGORY_OPTIONS: readonly {
   id: 'all' | ProjectCategory;
@@ -79,6 +87,100 @@ export function getCompletedProjectCount(data: ProfileData): number {
 
 export function getInDevelopmentProjectCount(data: ProfileData): number {
   return data.projects.filter((project) => project.status === 'in-development').length;
+}
+
+export function getSortedExperience(data: ProfileData): ExperienceEntry[] {
+  return [...data.experience].sort((a, b) => {
+    if (b.end !== a.end) return b.end.localeCompare(a.end);
+    if (b.start !== a.start) return b.start.localeCompare(a.start);
+    return a.id.localeCompare(b.id);
+  });
+}
+
+export function getExperienceSummaryStats(data: ProfileData) {
+  const entries = getSortedExperience(data);
+  return {
+    completedInternships: entries.filter(
+      (item) => item.status === 'completed' && item.programType === 'internship'
+    ).length,
+    completedTrainings: entries.filter(
+      (item) => item.status === 'completed' && item.programType === 'training'
+    ).length,
+    remoteCount: entries.filter((item) => item.mode === 'Remote').length,
+    totalEntries: entries.length,
+  };
+}
+
+export function getExperiencePrograms(data: ProfileData): ExperienceProgramGroup[] {
+  return data.experiencePrograms ?? [];
+}
+
+export function normalizeSkillToken(token: string): string {
+  return token.trim().toLowerCase().replace(/\s+/g, ' ');
+}
+
+export function skillMatchesToken(
+  aliases: readonly string[],
+  candidateToken: string
+): boolean {
+  const normalizedCandidate = normalizeSkillToken(candidateToken);
+  return aliases.some((alias) => normalizeSkillToken(alias) === normalizedCandidate);
+}
+
+export function getSkillCatalogCategories(
+  data: ProfileData
+): SkillCategoryCatalog[] {
+  return data.skillCatalog ?? [];
+}
+
+export interface ResolvedSkillEvidence {
+  projects: ProjectEntry[];
+  hasLab: boolean;
+  experiences: ExperienceEntry[];
+}
+
+export function resolveSkillItemEvidence(
+  item: SkillCatalogItem,
+  data: ProfileData
+): ResolvedSkillEvidence {
+  const projects = item.projectSlugs
+    .map((slug) => getProjectBySlug(slug, data))
+    .filter((proj): proj is ProjectEntry => Boolean(proj));
+  const experiences = item.experienceIds
+    .map((id) => data.experience.find((exp) => exp.id === id))
+    .filter((exp): exp is ExperienceEntry => Boolean(exp));
+  return {
+    projects,
+    hasLab: Boolean(item.labReference),
+    experiences,
+  };
+}
+
+export function resolveCategoryEvidenceSummary(
+  category: SkillCategoryCatalog,
+  data: ProfileData
+): ResolvedSkillEvidence {
+  const projectMap = new Map<string, ProjectEntry>();
+  const expMap = new Map<string, ExperienceEntry>();
+  let hasLab = false;
+
+  for (const item of category.items) {
+    if (item.labReference) hasLab = true;
+    for (const slug of item.projectSlugs) {
+      const proj = getProjectBySlug(slug, data);
+      if (proj) projectMap.set(proj.slug, proj);
+    }
+    for (const expId of item.experienceIds) {
+      const exp = data.experience.find((e) => e.id === expId);
+      if (exp) expMap.set(exp.id, exp);
+    }
+  }
+
+  return {
+    projects: Array.from(projectMap.values()),
+    hasLab,
+    experiences: Array.from(expMap.values()),
+  };
 }
 
 export function getHeroStats(data: ProfileData) {

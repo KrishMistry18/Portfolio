@@ -1,11 +1,18 @@
 import rawPublicProfile from './public-profile.generated.json' with { type: 'json' };
 import { validateProfile } from '../schemas/profileSchema';
-import type { ProfileData, ProjectCategory, ProjectEntry } from '../types/profile';
+import type {
+  ProfileData,
+  ProjectCategory,
+  ProjectEntry,
+  SkillCategoryCatalog,
+  SkillCatalogItem,
+} from '../types/profile';
 import * as selectors from './selectors';
 
 export const profileData: ProfileData = validateProfile(rawPublicProfile);
 
 export { PROJECT_CATEGORY_OPTIONS } from './selectors';
+export { normalizeSkillToken, skillMatchesToken } from './selectors';
 
 export function getFeaturedProjects(
   data: ProfileData = profileData
@@ -70,6 +77,36 @@ export function getInDevelopmentProjectCount(
 
 export function getHeroStats(data: ProfileData = profileData) {
   return selectors.getHeroStats(data);
+}
+
+export function getSortedExperience(data: ProfileData = profileData) {
+  return selectors.getSortedExperience(data);
+}
+
+export function getExperienceSummaryStats(data: ProfileData = profileData) {
+  return selectors.getExperienceSummaryStats(data);
+}
+
+export function getExperiencePrograms(data: ProfileData = profileData) {
+  return selectors.getExperiencePrograms(data);
+}
+
+export function getSkillCatalogCategories(data: ProfileData = profileData) {
+  return selectors.getSkillCatalogCategories(data);
+}
+
+export function resolveSkillItemEvidence(
+  item: SkillCatalogItem,
+  data: ProfileData = profileData
+) {
+  return selectors.resolveSkillItemEvidence(item, data);
+}
+
+export function resolveCategoryEvidenceSummary(
+  category: SkillCategoryCatalog,
+  data: ProfileData = profileData
+) {
+  return selectors.resolveCategoryEvidenceSummary(category, data);
 }
 
 export function buildSeoMetadata(

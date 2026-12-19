@@ -62,17 +62,59 @@ export interface AboutInfo {
   pillars: AboutPillar[];
 }
 
+export type WorkMode = 'Remote' | 'On-site' | 'Hybrid';
+export type SkillClassification = 'verified' | 'foundational';
+export type SkillItemKind = 'technology' | 'capability';
+export type SkillEvidenceLevel =
+  | 'completed-project'
+  | 'in-development-prototype'
+  | 'internship'
+  | 'coursework-foundational';
+
 export interface ExperienceEntry {
+  id: string;
   company: string;
+  organizationFull?: string;
   role: string;
   programType: ExperienceProgramType;
+  mode?: WorkMode;
+  durationLabel?: string;
+  trackGroupId?: string;
   start: string;
   end: string;
   status: WorkStatus;
   logoPath?: string;
+  logoOptimizedPath?: string;
+  verifiedCourseCount?: number;
+  capstoneTitle?: string;
   summary: string;
   highlights: string[];
+  capabilities?: string[];
   technologies: string[];
+  documentStatusNote?: string;
+}
+
+export interface ExperienceProgramMetric {
+  value: string;
+  label: string;
+  detail: string;
+}
+
+export interface ExperienceTrackAttribution {
+  experienceId: string;
+  label: string;
+  value: string;
+}
+
+export interface ExperienceProgramGroup {
+  id: string;
+  organization: string;
+  title: string;
+  periodStart: string;
+  periodEnd: string;
+  memberExperienceIds: string[];
+  sharedMetrics: ExperienceProgramMetric[];
+  trackAttributions: ExperienceTrackAttribution[];
 }
 
 export interface LeadershipEntry {
@@ -162,6 +204,26 @@ export interface JourneyMilestone {
 
 export type SkillsTaxonomy = Record<string, string[]>;
 
+export interface SkillCatalogItem {
+  id: string;
+  name: string;
+  classification: SkillClassification;
+  kind: SkillItemKind;
+  evidenceTypes: SkillEvidenceLevel[];
+  projectSlugs: string[];
+  labReference?: boolean;
+  experienceIds: string[];
+  aliases: string[];
+  evidenceNote?: string;
+}
+
+export interface SkillCategoryCatalog {
+  id: string;
+  title: string;
+  capabilitySummary: string;
+  items: SkillCatalogItem[];
+}
+
 export interface ContactInfo {
   email: string;
   github: string;
@@ -174,8 +236,10 @@ export interface ProfileData {
   education: EducationInfo;
   about: AboutInfo;
   experience: ExperienceEntry[];
+  experiencePrograms?: ExperienceProgramGroup[];
   projects: ProjectEntry[];
   skills: SkillsTaxonomy;
+  skillCatalog?: SkillCategoryCatalog[];
   leadership: LeadershipEntry[];
   journey: JourneyMilestone[];
   contact: ContactInfo;

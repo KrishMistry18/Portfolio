@@ -9,7 +9,7 @@ import { ActivityBoundary } from '../sections/ActivityBoundary';
 import { ContactSection } from '../sections/ContactSection';
 import { CredentialsSummary } from '../sections/CredentialsSummary';
 import { CurrentFocusSection } from '../sections/CurrentFocusSection';
-import { ExperienceFoundation } from '../sections/ExperienceFoundation';
+import { ExperienceSection } from '../sections/ExperienceSection';
 import { HeroSection } from '../sections/HeroSection';
 import { InteractiveLabSection } from '../sections/InteractiveLabSection';
 import { JourneyTimeline } from '../sections/JourneyTimeline';
@@ -84,7 +84,7 @@ export function App() {
             invalidSlug={isInvalidSlug ? requestedSlug : null}
             onDismissInvalidRoute={() => closeCaseStudy()}
           />
-          <ExperienceFoundation />
+          <ExperienceSection />
           <SkillsSection />
           <InteractiveLabSection />
           <LeadershipSection />

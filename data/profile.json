@@ -33,7 +33,7 @@
         "id": "ai-systems",
         "title": "AI & Intelligent Systems",
         "eyebrow": "Applied ML & Infrastructure",
-        "summary": "Hands-on ML experimentation across search ranking (~79M rows in DuckDB), NLP pipelines, on-device MobileNetV3 classification, YOLOv8 computer vision, and GPU inference governance."
+        "summary": "Hands-on ML experimentation across search ranking and opportunity scoring, NLP workflows, on-device MobileNetV3 classification, YOLOv8 computer vision, and GPU inference governance."
       },
       {
         "id": "full-stack",
@@ -51,66 +51,134 @@
   },
   "experience": [
     {
+      "id": "ova-orelse-aiml",
       "company": "OVA × ORELSE",
+      "organizationFull": "Bharatiya Open Volunteer Association (OVA) in association with ORELSE Pvt. Ltd.",
       "role": "AI/ML Developer Intern",
       "programType": "internship",
+      "mode": "Remote",
+      "durationLabel": "3 months",
       "start": "2026-07-20",
       "end": "2026-10-19",
       "status": "completed",
       "logoPath": "assets/experience/ova.png",
-      "summary": "Completed the 3-month Career Development Internship Program on Artificial Intelligence and Machine Learning at Bharatiya Open Volunteer Association (OVA) with ORELSE Pvt. Ltd. as technology partner.",
+      "logoOptimizedPath": "assets/experience/ova.webp",
+      "summary": "Completed the 3-month Career Development Internship Program in Artificial Intelligence and Machine Learning under OVA with ORELSE Pvt. Ltd. as technology partner.",
       "highlights": [
-        "Supported data collection, preprocessing, and analysis for training and evaluation.",
-        "Designed and conducted experiments to test hypotheses and validate models.",
-        "Assisted in the development and implementation of AI, ML, and NLP algorithms."
+        "Supported AI/ML and NLP workflows across data collection, preprocessing, and dataset analysis.",
+        "Designed and conducted structured experiments to test hypotheses and validate candidate models.",
+        "Documented technical findings and model evaluations to assist engineering integration."
       ],
-      "technologies": ["Python", "Machine Learning", "NLP"]
+      "capabilities": ["Data Preparation", "Experimental Evaluation", "Model Validation"],
+      "technologies": ["Python", "LLMs & Prompt Engineering"],
+      "documentStatusNote": "Completed 3-month remote AI/ML internship track (Jul–Oct 2026)."
     },
     {
+      "id": "flyrank-ai-fluency",
       "company": "FlyRank AI",
-      "role": "Machine Learning Intern",
-      "programType": "internship",
-      "start": "2026-07-01",
-      "end": "2026-09-03",
-      "status": "completed",
-      "logoPath": "assets/experience/flyrank.png",
-      "summary": "Applied Search Intelligence: Google Search Ranking & Discoverability on anonymized FlyRank search data.",
-      "highlights": [
-        "Analyzed large datasets (~79M rows) using DuckDB and Hugging Face datasets.",
-        "Performed signal analysis for search ranking and discoverability.",
-        "Built and trained models focusing on readability and rule extraction."
-      ],
-      "technologies": ["Python", "DuckDB", "Hugging Face", "Machine Learning"]
-    },
-    {
-      "company": "FlyRank AI",
+      "organizationFull": "FlyRank AI — AI Fluency Track",
       "role": "AI Fluency",
       "programType": "training",
+      "mode": "Remote",
+      "trackGroupId": "flyrank-ai-program",
       "start": "2026-07-01",
       "end": "2026-09-13",
       "status": "completed",
       "logoPath": "assets/experience/flyrank.png",
-      "summary": "Completed the FlyRank AI Fluency training track focused on practical LLM workflows and personal agent engineering.",
+      "logoOptimizedPath": "assets/experience/flyrank.webp",
+      "verifiedCourseCount": 6,
+      "summary": "Completed the structured FlyRank AI Fluency training program centered on LLM workflows, prompt validation, and verified Anthropic Academy coursework.",
       "highlights": [
-        "Developed fluency in interacting with large language models and building AI-driven solutions.",
-        "Completed structured training on generative AI capabilities and prompt validation."
+        "Completed 6 verified Anthropic Academy courses recorded under the FlyRank AI Fluency curriculum.",
+        "Practiced structured LLM interactions, prompt validation, and applied assistant prototyping."
       ],
-      "technologies": ["Generative AI", "LLMs", "Prompt Engineering"]
+      "capabilities": ["Prompt Engineering", "Structured AI Workflows"],
+      "technologies": ["LLMs & Prompt Engineering"],
+      "documentStatusNote": "Completed AI Fluency track and 6 Anthropic Academy courses (Jul–Sep 2026)."
     },
     {
+      "id": "flyrank-ml-intern",
+      "company": "FlyRank AI",
+      "organizationFull": "FlyRank AI — Machine Learning Specialization",
+      "role": "Machine Learning Intern",
+      "programType": "internship",
+      "mode": "Remote",
+      "trackGroupId": "flyrank-ai-program",
+      "start": "2026-07-01",
+      "end": "2026-09-03",
+      "status": "completed",
+      "logoPath": "assets/experience/flyrank.png",
+      "logoOptimizedPath": "assets/experience/flyrank.webp",
+      "capstoneTitle": "Google Search Ranking & Discoverability Capstone",
+      "summary": "Applied machine learning track focused on search ranking analysis, content opportunity scoring, and an accepted track capstone.",
+      "highlights": [
+        "Used Python and Jupyter Notebooks to analyze search and content signals for opportunity prioritization.",
+        "Evaluated iterative scoring experiments for the Refresh / Content Opportunity Scoring workflow.",
+        "Completed the accepted 'Google Search Ranking & Discoverability Capstone' reviewed by the lead track mentor."
+      ],
+      "capabilities": ["Signal & Opportunity Scoring", "Data Wrangling", "Embeddings & Clustering"],
+      "technologies": ["Python", "Jupyter"],
+      "documentStatusNote": "Completed ML internship track with mentor-accepted search ranking capstone."
+    },
+    {
+      "id": "inamigos-web-intern",
       "company": "InAmigos Foundation",
+      "organizationFull": "InAmigos Foundation (IAF)",
       "role": "Web Development Intern",
       "programType": "internship",
+      "mode": "Remote",
       "start": "2026-06-03",
       "end": "2026-06-18",
       "status": "completed",
       "logoPath": "assets/experience/inamigos.png",
-      "summary": "Built and maintained AI-integrated web features for a social impact platform.",
+      "logoOptimizedPath": "assets/experience/inamigos.webp",
+      "summary": "Developed and refined AI-integrated web features for a social-impact platform in collaboration with the remote engineering team.",
       "highlights": [
-        "Developed web features focused on performance and accessibility.",
-        "Shipped production-ready components with the engineering team."
+        "Built frontend and backend web features using Next.js, React, and Node.js.",
+        "Focused on application responsiveness, accessibility, and iterative code-review improvements."
       ],
-      "technologies": ["Web Development", "AI Integration"]
+      "capabilities": ["Social-Impact Web Engineering", "Accessibility"],
+      "technologies": ["Next.js", "React", "Node.js"],
+      "documentStatusNote": "Completed remote web development internship (3–18 June 2026)."
+    }
+  ],
+  "experiencePrograms": [
+    {
+      "id": "flyrank-ai-program",
+      "organization": "FlyRank AI",
+      "title": "FlyRank AI — Combined Program Outcomes",
+      "periodStart": "2026-07-01",
+      "periodEnd": "2026-09-13",
+      "memberExperienceIds": ["flyrank-ai-fluency", "flyrank-ml-intern"],
+      "sharedMetrics": [
+        {
+          "value": "36",
+          "label": "Practical Assignments",
+          "detail": "Curriculum spanning Data wrangling, Embeddings & clustering, Intent & opportunity modeling, and Insight to action."
+        },
+        {
+          "value": "183+",
+          "label": "Program Hours",
+          "detail": "Combined effort logged across practical assignments, capstone delivery, and coursework."
+        },
+        {
+          "value": "CEO Recommendation",
+          "label": "Track Endorsement",
+          "detail": "Issued upon program completion covering both the Machine Learning and AI Fluency tracks."
+        }
+      ],
+      "trackAttributions": [
+        {
+          "experienceId": "flyrank-ml-intern",
+          "label": "Machine Learning Capstone",
+          "value": "Google Search Ranking & Discoverability Capstone (Accepted)"
+        },
+        {
+          "experienceId": "flyrank-ai-fluency",
+          "label": "Anthropic Academy Track",
+          "value": "6 Anthropic Academy courses completed inside the program"
+        }
+      ]
     }
   ],
   "projects": [
@@ -531,13 +599,122 @@
     }
   ],
   "skills": {
-    "Frontend": ["React 19", "Next.js 15", "Vite", "Tailwind", "HTML", "CSS", "TypeScript", "JavaScript"],
-    "Backend": ["Node.js", "Django 5", "Django REST", "Flask", "Java 22", "Spring Boot", "Python", "FastAPI"],
-    "AI/ML": ["TensorFlow", "PyTorch", "CUDA 12.1", "YOLOv8", "MobileNetV3", "LLMs", "Machine Learning", "AI Integrations"],
-    "Databases": ["Firebase", "Firestore", "Redis", "MySQL 8", "MongoDB", "NoSQL", "DuckDB", "SQLite"],
-    "Mobile": ["Flutter"],
-    "Tools": ["WebRTC", "Socket.IO", "Leaflet", "Stripe", "Docker", "Git", "GitHub", "Vercel"]
+    "Programming Languages": ["Python", "TypeScript", "JavaScript", "Java", "Dart", "C", "C++", "SQL"],
+    "Frontend Engineering": ["React", "Next.js", "Vite", "Tailwind CSS", "HTML5 & CSS3"],
+    "Backend & API Development": ["FastAPI", "Django / Django REST", "Flask", "Node.js", "Express.js"],
+    "AI, Machine Learning & Computer Vision": ["TensorFlow / TFLite", "PyTorch", "YOLOv8", "MobileNetV3", "Gemini API", "LLMs & Prompt Engineering", "Pandas", "NumPy", "Matplotlib"],
+    "Databases & Data Engineering": ["SQLite", "MySQL", "Firebase / Firestore", "Redis", "PostgreSQL", "Supabase", "MongoDB"],
+    "Mobile Development": ["Flutter"],
+    "Interactive Graphics & Realtime Systems": ["Three.js", "WebGL", "Web Workers", "WebRTC", "Socket.IO", "Leaflet", "Recharts"],
+    "Developer Tools & Deployment": ["Git", "GitHub", "Docker", "Vercel", "Jupyter"]
   },
+  "skillCatalog": [
+    {
+      "id": "programming-languages",
+      "title": "Programming Languages",
+      "capabilitySummary": "Strongly typed application logic, backend services, data pipelines, and cross-platform clients.",
+      "items": [
+        { "id": "python", "name": "Python", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project", "in-development-prototype", "internship"], "projectSlugs": ["nightwatch", "hemisphere", "symphonix", "crowdpulse"], "experienceIds": ["ova-orelse-aiml", "flyrank-ml-intern"], "aliases": ["python"] },
+        { "id": "typescript", "name": "TypeScript", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project"], "projectSlugs": ["nightwatch", "impactglobe", "transitops", "chessanalyzer"], "labReference": true, "experienceIds": [], "aliases": ["typescript"] },
+        { "id": "javascript", "name": "JavaScript", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project", "internship"], "projectSlugs": ["watchparty", "educycle"], "experienceIds": ["inamigos-web-intern"], "aliases": ["javascript"] },
+        { "id": "java", "name": "Java", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project"], "projectSlugs": ["nexus-financial"], "experienceIds": [], "aliases": ["java", "java 22"] },
+        { "id": "dart", "name": "Dart", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project"], "projectSlugs": ["hemisphere"], "experienceIds": [], "aliases": ["dart"], "evidenceNote": "Verified in HemiSphere Flutter pubspec.yaml (SDK >=3.11.1) and lib/main.dart." },
+        { "id": "c-lang", "name": "C", "classification": "foundational", "kind": "technology", "evidenceTypes": ["coursework-foundational"], "projectSlugs": [], "experienceIds": [], "aliases": ["c"], "evidenceNote": "Academic & systems foundation reported in résumé coursework." },
+        { "id": "cpp", "name": "C++", "classification": "foundational", "kind": "technology", "evidenceTypes": ["coursework-foundational"], "projectSlugs": [], "experienceIds": [], "aliases": ["c++"], "evidenceNote": "Coursework & algorithm foundation reported in public résumé." },
+        { "id": "sql", "name": "SQL", "classification": "foundational", "kind": "technology", "evidenceTypes": ["coursework-foundational"], "projectSlugs": [], "experienceIds": [], "aliases": ["sql"], "evidenceNote": "Relational querying background used alongside SQLite & MySQL work (coursework and résumé)." }
+      ]
+    },
+    {
+      "id": "frontend-engineering",
+      "title": "Frontend Engineering",
+      "capabilitySummary": "Accessible React and Next.js interfaces, design tokens, and responsive state architecture.",
+      "items": [
+        { "id": "react", "name": "React", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project", "in-development-prototype", "internship"], "projectSlugs": ["nightwatch", "transitops", "ayurwell", "educycle", "symphonix"], "labReference": true, "experienceIds": ["inamigos-web-intern"], "aliases": ["react", "react 19", "react.js"] },
+        { "id": "nextjs", "name": "Next.js", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project", "internship"], "projectSlugs": ["impactglobe", "chessanalyzer"], "experienceIds": ["inamigos-web-intern"], "aliases": ["next.js", "next.js 15"] },
+        { "id": "vite", "name": "Vite", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project"], "projectSlugs": ["ayurwell"], "labReference": true, "experienceIds": [], "aliases": ["vite"] },
+        { "id": "tailwind-css", "name": "Tailwind CSS", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project"], "projectSlugs": ["nightwatch", "transitops", "ayurwell"], "experienceIds": [], "aliases": ["tailwind", "tailwind css", "tailwindcss"] },
+        { "id": "html-css", "name": "HTML5 & CSS3", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project", "internship"], "projectSlugs": ["transitops", "heritageguide"], "labReference": true, "experienceIds": ["inamigos-web-intern"], "aliases": ["html", "css", "html5", "html5 & css3"] }
+      ]
+    },
+    {
+      "id": "backend-api-development",
+      "title": "Backend & API Development",
+      "capabilitySummary": "Typed REST services, validation boundaries, authentication workflows, and signaling servers.",
+      "items": [
+        { "id": "fastapi", "name": "FastAPI", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project", "in-development-prototype"], "projectSlugs": ["nightwatch", "symphonix"], "experienceIds": [], "aliases": ["fastapi"] },
+        { "id": "django", "name": "Django / Django REST", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project"], "projectSlugs": ["heritageguide", "educycle", "ayurwell"], "experienceIds": [], "aliases": ["django", "django 5", "django rest", "django / django rest"] },
+        { "id": "flask", "name": "Flask", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project"], "projectSlugs": ["crowdpulse"], "experienceIds": [], "aliases": ["flask"] },
+        { "id": "nodejs", "name": "Node.js", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project", "internship"], "projectSlugs": ["watchparty"], "experienceIds": ["inamigos-web-intern"], "aliases": ["node.js"] },
+        { "id": "express", "name": "Express.js", "classification": "foundational", "kind": "technology", "evidenceTypes": ["coursework-foundational"], "projectSlugs": [], "experienceIds": [], "aliases": ["express.js"], "evidenceNote": "Listed in public résumé & legacy skills; not tied to a flagship portfolio repository." }
+      ]
+    },
+    {
+      "id": "ai-ml-cv",
+      "title": "AI, Machine Learning & Computer Vision",
+      "capabilitySummary": "Applied model integration, on-device inference, computer vision detection, and structured prompt workflows.",
+      "items": [
+        { "id": "tensorflow", "name": "TensorFlow / TFLite", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project"], "projectSlugs": ["hemisphere"], "experienceIds": [], "aliases": ["tensorflow", "tensorflow / tflite"] },
+        { "id": "pytorch", "name": "PyTorch", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project"], "projectSlugs": ["crowdpulse"], "experienceIds": [], "aliases": ["pytorch", "cuda", "cuda 12.1"] },
+        { "id": "yolov8", "name": "YOLOv8", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project"], "projectSlugs": ["crowdpulse"], "experienceIds": [], "aliases": ["yolov8"] },
+        { "id": "mobilenetv3", "name": "MobileNetV3", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project"], "projectSlugs": ["hemisphere"], "experienceIds": [], "aliases": ["mobilenetv3"] },
+        { "id": "gemini-api", "name": "Gemini API", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project"], "projectSlugs": ["impactglobe"], "experienceIds": [], "aliases": ["gemini ai", "gemini api"] },
+        { "id": "llms-prompting", "name": "Prompt Engineering & LLM Integration", "classification": "verified", "kind": "capability", "evidenceTypes": ["completed-project", "internship", "coursework-foundational"], "projectSlugs": ["ayurwell", "impactglobe"], "experienceIds": ["flyrank-ai-fluency", "ova-orelse-aiml"], "aliases": ["llms", "llms & prompt engineering", "prompt engineering & llm integration", "ai integrations"], "evidenceNote": "Applied LLM integration and structured prompt validation capability." },
+        { "id": "on-device-inference", "name": "On-Device Inference", "classification": "verified", "kind": "capability", "evidenceTypes": ["completed-project"], "projectSlugs": ["hemisphere"], "experienceIds": [], "aliases": ["on-device inference"], "evidenceNote": "Offline MobileNetV3 TFLite image classification inside HemiSphere." },
+        { "id": "pandas", "name": "Pandas", "classification": "foundational", "kind": "technology", "evidenceTypes": ["coursework-foundational"], "projectSlugs": [], "experienceIds": [], "aliases": ["pandas"], "evidenceNote": "Foundational tabular analysis tool reported in public résumé." },
+        { "id": "numpy", "name": "NumPy", "classification": "foundational", "kind": "technology", "evidenceTypes": ["coursework-foundational"], "projectSlugs": [], "experienceIds": [], "aliases": ["numpy"], "evidenceNote": "Foundational numerical array tool reported in public résumé." },
+        { "id": "matplotlib", "name": "Matplotlib", "classification": "foundational", "kind": "technology", "evidenceTypes": ["coursework-foundational"], "projectSlugs": [], "experienceIds": [], "aliases": ["matplotlib"], "evidenceNote": "Coursework & notebook plotting library." }
+      ]
+    },
+    {
+      "id": "databases-data-eng",
+      "title": "Databases & Data Engineering",
+      "capabilitySummary": "Deterministic WAL-mode SQLite ingestion, ACID transactional queries, caching, and cloud document sync.",
+      "items": [
+        { "id": "sqlite", "name": "SQLite", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project"], "projectSlugs": ["nightwatch"], "experienceIds": [], "aliases": ["sqlite"] },
+        { "id": "mysql", "name": "MySQL", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project"], "projectSlugs": ["nexus-financial"], "experienceIds": [], "aliases": ["mysql", "mysql 8"] },
+        { "id": "firebase", "name": "Firebase / Firestore", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project"], "projectSlugs": ["impactglobe", "hemisphere", "transitops", "heritageguide"], "experienceIds": [], "aliases": ["firebase", "firestore", "firebase / firestore"] },
+        { "id": "redis", "name": "Redis", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project"], "projectSlugs": ["heritageguide", "educycle"], "experienceIds": [], "aliases": ["redis"] },
+        { "id": "postgresql", "name": "PostgreSQL", "classification": "foundational", "kind": "technology", "evidenceTypes": ["coursework-foundational"], "projectSlugs": [], "experienceIds": [], "aliases": ["postgresql", "postgres"], "evidenceNote": "Relational database background reported in public résumé." },
+        { "id": "supabase", "name": "Supabase", "classification": "foundational", "kind": "technology", "evidenceTypes": ["coursework-foundational"], "projectSlugs": [], "experienceIds": [], "aliases": ["supabase"], "evidenceNote": "BaaS familiarity reported in public résumé." },
+        { "id": "mongodb", "name": "MongoDB", "classification": "foundational", "kind": "technology", "evidenceTypes": ["coursework-foundational"], "projectSlugs": [], "experienceIds": [], "aliases": ["mongodb", "nosql"], "evidenceNote": "NoSQL modeling supported by résumé and Devtown bootcamp certification." }
+      ]
+    },
+    {
+      "id": "mobile-development",
+      "title": "Mobile Development",
+      "capabilitySummary": "Cross-platform Flutter delivery combining local TFLite models with real-time map & SOS workflows.",
+      "items": [
+        { "id": "flutter", "name": "Flutter", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project"], "projectSlugs": ["hemisphere"], "experienceIds": [], "aliases": ["flutter"] },
+        { "id": "geolocation-mapping", "name": "Geolocation & Mobile Incident Mapping", "classification": "verified", "kind": "capability", "evidenceTypes": ["completed-project"], "projectSlugs": ["hemisphere"], "experienceIds": [], "aliases": ["geolocation"], "evidenceNote": "Live hazard pinning and SOS coordinates via flutter_map & geolocator." }
+      ]
+    },
+    {
+      "id": "interactive-graphics-realtime",
+      "title": "Interactive Graphics & Realtime Systems",
+      "capabilitySummary": "Demand-rendered WebGL scenes, background Web Workers, WebRTC signaling, and geospatial maps.",
+      "items": [
+        { "id": "threejs", "name": "Three.js", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project"], "projectSlugs": ["impactglobe"], "labReference": true, "experienceIds": [], "aliases": ["three.js"] },
+        { "id": "webgl", "name": "WebGL", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project"], "projectSlugs": ["impactglobe"], "labReference": true, "experienceIds": [], "aliases": ["webgl", "webgl 2"] },
+        { "id": "web-workers", "name": "Web Workers", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project"], "projectSlugs": ["chessanalyzer"], "labReference": true, "experienceIds": [], "aliases": ["web workers"] },
+        { "id": "webrtc", "name": "WebRTC", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project"], "projectSlugs": ["watchparty"], "experienceIds": [], "aliases": ["webrtc"] },
+        { "id": "socketio", "name": "Socket.IO", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project"], "projectSlugs": ["watchparty"], "experienceIds": [], "aliases": ["socket.io"] },
+        { "id": "leaflet", "name": "Leaflet", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project"], "projectSlugs": ["impactglobe", "heritageguide"], "experienceIds": [], "aliases": ["leaflet"] },
+        { "id": "recharts", "name": "Recharts", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project"], "projectSlugs": ["nightwatch", "ayurwell"], "experienceIds": [], "aliases": ["recharts"] }
+      ]
+    },
+    {
+      "id": "developer-tools-deployment",
+      "title": "Developer Tools & Deployment",
+      "capabilitySummary": "Reproducible packaging, Git workflows, notebook experimentation, and preview/cloud deployments.",
+      "items": [
+        { "id": "git", "name": "Git", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project", "internship"], "projectSlugs": ["nightwatch", "impactglobe"], "labReference": true, "experienceIds": ["inamigos-web-intern"], "aliases": ["git"] },
+        { "id": "github", "name": "GitHub", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project"], "projectSlugs": ["impactglobe", "transitops", "chessanalyzer", "heritageguide", "educycle", "watchparty", "nexus-financial"], "experienceIds": [], "aliases": ["github"] },
+        { "id": "docker", "name": "Docker", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project"], "projectSlugs": ["nightwatch"], "experienceIds": [], "aliases": ["docker"] },
+        { "id": "vercel", "name": "Vercel", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project"], "projectSlugs": ["impactglobe", "transitops", "ayurwell", "chessanalyzer", "heritageguide"], "labReference": true, "experienceIds": [], "aliases": ["vercel"] },
+        { "id": "jupyter", "name": "Jupyter", "classification": "verified", "kind": "technology", "evidenceTypes": ["internship"], "projectSlugs": [], "experienceIds": ["flyrank-ml-intern"], "aliases": ["jupyter", "jupyter notebook", "jupyter notebooks"] }
+      ]
+    }
+  ],
   "leadership": [
     {
       "role": "Google Student Ambassador",
@@ -639,7 +816,7 @@
       "status": "completed",
       "summary": "Completed 3 engineering internships: InAmigos Foundation (Jun 2026), FlyRank Machine Learning (Jul–Sep 2026), and OVA × ORELSE AI/ML (Jul–Oct 2026).",
       "highlights": [
-        "Built AI-integrated web features at InAmigos Foundation, analyzed ~79M search rows with DuckDB at FlyRank AI, and completed the 3-month AI/ML internship at OVA × ORELSE."
+        "Built AI-integrated web features at InAmigos Foundation, completed the FlyRank Machine Learning track with an accepted search ranking capstone, and completed the 3-month AI/ML internship at OVA × ORELSE."
       ],
       "tags": ["applied ML", "NLP", "full-stack"]
     },
@@ -650,9 +827,9 @@
       "organization": "FlyRank AI",
       "category": "training",
       "status": "completed",
-      "summary": "Completed the structured FlyRank AI Fluency training track alongside LLM and prompt-engineering coursework.",
+      "summary": "Completed the structured FlyRank AI Fluency training track covering 6 verified Anthropic Academy courses.",
       "highlights": [
-        "Practiced structured LLM workflows, prompt validation, and personal agent prototyping."
+        "Practiced structured LLM workflows, prompt validation, and assistant prototyping."
       ],
       "tags": ["LLM fluency", "prompt validation"]
     },

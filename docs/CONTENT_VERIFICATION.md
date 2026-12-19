@@ -48,11 +48,20 @@
 
 ## 3. Remaining Discrepancies & Cleanup Items
 
-1. **Unverified Metric Withheld:** `scripts/evaluation_results.json#L41` cites `"Precision@500 to 74.6% vs 74.0% baseline"` for FlyRank without supporting evidence in repo code/certs. Excluded from `data/profile.json` and `v2/`.
-2. **Legacy `data/krish-knowledge.json` Drift:** Still retains `"ImpactGlobe"` with `HemiSphere`'s description and `"krish-mistry"` LinkedIn slug so root `scripts/test_agent.py` stays intact until P2 cutover. In `v2/`, `v2/src/features/assistant/knowledgeAdapter.ts` and `v2/src/hooks/useDocumentMetadata.ts` derive strictly from `data/profile.json`.
-3. **App Count Calculation:** `index.html` hardcodes `8 production apps`, whereas `data/profile.json` tracks `11` completed projects (`NIGHTWATCH`, `ImpactGlobe`, `HemiSphere`, plus 8 shipped apps) and `1` `in-development` (`Symphonix`). V2 calculates counts dynamically via `getCompletedProjectCount()` and `getInDevelopmentProjectCount()`.
-4. **Résumé & Certificate Date Variances:** Original `Krish_Mistry_Resume.pdf` lists `OVA` as `Jul 2026 – present` and `GSA` as `May 2026 – Present` (written Oct 2026) and `flyrank-internship-offer-letter.pdf` states end date `September 23, 2026` (vs completion certs `Sept 3` / `Sept 13, 2026`). Canonical dates in `data/profile.json` reflect the completion/owner-confirmed dates.
-5. **External Service Failures Investigated:**
+1. **Unverified FlyRank Claims Removed from V2 (`profile.json`):**
+   - `scripts/evaluation_results.json#L41` (`"Precision@500 to 74.6% vs 74.0% baseline"`): excluded from P1 onward.
+   - `~79M rows` / `DuckDB` / `Hugging Face datasets` in FlyRank (`krish-knowledge.json#L33`): **removed** from V2 `about`, `experience`, `skills`, `journey`, SEO metadata, and assistant context in P5 because no completion certificate, recommendation letter, or `Krish_Mistry_Resume_Public.pdf` entry supports those figures or technologies. (Independently verified `Hugging Face Spaces` usage in `CrowdPulse` remains untouched.)
+2. **Verified FlyRank Combined & Track-Attributed Records (P5):**
+   - Combined FlyRank program (`2026-07-01` – `2026-09-13`, `recommendation-letter.pdf`, kept private): **`36` practical assignments**, **`183+` documented hours**, and **CEO-issued recommendation** — presented once in `experiencePrograms` without double-counting across tracks.
+   - **ML Intern track** (`2026-07-01` – `2026-09-03`): accepted `"Google Search Ranking & Discoverability Capstone"`, Python, Jupyter, Refresh / Content Opportunity Scoring.
+   - **AI Fluency track** (`2026-07-01` – `2026-09-13`, classified `training`, NOT `internship`): **`6` verified Anthropic Academy courses** documented in the program record (distinct from the broader `13` Anthropic/Claude standalone certificates catalogued for **P6**).
+3. **Skill Evidence Verification (P5):**
+   - `Dart` **verified** via public `KrishMistry18/Hemisphere` `pubspec.yaml` (`sdk: '>=3.11.1 <4.0.0'`) and `lib/main.dart` (`HTTP 200`, `1,591 B`).
+   - Legacy-only / unbacked claims (`Angular`, `Angular.js`, `AWS`, `Spring Boot`) withheld from V2 public presentation pending verifiable project/repo proof.
+4. **Legacy `data/krish-knowledge.json` Drift:** Retains legacy swapped `ImpactGlobe`/`HemiSphere`, `~79M rows`, and `"krish-mistry"` LinkedIn slug so root `scripts/test_agent.py` stays intact until P7/P11 cutover. In `v2/`, `v2/src/features/assistant/knowledgeAdapter.ts` and `v2/src/hooks/useDocumentMetadata.ts` derive strictly from validated `data/profile.json`.
+5. **App Count Calculation:** `index.html` hardcodes `8 production apps`, whereas `data/profile.json` tracks `11` completed projects and `1` `in-development` (`Symphonix`). V2 calculates counts dynamically.
+6. **Approved Public Résumé InAmigos Date Discrepancy (Tracked for P8):** `v2/public/assets/docs/Krish_Mistry_Resume_Public.pdf` lists InAmigos Foundation as `Jun 2026 – Jul 2026`, whereas the reconciled canonical dates are `2026-06-03` – `2026-06-18` (`3–18 June 2026`). Per P5 scope, the approved public résumé PDF is left untouched during P5 and flagged for resolution in **P8** after owner review.
+7. **External Service Failures Investigated:**
    - `github-readme-activity-graph.vercel.app`: **HTTP 402** (`Payment required / DEPLOYMENT_DISABLED`).
    - `cdnjs.cloudflare.com/ajax/libs/lenis/1.1.13/lenis.min.js`: **HTTP 404** (`text/plain` body blocked by Chrome `ERR_BLOCKED_BY_ORB`).
    - `api.visitorbadge.io`: Intermittent **HTTP 400** in automated browser runs (returned `200` `image/svg+xml` on standalone probe).
