@@ -116,32 +116,119 @@
   "projects": [
     {
       "name": "NIGHTWATCH",
+      "slug": "nightwatch",
       "fullTitle": "Telecom Network Intelligence & Operations Dashboard",
+      "subtitle": "Deterministic RAN KPI ingestion, outage clustering, and read-only NOC API",
+      "category": "data-engineering",
       "status": "completed",
       "featured": true,
       "period": "2026-12",
+      "periodLabel": "Dec 2026",
+      "demoStatus": "degraded",
+      "demoStatusNote": "Live demo temporarily unavailable.",
       "description": "Telecom Network Intelligence & Operations Dashboard for streaming KPI telemetry, deterministic outage analytics, and NOC monitoring.",
       "highlights": [
-        "Bounded streaming ingestion and deduplication pipeline backed by WAL-mode SQLite (~273k cleaned telemetry records; Phase 8 single-worker benchmark > 44k rows/s on isolated DB).",
-        "14-endpoint read-only FastAPI REST service with Pydantic validation and 12/12 independent verification checks.",
-        "React, TypeScript, Tailwind CSS, and Recharts NOC console packaged with Docker."
+        "Bounded streaming ingestion and deduplication pipeline backed by WAL-mode SQLite (~273k cleaned telemetry records; Phase 8 single-worker CLI benchmark > 44k rows/s on isolated DB).",
+        "14-endpoint read-only FastAPI REST service with Pydantic schemas and 12/12 independent verification checks.",
+        "React, TypeScript, Tailwind CSS, and Recharts NOC console packaged with Docker alongside a Streamlit fallback."
       ],
       "hardestDecision": "Separated deterministic SQLite analytics and bounded API aggregation from the UI so large telemetry histories remain responsive without streaming raw rows to the browser.",
+      "caseStudy": {
+        "overview": "NIGHTWATCH is a network operations intelligence platform engineered to ingest noisy, out-of-order 5-minute radio access network (RAN) CSV telemetry, reconcile duplicate readings deterministically, and expose operational views through a typed FastAPI service and React console.",
+        "problemStatement": "Raw network telemetry streams frequently contain out-of-order rows, overlapping batch duplicates, counter resets, and inconsistent vendor scaling formats. Loading unaggregated batches directly in browser clients stalls responsiveness and produces inconsistent KPI calculations.",
+        "solution": "Built an offline chunked CSV ingestion and normalization pipeline (`src/ingest.py`, `src/db.py`) writing to SQLite in WAL mode via conditional UPSERT (`(cell_id, ts)` ordered by `ingest_seq`), paired with a read-only 14-endpoint FastAPI server (`backend/`) and a virtualized React TypeScript console (`frontend/`).",
+        "architecture": {
+          "summary": "Layered ETL, SQLite storage, read-only REST API, and dual UI delivery.",
+          "layers": [
+            { "id": "ingest", "label": "Streaming CSV Ingest", "detail": "Chunked parsing, vendor unit normalization, multiprocessing & conditional UPSERT", "status": "implemented" },
+            { "id": "storage", "label": "SQLite WAL Store", "detail": "Indexed `(cell_id, ts)` telemetry store with deterministic tie-breaking", "status": "implemented" },
+            { "id": "analytics", "label": "Analytics Modules", "detail": "Traffic deltas, contiguous outage clustering, PRB stats & sleeping-cell detection", "status": "implemented" },
+            { "id": "api", "label": "FastAPI REST API", "detail": "14 typed read-only endpoints + Pydantic response schemas (`backend/routes.py`)", "status": "implemented" },
+            { "id": "ui", "label": "React + TS NOC Console", "detail": "Enterprise Tailwind + Recharts UI, Docker build & Streamlit fallback", "status": "implemented" }
+          ],
+          "flows": [
+            { "from": "ingest", "to": "storage", "label": "Conditional UPSERT" },
+            { "from": "storage", "to": "analytics", "label": "Indexed KPI queries" },
+            { "from": "analytics", "to": "api", "label": "Aggregated JSON DTOs" },
+            { "from": "api", "to": "ui", "label": "Typed REST responses" }
+          ]
+        },
+        "engineeringChallenges": [
+          "Reconciling duplicate `(cell_id, ts)` telemetry rows arrival-independently using sequential ingestion tie-breakers.",
+          "Handling 64-bit counter resets during multi-day rollover intervals without negative traffic spikes.",
+          "Normalizing mismatched vendor percentage vs. ratio scales safely during streaming ingestion."
+        ],
+        "technicalDecisions": [
+          "Selected WAL-mode SQLite with conditional `UPSERT` and indexed read views rather than loading full CSV series into client memory.",
+          "Built a zero-`src`-import independent CSV verification oracle (`scripts/verify_independent.py`) to cross-check analytics independently.",
+          "Enforced read-only FastAPI endpoints with Pydantic schemas so heavy aggregation stays bounded server-side."
+        ],
+        "metrics": [
+          { "value": "~273K", "label": "Clean KPI Records", "context": "Cleaned telemetry rows persisted after deterministic deduplication (`FINAL_COMPLIANCE_AUDIT.md`, rev `20415e6`)" },
+          { "value": "58,514 rows/s", "label": "Peak CLI Ingest", "context": "Single-worker Phase 8 CLI benchmark on an isolated temporary DB (`>44K rows/s` target)" },
+          { "value": "14", "label": "FastAPI REST Endpoints", "context": "Read-only typed routes documented in `backend/routes.py`" },
+          { "value": "12 / 12", "label": "Oracle Verification", "context": "Independent verification checks passing in `scripts/verify_independent.py`" },
+          { "value": "25", "label": "Documented Pytest Checks", "context": "Automated tests recorded at Phase 8 audit revision `20415e6`" }
+        ],
+        "futureImprovements": [
+          "Attach managed PostgreSQL/Timescale backing storage for the hosted Render deployment so DB state persists across restarts.",
+          "Add incremental streaming webhook ingestion alongside scheduled CLI batch loads."
+        ]
+      },
       "technologies": ["Python", "FastAPI", "React", "TypeScript", "SQLite", "Tailwind CSS", "Recharts", "Docker"],
       "liveUrl": "https://nightwatch-5cpu.onrender.com/",
       "repoUrl": "https://github.com/KrishMistry18/DigiPlus"
     },
     {
       "name": "ImpactGlobe",
+      "slug": "impactglobe",
+      "fullTitle": "Real-Time Geopolitical & Financial Intelligence Platform",
+      "subtitle": "3D Three.js globe, Leaflet 2D map, Gemini RSS extraction, and FX monitoring",
+      "category": "ai-ml",
       "status": "completed",
       "featured": true,
+      "period": "2026-05",
+      "periodLabel": "Apr – May 2026",
+      "demoStatus": "live",
       "description": "Real-time geopolitical and financial intelligence dashboard with a 3D globe.",
       "highlights": [
-        "3D globe (Three.js + Leaflet) mapping live geopolitical events with severity tiers and 24-hour replay.",
-        "Gemini 2.0 Flash structured news intelligence mapped to Forex pairs (EUR/USD, XAU/USD).",
-        "Real-time event tracking powered by Next.js and Firebase."
+        "Dual Three.js 3D globe (animated ripple markers) and interactive Leaflet 2D map view.",
+        "Google Gemini 2.0 Flash RSS pipeline classifying geopolitical events with structured Forex pair impacts.",
+        "7 documented environmental overlays (Weather, Temp, AQI, SST, USGS Earthquakes, NASA EONET Wildfires & Storms) with Twelve Data FX sparklines."
       ],
-      "hardestDecision": "Debounced Firebase listeners and batched DOM updates outside the Three.js animation loop to avoid frame drops.",
+      "hardestDecision": "Debounced Firebase Firestore listeners and batched DOM updates outside the Three.js render loop to avoid frame drops during live RSS updates.",
+      "caseStudy": {
+        "overview": "ImpactGlobe aggregates global RSS news streams, structured Gemini 2.0 Flash event extraction, Twelve Data Forex series, and 7 environmental API overlays onto a synchronized 3D Three.js globe and 2D Leaflet map.",
+        "problemStatement": "Macro and risk monitors typically isolate news headlines, environmental telemetry, and FX price impact across disconnected tabs, making geographic correlation slow during developing events.",
+        "solution": "Built a Next.js 16 App Router application backed by Firebase Firestore and Zustand + SWR client state, pairing serverless routes (`/api/news`, `/api/rss`, `/api/env`, `/api/forex`, `/api/events`, `/api/cron`) with WebGL and 2D map views.",
+        "architecture": {
+          "summary": "Scheduled RSS & environmental ingestion feeding Gemini extraction, Firestore listeners, and dual 3D/2D viewports.",
+          "layers": [
+            { "id": "feeds", "label": "External Data APIs", "detail": "RSS news feeds, Twelve Data FX, USGS Earthquakes, NASA EONET & weather/AQI APIs", "status": "implemented" },
+            { "id": "ai", "label": "Gemini 2.0 Flash Classifier", "detail": "Structured geopolitical event, sentiment, and Forex impact extraction (`/api/news`)", "status": "implemented" },
+            { "id": "sync", "label": "Firestore & Cron Routes", "detail": "Real-time Firestore sync + scheduled cleanup/heartbeat (`/api/cron`)", "status": "implemented" },
+            { "id": "viz", "label": "3D Globe & 2D Leaflet UI", "detail": "Three.js globe ripples, Leaflet map, Recharts FX sparklines & event modal filters", "status": "implemented" }
+          ],
+          "flows": [
+            { "from": "feeds", "to": "ai", "label": "RSS headlines" },
+            { "from": "ai", "to": "sync", "label": "Structured events" },
+            { "from": "feeds", "to": "viz", "label": "Env & FX overlays" },
+            { "from": "sync", "to": "viz", "label": "Realtime push" }
+          ]
+        },
+        "engineeringChallenges": [
+          "Preventing WebGL Three.js render-frame drops when Firestore streams simultaneous event updates.",
+          "Coordinating shared filters (category, impact tier, 1H/6H/24H/48H time window, search) cleanly between 3D and 2D views.",
+          "Managing rotating Twelve Data FX refreshes cleanly inside free-tier rate limits."
+        ],
+        "technicalDecisions": [
+          "Used Zustand + SWR with debounced Firestore updates isolated from the requestAnimationFrame globe loop.",
+          "Normalized API overlays into toggleable geographic layers so heavy overlays remain opt-in."
+        ],
+        "futureImprovements": [
+          "Add user-saved watchlists and historical event replay scrubbers backed by indexed Firestore queries."
+        ]
+      },
       "technologies": ["Next.js", "TypeScript", "Three.js", "Leaflet", "Gemini AI", "Firebase"],
       "liveUrl": "https://impact-globe.vercel.app/",
       "repoUrl": "https://github.com/KrishMistry18/ImpactGlobe",
@@ -150,15 +237,52 @@
     },
     {
       "name": "HemiSphere",
+      "slug": "hemisphere",
+      "fullTitle": "AI-Powered Smart Community Safety & Engagement Platform",
+      "subtitle": "Cross-platform Flutter app with on-device TensorFlow Lite vision & geolocation SOS",
+      "category": "mobile",
       "status": "completed",
       "featured": true,
+      "period": "2026-04",
+      "periodLabel": "Jan – Apr 2026",
+      "demoStatus": "live",
       "description": "Community safety and incident reporting mobile application.",
       "highlights": [
-        "MobileNetV3 CNN (Transfer Learning) classifies accidents, construction hazards, and garbage with on-device inference.",
-        "Heuristic regression for local CO2 emissions estimation.",
-        "Flutter + Firebase Firestore backend with real-time community sync."
+        "On-device TFLite inference (`safety_model.tflite`, `garbage_classification_model.tflite`, and dual `emissions_model` neural nets) running locally for low latency.",
+        "Interactive `flutter_map` + Mapbox geolocation incident pinning and one-tap SOS alerting.",
+        "Firebase Auth, Cloud Firestore real-time community hub & 1-on-1 chat, plus Groq LLM cloud NLP."
       ],
-      "hardestDecision": "Chose on-device MobileNetV3 inference over a cloud API to work offline, eliminate latency, and keep incident photos local.",
+      "hardestDecision": "Chose on-device TensorFlow Lite MobileNetV3 inference over a cloud API to work offline, eliminate upload latency, and keep raw incident photos on the user's device.",
+      "caseStudy": {
+        "overview": "HemiSphere unifies neighbourhood safety alerts, geo-tagged incident reporting, community messaging, and CO₂ footprint estimation into a cross-platform Flutter application powered by on-device TensorFlow Lite models and Firebase.",
+        "problemStatement": "Local safety reporting, community forums, and environmental initiatives typically live in fragmented tools, and uploading incident photos to cloud vision APIs introduces network dependency and privacy exposure.",
+        "solution": "Architected a Flutter client using `tflite_flutter` for local vision/regression inference (`safety_model`, `garbage_classification_model`, `emissions_model`), `flutter_map` + Mapbox for interactive geospatial pins, Firebase Auth/Firestore for real-time feeds/SOS alerts, and Groq LLM for NLP tasks.",
+        "architecture": {
+          "summary": "On-device TFLite ML runtime + geolocation services synced to Cloud Firestore and optional cloud NLP.",
+          "layers": [
+            { "id": "client", "label": "Flutter Client (^3.11.1)", "detail": "`provider` + `ValueNotifier` state, custom theme, camera & `geolocator` capture", "status": "implemented" },
+            { "id": "tflite", "label": "On-Device TFLite Runtime", "detail": "4 bundled `.tflite` models for incident/waste vision & CO₂ regression", "status": "implemented" },
+            { "id": "maps", "label": "Geospatial Mapping", "detail": "`flutter_map` + Mapbox interactive hazard pins & SOS coordinates", "status": "implemented" },
+            { "id": "cloud", "label": "Firebase & Groq NLP", "detail": "Firebase Auth, Firestore real-time sync/chat & Groq LLM API for NLP", "status": "implemented" }
+          ],
+          "flows": [
+            { "from": "client", "to": "tflite", "label": "Local image/input tensors" },
+            { "from": "client", "to": "maps", "label": "GPS coordinates" },
+            { "from": "tflite", "to": "cloud", "label": "Classified report metadata" }
+          ]
+        },
+        "engineeringChallenges": [
+          "Bundling 4 TFLite models in Flutter without stalling UI frame rendering during camera classification.",
+          "Keeping real-time SOS location pins responsive cleanly across mobile & Vercel web builds."
+        ],
+        "technicalDecisions": [
+          "Executed MobileNetV3 and emissions models directly on-device via `tflite_flutter`, avoiding cloud round-trips for sensitive imagery.",
+          "Offloaded longer conversational/NLP summaries to Groq API while keeping structured reports in Firestore."
+        ],
+        "futureImprovements": [
+          "Complete repository credential audit and add end-to-end automated integration tests for SOS alert workflows."
+        ]
+      },
       "technologies": ["Flutter", "TensorFlow", "MobileNetV3", "Firebase", "Python"],
       "liveUrl": "https://hemisphere-dev.vercel.app/",
       "repoUrl": "https://github.com/KrishMistry18/Hemisphere",
@@ -167,16 +291,23 @@
     },
     {
       "name": "Symphonix",
+      "slug": "symphonix",
       "fullTitle": "Symphonix — Intelligent GPU Inference & Governance Stack",
+      "subtitle": "Single-GPU inference scheduling, policy gates, and cryptographic audit trail",
+      "category": "ai-ml",
       "status": "in-development",
-      "featured": false,
+      "featured": true,
       "period": "2026-08",
+      "periodLabel": "Aug 2026 – Present",
+      "demoStatus": "unavailable",
+      "demoStatusNote": "In development.",
       "description": "Intelligent GPU inference scheduling and governance stack currently under active development.",
       "highlights": [
-        "FastAPI and React architecture for single-GPU inference orchestration (owner-reported prototype scope; repository currently private).",
-        "Governance pipeline targeting authentication, role-based access control, sensitive-information checks, and prompt-injection screening.",
-        "Request scheduling, GPU memory availability checks, SHA-256 audit logging, and core automated test coverage."
+        "FastAPI control plane and React operations UI designed for single-GPU inference orchestration.",
+        "Governance pipeline uniting authentication/RBAC with pre-inference PII & prompt-injection screening gates.",
+        "VRAM/memory-aware request scheduling paired with SHA-256 tamper-evident audit logging."
       ],
+      "hardestDecision": "Enforced synchronous pre-execution governance checks and SHA-256 log chaining before GPU queue dispatch so unverified prompts never consume scarce VRAM.",
       "ownerReportedCapabilities": [
         "FastAPI + React inference management platform and monitoring UI (reported in owner résumé, Aug 2026 – Present; public source verification pending)",
         "User authentication and role-based access control (RBAC)",
@@ -192,12 +323,48 @@
         "Multi-node GPU scheduling across heterogeneous workers",
         "Production deployment hardening and continuous live telemetry dashboards"
       ],
+      "caseStudy": {
+        "overview": "Symphonix explores governance-first LLM serving on constrained single-GPU compute: placing identity, RBAC, content-safety inspection, VRAM admission control, and tamper-evident audit logging ahead of inference execution.",
+        "problemStatement": "Self-hosted inference endpoints often treat GPU request queuing and security governance as separate concerns, allowing oversized payloads or uninspected prompts to exhaust VRAM or bypass compliance logging.",
+        "solution": "Prototyping an integrated FastAPI orchestration layer and React inspection dashboard where every request traverses auth/RBAC, PII and prompt-injection filters, and live GPU memory validation before entering the scheduler queue.",
+        "architecture": {
+          "summary": "Layered request governance, single-GPU scheduling prototype, and planned distributed scheduler.",
+          "layers": [
+            { "id": "gate", "label": "Auth, RBAC & Safety Gates", "detail": "Identity checks, role permissions, PII detection & prompt-injection filtering (Prototype)", "status": "in-development" },
+            { "id": "sched", "label": "Single-GPU Memory Scheduler", "detail": "Queue admission & VRAM availability verification before dispatch (Prototype)", "status": "in-development" },
+            { "id": "audit", "label": "SHA-256 Audit & React UI", "detail": "Cryptographic audit trail & FastAPI/React status views (Prototype)", "status": "in-development" },
+            { "id": "cluster", "label": "Multi-Node GPU Workers", "detail": "Cross-node scheduling & continuous live cluster telemetry", "status": "planned" }
+          ],
+          "flows": [
+            { "from": "gate", "to": "sched", "label": "Cleared requests" },
+            { "from": "sched", "to": "audit", "label": "Execution & SHA-256 log" },
+            { "from": "sched", "to": "cluster", "label": "Future multi-node dispatch" }
+          ]
+        },
+        "engineeringChallenges": [
+          "Balancing pre-inference PII and injection inspection latency against interactive response expectations.",
+          "Designing deterministic GPU memory reservation checks before multi-node worker distribution exists."
+        ],
+        "technicalDecisions": [
+          "Stabilizing single-GPU governance, SHA-256 logging, and reproducible tests prior to distributed scheduling.",
+          "Keeping security gates and audit recording inside the FastAPI control path rather than optional sidecars."
+        ],
+        "futureImprovements": [
+          "Publish source documentation and reproducible single-GPU latency/throughput benchmarks.",
+          "Extend the scheduler to coordinate heterogeneous multi-GPU worker pools."
+        ]
+      },
       "technologies": ["Python", "FastAPI", "React"]
     },
     {
       "name": "TransitOps",
+      "slug": "transitops",
+      "fullTitle": "Enterprise Fleet & Logistics Command Center",
+      "subtitle": "Fleet dispatch lifecycle, fuel anomaly monitoring, and RBAC operations console",
+      "category": "full-stack",
       "status": "completed",
       "featured": false,
+      "demoStatus": "live",
       "description": "Enterprise fleet & logistics command center.",
       "highlights": [
         "Logistics dashboard bridging hardware tracking, HR, and financial analytics.",
@@ -213,8 +380,14 @@
     },
     {
       "name": "CrowdPulse",
+      "slug": "crowdpulse",
+      "fullTitle": "Real-Time Crowd Density & YOLOv8 Analytics Console",
+      "subtitle": "GPU-accelerated crowd detection, flow analytics, and hotspot monitoring",
+      "category": "ai-ml",
       "status": "completed",
       "featured": false,
+      "demoStatus": "auth-gated",
+      "demoStatusNote": "Passkey-protected demo (public preview unavailable).",
       "description": "Real-time Crowd Analysis Dashboard.",
       "highlights": [
         "Real-time object detection and density mapping pipelines using YOLOv8.",
@@ -230,8 +403,13 @@
     },
     {
       "name": "AyurWell",
+      "slug": "ayurwell",
+      "fullTitle": "Ayurvedic Dosha Assessment & Personalized Wellness Prototype",
+      "subtitle": "Survey scoring engine paired with validated LLM wellness plans",
+      "category": "ai-ml",
       "status": "completed",
       "featured": false,
+      "demoStatus": "live",
       "description": "Educational wellness and Dosha assessment prototype.",
       "highlights": [
         "Scoring algorithm mapping user survey inputs to Ayurvedic Dosha profiles.",
@@ -246,8 +424,13 @@
     },
     {
       "name": "ChessAnalyzer",
+      "slug": "chessanalyzer",
+      "fullTitle": "Browser-Based Stockfish WASM Analysis Suite",
+      "subtitle": "Client-side multi-PV Stockfish Web Worker engine & game review",
+      "category": "other-engineering",
       "status": "completed",
       "featured": false,
+      "demoStatus": "live",
       "description": "Browser-based Stockfish engine.",
       "highlights": [
         "Play-vs-Stockfish with adjustable strength and graceful WASM thread fallback.",
@@ -262,8 +445,13 @@
     },
     {
       "name": "HeritageGuide",
+      "slug": "heritageguide",
+      "fullTitle": "Interactive Heritage Discovery & Route Planning Platform",
+      "subtitle": "Django + Leaflet mapping, OpenRouteService caching, and slot booking",
+      "category": "full-stack",
       "status": "completed",
       "featured": false,
+      "demoStatus": "live",
       "description": "Interactive map with routing.",
       "highlights": [
         "Dynamic map integration using Leaflet and OpenStreetMap.",
@@ -278,8 +466,14 @@
     },
     {
       "name": "EduCycle",
+      "slug": "educycle",
+      "fullTitle": "Campus Peer-to-Peer Marketplace Platform",
+      "subtitle": "Django REST, Stripe student payments, PWA offline browse & WebSocket chat",
+      "category": "full-stack",
       "status": "completed",
       "featured": false,
+      "demoStatus": "unavailable",
+      "demoStatusNote": "Live demo temporarily unavailable.",
       "description": "Verified peer-to-peer marketplace for students.",
       "highlights": [
         "Stripe integration for student-to-student transactions.",
@@ -294,8 +488,14 @@
     },
     {
       "name": "WatchParty",
+      "slug": "watchparty",
+      "fullTitle": "Synchronized WebRTC & Socket.IO Watch Party",
+      "subtitle": "Low-latency peer signaling and synchronized playback state",
+      "category": "full-stack",
       "status": "completed",
       "featured": false,
+      "demoStatus": "unconfirmed",
+      "demoStatusNote": "Live demo availability currently unconfirmed.",
       "description": "Real-time synchronized video streaming.",
       "highlights": [
         "Custom WebRTC signaling server using Socket.IO for low-latency peer connections.",
@@ -310,8 +510,14 @@
     },
     {
       "name": "Nexus Financial",
+      "slug": "nexus-financial",
+      "fullTitle": "ACID Double-Entry Banking Ledger (Java Swing + MySQL)",
+      "subtitle": "Row-locked JDBC transactions and dual-table audit trail",
+      "category": "other-engineering",
       "status": "completed",
       "featured": false,
+      "demoStatus": "unavailable",
+      "demoStatusNote": "Desktop Java Swing application; no public web deployment.",
       "description": "High-performance fintech dashboard.",
       "highlights": [
         "Double-entry ledger system in Java for atomic, ACID-compliant transactions.",

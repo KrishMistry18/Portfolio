@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0",
+  "description": "Publication-safe build sanitization policy. Detailed internal audit provenance and verification notes are stored separately in gitignored local storage.",
+  "repoPolicies": {
+    "NIGHTWATCH": {
+      "status": "suppressed"
+    },
+    "HemiSphere": {
+      "status": "suppressed"
+    },
+    "Symphonix": {
+      "status": "private"
+    }
+  },
+  "stripDemoUrlStatuses": [
+    "degraded",
+    "unavailable",
+    "auth-gated",
+    "unconfirmed"
+  ]
+}

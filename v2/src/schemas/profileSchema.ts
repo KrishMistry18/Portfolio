@@ -37,6 +37,28 @@ const JOURNEY_STATUSES = new Set([
   'in-development',
 ]);
 
+const PROJECT_CATEGORIES = new Set([
+  'ai-ml',
+  'full-stack',
+  'mobile',
+  'data-engineering',
+  'other-engineering',
+]);
+
+const DEMO_STATUSES = new Set([
+  'live',
+  'degraded',
+  'auth-gated',
+  'unconfirmed',
+  'unavailable',
+]);
+
+const ARCHITECTURE_STATUSES = new Set([
+  'implemented',
+  'in-development',
+  'planned',
+]);
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
@@ -209,12 +231,89 @@ function validateExperience(raw: unknown, issues: string[]): ExperienceEntry[] {
   return raw as unknown as ExperienceEntry[];
 }
 
+function validateCaseStudy(raw: unknown, path: string, issues: string[]): void {
+  if (!isRecord(raw)) {
+    issues.push(`${path} must be an object`);
+    return;
+  }
+  assertNonEmptyString(raw.overview, `${path}.overview`, issues);
+  assertNonEmptyString(raw.problemStatement, `${path}.problemStatement`, issues);
+  assertNonEmptyString(raw.solution, `${path}.solution`, issues);
+  assertStringArray(raw.engineeringChallenges, `${path}.engineeringChallenges`, issues);
+  assertStringArray(raw.technicalDecisions, `${path}.technicalDecisions`, issues);
+  assertStringArray(raw.futureImprovements, `${path}.futureImprovements`, issues);
+
+  if (raw.metrics !== undefined) {
+    if (!Array.isArray(raw.metrics)) {
+      issues.push(`${path}.metrics must be an array`);
+    } else {
+      raw.metrics.forEach((m, idx) => {
+        const mp = `${path}.metrics[${idx}]`;
+        if (!isRecord(m)) {
+          issues.push(`${mp} must be an object`);
+          return;
+        }
+        assertNonEmptyString(m.value, `${mp}.value`, issues);
+        assertNonEmptyString(m.label, `${mp}.label`, issues);
+        assertNonEmptyString(m.context, `${mp}.context`, issues);
+      });
+    }
+  }
+
+  if (!isRecord(raw.architecture)) {
+    issues.push(`${path}.architecture must be an object`);
+  } else {
+    const ap = `${path}.architecture`;
+    assertNonEmptyString(raw.architecture.summary, `${ap}.summary`, issues);
+    const layerIds = new Set<string>();
+    if (!Array.isArray(raw.architecture.layers) || raw.architecture.layers.length === 0) {
+      issues.push(`${ap}.layers must be a non-empty array`);
+    } else {
+      raw.architecture.layers.forEach((layer, idx) => {
+        const lp = `${ap}.layers[${idx}]`;
+        if (!isRecord(layer)) {
+          issues.push(`${lp} must be an object`);
+          return;
+        }
+        if (assertNonEmptyString(layer.id, `${lp}.id`, issues)) {
+          layerIds.add(layer.id);
+        }
+        assertNonEmptyString(layer.label, `${lp}.label`, issues);
+        assertNonEmptyString(layer.detail, `${lp}.detail`, issues);
+        if (typeof layer.status !== 'string' || !ARCHITECTURE_STATUSES.has(layer.status)) {
+          issues.push(`${lp}.status must be implemented, in-development, or planned`);
+        }
+      });
+    }
+
+    if (!Array.isArray(raw.architecture.flows)) {
+      issues.push(`${ap}.flows must be an array`);
+    } else {
+      raw.architecture.flows.forEach((flow, idx) => {
+        const fp = `${ap}.flows[${idx}]`;
+        if (!isRecord(flow)) {
+          issues.push(`${fp} must be an object`);
+          return;
+        }
+        if (assertNonEmptyString(flow.from, `${fp}.from`, issues) && layerIds.size > 0 && !layerIds.has(flow.from)) {
+          issues.push(`${fp}.from references unknown layer "${flow.from}"`);
+        }
+        if (assertNonEmptyString(flow.to, `${fp}.to`, issues) && layerIds.size > 0 && !layerIds.has(flow.to)) {
+          issues.push(`${fp}.to references unknown layer "${flow.to}"`);
+        }
+        assertNonEmptyString(flow.label, `${fp}.label`, issues);
+      });
+    }
+  }
+}
+
 function validateProjects(raw: unknown, issues: string[]): ProjectEntry[] {
   if (!Array.isArray(raw)) {
     issues.push('projects must be an array');
     return [];
   }
   const seen = new Set<string>();
+  const seenSlugs = new Set<string>();
   raw.forEach((proj, idx) => {
     const p = `projects[${idx}]`;
     if (!isRecord(proj)) {
@@ -227,7 +326,20 @@ function validateProjects(raw: unknown, issues: string[]): ProjectEntry[] {
       }
       seen.add(proj.name);
     }
+    if (assertNonEmptyString(proj.slug, `${p}.slug`, issues)) {
+      if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(proj.slug)) {
+        issues.push(`${p}.slug must be lowercase kebab-case`);
+      }
+      if (seenSlugs.has(proj.slug)) {
+        issues.push(`${p}.slug ("${proj.slug}") is duplicated`);
+      }
+      seenSlugs.add(proj.slug);
+    }
     assertOptionalString(proj.fullTitle, `${p}.fullTitle`, issues);
+    assertOptionalString(proj.subtitle, `${p}.subtitle`, issues);
+    if (typeof proj.category !== 'string' || !PROJECT_CATEGORIES.has(proj.category)) {
+      issues.push(`${p}.category is invalid`);
+    }
     if (proj.status !== 'completed' && proj.status !== 'in-development') {
       issues.push(`${p}.status must be "completed" or "in-development"`);
     }
@@ -239,8 +351,16 @@ function validateProjects(raw: unknown, issues: string[]): ProjectEntry[] {
         issues.push(`${p}.period must match YYYY-MM or YYYY-MM-DD`);
       }
     }
+    assertOptionalString(proj.periodLabel, `${p}.periodLabel`, issues);
+    if (typeof proj.demoStatus !== 'string' || !DEMO_STATUSES.has(proj.demoStatus)) {
+      issues.push(`${p}.demoStatus is invalid`);
+    }
+    assertOptionalString(proj.demoStatusNote, `${p}.demoStatusNote`, issues);
     assertNonEmptyString(proj.description, `${p}.description`, issues);
     assertStringArray(proj.highlights, `${p}.highlights`, issues);
+    if (proj.prototypeCapabilities !== undefined) {
+      assertStringArray(proj.prototypeCapabilities, `${p}.prototypeCapabilities`, issues);
+    }
     if (proj.ownerReportedCapabilities !== undefined) {
       assertStringArray(proj.ownerReportedCapabilities, `${p}.ownerReportedCapabilities`, issues);
     }
@@ -251,6 +371,9 @@ function validateProjects(raw: unknown, issues: string[]): ProjectEntry[] {
       assertStringArray(proj.plannedCapabilities, `${p}.plannedCapabilities`, issues);
     }
     assertOptionalString(proj.hardestDecision, `${p}.hardestDecision`, issues);
+    if (proj.caseStudy !== undefined) {
+      validateCaseStudy(proj.caseStudy, `${p}.caseStudy`, issues);
+    }
     assertStringArray(proj.technologies, `${p}.technologies`, issues);
     if (assertOptionalString(proj.liveUrl, `${p}.liveUrl`, issues) && proj.liveUrl) {
       validateUrl(proj.liveUrl, `${p}.liveUrl`, issues);

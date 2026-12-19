@@ -1,7 +1,50 @@
-import type { ProfileData, ProjectEntry } from '../types/profile';
+import type { ProfileData, ProjectCategory, ProjectEntry } from '../types/profile';
+
+export const PROJECT_CATEGORY_OPTIONS: readonly {
+  id: 'all' | ProjectCategory;
+  label: string;
+}[] = [
+  { id: 'all', label: 'All' },
+  { id: 'ai-ml', label: 'AI/ML' },
+  { id: 'full-stack', label: 'Full-Stack' },
+  { id: 'data-engineering', label: 'Data Engineering' },
+  { id: 'mobile', label: 'Mobile' },
+  { id: 'other-engineering', label: 'Other Engineering' },
+];
 
 export function getFeaturedProjects(data: ProfileData): ProjectEntry[] {
   return data.projects.filter((project) => project.featured);
+}
+
+export function getAdditionalProjects(data: ProfileData): ProjectEntry[] {
+  return data.projects.filter((project) => !project.featured);
+}
+
+export function getProjectsByCategory(
+  category: 'all' | ProjectCategory,
+  data: ProfileData
+): ProjectEntry[] {
+  if (category === 'all') {
+    return getAdditionalProjects(data);
+  }
+  return data.projects.filter((project) => project.category === category);
+}
+
+export function getProjectCategoryCounts(
+  data: ProfileData
+): Record<'all' | ProjectCategory, number> {
+  const counts: Record<'all' | ProjectCategory, number> = {
+    all: getAdditionalProjects(data).length,
+    'ai-ml': 0,
+    'full-stack': 0,
+    mobile: 0,
+    'data-engineering': 0,
+    'other-engineering': 0,
+  };
+  for (const proj of data.projects) {
+    counts[proj.category] += 1;
+  }
+  return counts;
 }
 
 export function getProjectByName(
@@ -9,6 +52,13 @@ export function getProjectByName(
   data: ProfileData
 ): ProjectEntry | undefined {
   return data.projects.find((project) => project.name === name);
+}
+
+export function getProjectBySlug(
+  slug: string,
+  data: ProfileData
+): ProjectEntry | undefined {
+  return data.projects.find((project) => project.slug === slug);
 }
 
 export function getCompletedInternshipCount(data: ProfileData): number {
@@ -42,7 +92,17 @@ export function getHeroStats(data: ProfileData) {
   };
 }
 
-export function buildSeoMetadata(data: ProfileData) {
+export function buildSeoMetadata(
+  data: ProfileData,
+  activeProject?: ProjectEntry
+) {
+  if (activeProject) {
+    const label = activeProject.fullTitle ?? activeProject.name;
+    return {
+      title: `${activeProject.name} Case Study — ${data.profile.name}`,
+      description: `${label}: ${activeProject.description} (${activeProject.technologies.slice(0, 5).join(', ')}).`,
+    };
+  }
   const stats = getHeroStats(data);
   return {
     title: `${data.profile.name} — ${data.profile.title}`,

@@ -18,6 +18,9 @@ export function CurrentFocusSection() {
       ? symphonix.fullTitle
       : `${symphonix.name} — ${symphonix.fullTitle ?? 'Intelligent GPU Inference & Governance Stack'}`;
 
+  const prototypeItems =
+    symphonix.prototypeCapabilities ?? symphonix.ownerReportedCapabilities ?? [];
+
   return (
     <section
       id="engineering-focus"
@@ -55,14 +58,14 @@ export function CurrentFocusSection() {
           </div>
 
           <div className="v2-symphonix-columns">
-            {symphonix.ownerReportedCapabilities?.length ? (
+            {prototypeItems.length ? (
               <div className="v2-symphonix-col">
                 <h3 className="v2-symphonix-col-title">Prototype Architecture</h3>
                 <p className="v2-symphonix-col-note">
                   Core workflow components and local guardrails built during initial prototyping.
                 </p>
                 <ul className="v2-plain-list">
-                  {symphonix.ownerReportedCapabilities.map((item) => (
+                  {prototypeItems.map((item) => (
                     <li key={item}>
                       {item.replace(/\s*\(reported in owner résumé[^)]*\)/i, '')}
                     </li>

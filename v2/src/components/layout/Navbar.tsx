@@ -44,6 +44,7 @@ interface NavbarProps {
   onToggleTheme: () => void;
   mobileOpen: boolean;
   onMobileOpenChange: (open: boolean) => void;
+  forceActiveId?: string;
 }
 
 export function Navbar({
@@ -52,8 +53,10 @@ export function Navbar({
   onToggleTheme,
   mobileOpen,
   onMobileOpenChange,
+  forceActiveId,
 }: NavbarProps) {
-  const activeId = useScrollSpy(ALL_TRACKED_IDS);
+  const scrolledId = useScrollSpy(ALL_TRACKED_IDS, 150, Boolean(forceActiveId));
+  const activeId = forceActiveId ?? scrolledId;
   const [moreOpen, setMoreOpen] = useState(false);
 
   const moreWrapRef = useRef<HTMLLIElement | null>(null);

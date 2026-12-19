@@ -10,6 +10,7 @@ interface AppShellProps {
   contact: ContactInfo;
   theme: ThemeMode;
   onToggleTheme: () => void;
+  forceActiveId?: string;
   children: React.ReactNode;
 }
 
@@ -18,6 +19,7 @@ export function AppShell({
   contact,
   theme,
   onToggleTheme,
+  forceActiveId,
   children,
 }: AppShellProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -52,6 +54,7 @@ export function AppShell({
         onToggleTheme={onToggleTheme}
         mobileOpen={mobileOpen}
         onMobileOpenChange={setMobileOpen}
+        forceActiveId={forceActiveId}
       />
       <main id="main-content" ref={mainRef} tabIndex={-1} className="v2-main">
         {children}

@@ -31,11 +31,12 @@ export function CredentialsSummary() {
               ))}
             </ul>
             {profileData.profile.publicResumePath ? (
-              <p className="v2-muted" style={{ marginTop: '0.75rem' }}>
+              <p className="v2-muted" style={{ marginTop: '0.5rem' }}>
                 <a
                   href={resolvePublicAsset(profileData.profile.publicResumePath)}
                   target="_blank"
                   rel="noopener noreferrer"
+                  className="v2-inline-link"
                 >
                   Open redacted public résumé PDF ↗
                 </a>

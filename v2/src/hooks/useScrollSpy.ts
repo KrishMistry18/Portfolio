@@ -1,10 +1,14 @@
 import { useEffect, useState } from 'react';
 
-export function useScrollSpy(sectionIds: readonly string[], offsetPx = 150): string {
+export function useScrollSpy(
+  sectionIds: readonly string[],
+  offsetPx = 150,
+  disabled = false
+): string {
   const [activeId, setActiveId] = useState<string>(sectionIds[0] ?? '');
 
   useEffect(() => {
-    if (typeof window === 'undefined' || sectionIds.length === 0) return;
+    if (disabled || typeof window === 'undefined' || sectionIds.length === 0) return;
 
     const handleScroll = () => {
       let current = sectionIds[0] ?? '';
@@ -30,7 +34,7 @@ export function useScrollSpy(sectionIds: readonly string[], offsetPx = 150): str
       window.removeEventListener('resize', handleScroll);
       window.removeEventListener('hashchange', handleScroll);
     };
-  }, [sectionIds, offsetPx]);
+  }, [sectionIds, offsetPx, disabled]);
 
   return activeId;
 }

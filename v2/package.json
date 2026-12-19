@@ -4,11 +4,17 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
+    "generate:data": "node scripts/generate-public-data.mjs",
+    "predev": "npm run generate:data",
     "dev": "vite",
+    "pretypecheck": "npm run generate:data",
     "typecheck": "tsc --noEmit",
+    "prebuild": "npm run generate:data",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
+    "pretest": "npm run generate:data",
     "test": "node --test tests/*.test.mjs",
+    "prevalidate:schema": "npm run generate:data",
     "validate:schema": "node --test tests/schema.test.mjs"
   },
   "dependencies": {
