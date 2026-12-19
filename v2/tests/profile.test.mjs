@@ -78,7 +78,22 @@ test('profile structure, reconciled dates, LinkedIn, and NIGHTWATCH sanitation',
 
   assert.match(p.projects.find((x) => x.name === 'ImpactGlobe').description, /geopolitical/i);
   assert.match(p.projects.find((x) => x.name === 'HemiSphere').description, /community safety/i);
-  assert.equal(p.projects.find((x) => x.name === 'Symphonix').status, 'in-development');
+  const symphonix = p.projects.find((x) => x.name === 'Symphonix');
+  assert.equal(symphonix.status, 'in-development');
+  assert.ok(Array.isArray(symphonix.ownerReportedCapabilities) && symphonix.ownerReportedCapabilities.length > 0);
+  assert.ok(Array.isArray(symphonix.inDevelopmentCapabilities) && symphonix.inDevelopmentCapabilities.length > 0);
+  assert.ok(Array.isArray(symphonix.plannedCapabilities) && symphonix.plannedCapabilities.length > 0);
+
+  // P2 About & Journey canonical sections
+  assert.ok(p.profile.supportingStatement.length > 10);
+  assert.ok(p.about && p.about.pillars.length === 4);
+  assert.ok(Array.isArray(p.journey) && p.journey.length >= 7);
+  assert.equal(new Set(p.journey.map((j) => j.id)).size, p.journey.length);
+  const milestoneCategories = new Set(p.journey.map((j) => j.category));
+  assert.ok(milestoneCategories.has('education'));
+  assert.ok(milestoneCategories.has('internship'));
+  assert.ok(milestoneCategories.has('training'));
+  assert.ok(milestoneCategories.has('leadership'));
 
   // Ensure unsupported/confidential metrics & receipts are absent
   assert.equal(rawText.includes('74.6%'), false);

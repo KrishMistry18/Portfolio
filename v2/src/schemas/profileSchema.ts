@@ -1,7 +1,9 @@
 import type {
+  AboutInfo,
   ContactInfo,
   EducationInfo,
   ExperienceEntry,
+  JourneyMilestone,
   LeadershipEntry,
   ProfileData,
   ProfileIdentity,
@@ -18,6 +20,22 @@ export class ProfileValidationError extends Error {
     this.issues = issues;
   }
 }
+
+const JOURNEY_CATEGORIES = new Set([
+  'education',
+  'project',
+  'internship',
+  'training',
+  'leadership',
+  'achievement',
+]);
+
+const JOURNEY_STATUSES = new Set([
+  'completed',
+  'ongoing',
+  'active',
+  'in-development',
+]);
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -92,21 +110,14 @@ function validateProfileIdentity(
   }
   assertNonEmptyString(raw.name, 'profile.name', issues);
   assertNonEmptyString(raw.title, 'profile.title', issues);
+  assertNonEmptyString(raw.supportingStatement, 'profile.supportingStatement', issues);
   assertNonEmptyString(raw.brand, 'profile.brand', issues);
   assertNonEmptyString(raw.location, 'profile.location', issues);
   assertNonEmptyString(raw.availability, 'profile.availability', issues);
   assertNonEmptyString(raw.tagline, 'profile.tagline', issues);
   assertNonEmptyString(raw.avatarPath, 'profile.avatarPath', issues);
-  assertOptionalString(
-    raw.avatarOptimizedPath,
-    'profile.avatarOptimizedPath',
-    issues
-  );
-  assertOptionalString(
-    raw.publicResumePath,
-    'profile.publicResumePath',
-    issues
-  );
+  assertOptionalString(raw.avatarOptimizedPath, 'profile.avatarOptimizedPath', issues);
+  assertOptionalString(raw.publicResumePath, 'profile.publicResumePath', issues);
   return raw as unknown as ProfileIdentity;
 }
 
@@ -124,15 +135,9 @@ function validateEducation(
   if (typeof raw.startYear !== 'number' || !Number.isInteger(raw.startYear)) {
     issues.push('education.startYear must be an integer');
   }
-  if (
-    typeof raw.graduationYear !== 'number' ||
-    !Number.isInteger(raw.graduationYear)
-  ) {
+  if (typeof raw.graduationYear !== 'number' || !Number.isInteger(raw.graduationYear)) {
     issues.push('education.graduationYear must be an integer');
-  } else if (
-    typeof raw.startYear === 'number' &&
-    raw.graduationYear < raw.startYear
-  ) {
+  } else if (typeof raw.startYear === 'number' && raw.graduationYear < raw.startYear) {
     issues.push('education.graduationYear must be >= education.startYear');
   }
   if (typeof raw.cgpa !== 'number' || raw.cgpa <= 0 || raw.cgpa > 10) {
@@ -144,10 +149,31 @@ function validateEducation(
   return raw as unknown as EducationInfo;
 }
 
-function validateExperience(
-  raw: unknown,
-  issues: string[]
-): ExperienceEntry[] {
+function validateAbout(raw: unknown, issues: string[]): AboutInfo | null {
+  if (!isRecord(raw)) {
+    issues.push('about must be an object');
+    return null;
+  }
+  assertNonEmptyString(raw.editorialIntro, 'about.editorialIntro', issues);
+  if (!Array.isArray(raw.pillars) || raw.pillars.length === 0) {
+    issues.push('about.pillars must be a non-empty array');
+    return null;
+  }
+  raw.pillars.forEach((pillar, idx) => {
+    const p = `about.pillars[${idx}]`;
+    if (!isRecord(pillar)) {
+      issues.push(`${p} must be an object`);
+      return;
+    }
+    assertNonEmptyString(pillar.id, `${p}.id`, issues);
+    assertNonEmptyString(pillar.title, `${p}.title`, issues);
+    assertNonEmptyString(pillar.eyebrow, `${p}.eyebrow`, issues);
+    assertNonEmptyString(pillar.summary, `${p}.summary`, issues);
+  });
+  return raw as unknown as AboutInfo;
+}
+
+function validateExperience(raw: unknown, issues: string[]): ExperienceEntry[] {
   if (!Array.isArray(raw)) {
     issues.push('experience must be an array');
     return [];
@@ -163,23 +189,13 @@ function validateExperience(
     if (entry.programType !== 'internship' && entry.programType !== 'training') {
       issues.push(`${p}.programType must be "internship" or "training"`);
     }
-    if (
-      assertNonEmptyString(entry.start, `${p}.start`, issues) &&
-      !isIsoDateOrMonth(entry.start)
-    ) {
+    if (assertNonEmptyString(entry.start, `${p}.start`, issues) && !isIsoDateOrMonth(entry.start)) {
       issues.push(`${p}.start must match YYYY-MM or YYYY-MM-DD`);
     }
-    if (
-      assertNonEmptyString(entry.end, `${p}.end`, issues) &&
-      !isIsoDateOrMonth(entry.end)
-    ) {
+    if (assertNonEmptyString(entry.end, `${p}.end`, issues) && !isIsoDateOrMonth(entry.end)) {
       issues.push(`${p}.end must match YYYY-MM or YYYY-MM-DD`);
     }
-    if (
-      typeof entry.start === 'string' &&
-      typeof entry.end === 'string' &&
-      entry.start > entry.end
-    ) {
+    if (typeof entry.start === 'string' && typeof entry.end === 'string' && entry.start > entry.end) {
       issues.push(`${p}.start must be <= ${p}.end`);
     }
     if (entry.status !== 'completed' && entry.status !== 'active') {
@@ -225,6 +241,15 @@ function validateProjects(raw: unknown, issues: string[]): ProjectEntry[] {
     }
     assertNonEmptyString(proj.description, `${p}.description`, issues);
     assertStringArray(proj.highlights, `${p}.highlights`, issues);
+    if (proj.ownerReportedCapabilities !== undefined) {
+      assertStringArray(proj.ownerReportedCapabilities, `${p}.ownerReportedCapabilities`, issues);
+    }
+    if (proj.inDevelopmentCapabilities !== undefined) {
+      assertStringArray(proj.inDevelopmentCapabilities, `${p}.inDevelopmentCapabilities`, issues);
+    }
+    if (proj.plannedCapabilities !== undefined) {
+      assertStringArray(proj.plannedCapabilities, `${p}.plannedCapabilities`, issues);
+    }
     assertOptionalString(proj.hardestDecision, `${p}.hardestDecision`, issues);
     assertStringArray(proj.technologies, `${p}.technologies`, issues);
     if (assertOptionalString(proj.liveUrl, `${p}.liveUrl`, issues) && proj.liveUrl) {
@@ -234,11 +259,7 @@ function validateProjects(raw: unknown, issues: string[]): ProjectEntry[] {
       validateUrl(proj.repoUrl, `${p}.repoUrl`, issues);
     }
     assertOptionalString(proj.imagePath, `${p}.imagePath`, issues);
-    assertOptionalString(
-      proj.optimizedImagePath,
-      `${p}.optimizedImagePath`,
-      issues
-    );
+    assertOptionalString(proj.optimizedImagePath, `${p}.optimizedImagePath`, issues);
   });
   return raw as unknown as ProjectEntry[];
 }
@@ -254,10 +275,7 @@ function validateSkills(raw: unknown, issues: string[]): SkillsTaxonomy {
   return raw as unknown as SkillsTaxonomy;
 }
 
-function validateLeadership(
-  raw: unknown,
-  issues: string[]
-): LeadershipEntry[] {
+function validateLeadership(raw: unknown, issues: string[]): LeadershipEntry[] {
   if (!Array.isArray(raw)) {
     issues.push('leadership must be an array');
     return [];
@@ -270,23 +288,13 @@ function validateLeadership(
     }
     assertNonEmptyString(entry.role, `${p}.role`, issues);
     assertNonEmptyString(entry.organization, `${p}.organization`, issues);
-    if (
-      assertNonEmptyString(entry.start, `${p}.start`, issues) &&
-      !isIsoDateOrMonth(entry.start)
-    ) {
+    if (assertNonEmptyString(entry.start, `${p}.start`, issues) && !isIsoDateOrMonth(entry.start)) {
       issues.push(`${p}.start must match YYYY-MM or YYYY-MM-DD`);
     }
     if (entry.end !== null) {
-      if (
-        assertNonEmptyString(entry.end, `${p}.end`, issues) &&
-        !isIsoDateOrMonth(entry.end)
-      ) {
+      if (assertNonEmptyString(entry.end, `${p}.end`, issues) && !isIsoDateOrMonth(entry.end)) {
         issues.push(`${p}.end must match YYYY-MM or YYYY-MM-DD, or null`);
-      } else if (
-        typeof entry.start === 'string' &&
-        typeof entry.end === 'string' &&
-        entry.start > entry.end
-      ) {
+      } else if (typeof entry.start === 'string' && typeof entry.end === 'string' && entry.start > entry.end) {
         issues.push(`${p}.start must be <= ${p}.end`);
       }
     }
@@ -296,6 +304,42 @@ function validateLeadership(
     assertOptionalString(entry.logoPath, `${p}.logoPath`, issues);
   });
   return raw as unknown as LeadershipEntry[];
+}
+
+function validateJourney(raw: unknown, issues: string[]): JourneyMilestone[] {
+  if (!Array.isArray(raw) || raw.length === 0) {
+    issues.push('journey must be a non-empty array');
+    return [];
+  }
+  const seenIds = new Set<string>();
+  raw.forEach((entry, idx) => {
+    const p = `journey[${idx}]`;
+    if (!isRecord(entry)) {
+      issues.push(`${p} must be an object`);
+      return;
+    }
+    if (assertNonEmptyString(entry.id, `${p}.id`, issues)) {
+      if (seenIds.has(entry.id)) {
+        issues.push(`${p}.id ("${entry.id}") is duplicated`);
+      }
+      seenIds.add(entry.id);
+    }
+    assertNonEmptyString(entry.title, `${p}.title`, issues);
+    assertNonEmptyString(entry.dateLabel, `${p}.dateLabel`, issues);
+    assertNonEmptyString(entry.organization, `${p}.organization`, issues);
+    if (typeof entry.category !== 'string' || !JOURNEY_CATEGORIES.has(entry.category)) {
+      issues.push(`${p}.category is invalid`);
+    }
+    if (typeof entry.status !== 'string' || !JOURNEY_STATUSES.has(entry.status)) {
+      issues.push(`${p}.status is invalid`);
+    }
+    assertNonEmptyString(entry.summary, `${p}.summary`, issues);
+    assertStringArray(entry.highlights, `${p}.highlights`, issues);
+    if (entry.tags !== undefined) {
+      assertStringArray(entry.tags, `${p}.tags`, issues);
+    }
+  });
+  return raw as unknown as JourneyMilestone[];
 }
 
 function validateContact(raw: unknown, issues: string[]): ContactInfo | null {
@@ -329,10 +373,12 @@ export function validateProfile(raw: unknown): ProfileData {
 
   validateProfileIdentity(raw.profile, issues);
   validateEducation(raw.education, issues);
+  validateAbout(raw.about, issues);
   validateExperience(raw.experience, issues);
   validateProjects(raw.projects, issues);
   validateSkills(raw.skills, issues);
   validateLeadership(raw.leadership, issues);
+  validateJourney(raw.journey, issues);
   validateContact(raw.contact, issues);
   assertStringArray(raw.achievements, 'achievements', issues);
 

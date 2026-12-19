@@ -9,6 +9,7 @@ interface SmartImageProps {
   width?: number;
   height?: number;
   loading?: 'eager' | 'lazy';
+  fetchPriority?: 'high' | 'low' | 'auto';
 }
 
 export function SmartImage({
@@ -19,6 +20,7 @@ export function SmartImage({
   width,
   height,
   loading = 'lazy',
+  fetchPriority,
 }: SmartImageProps) {
   const [failed, setFailed] = useState(false);
 
@@ -42,6 +44,7 @@ export function SmartImage({
         height={height}
         loading={loading}
         decoding="async"
+        fetchPriority={fetchPriority}
         className={className}
         onError={() => setFailed(true)}
       />

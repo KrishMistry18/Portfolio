@@ -1,10 +1,19 @@
 export type WorkStatus = 'completed' | 'active';
 export type ExperienceProgramType = 'internship' | 'training';
 export type ProjectStatus = 'completed' | 'in-development';
+export type JourneyCategory =
+  | 'education'
+  | 'project'
+  | 'internship'
+  | 'training'
+  | 'leadership'
+  | 'achievement';
+export type JourneyStatus = 'completed' | 'ongoing' | 'active' | 'in-development';
 
 export interface ProfileIdentity {
   name: string;
   title: string;
+  supportingStatement: string;
   brand: string;
   location: string;
   availability: string;
@@ -22,6 +31,18 @@ export interface EducationInfo {
   graduationYear: number;
   cgpa: number;
   cgpaScale: number;
+}
+
+export interface AboutPillar {
+  id: string;
+  title: string;
+  eyebrow: string;
+  summary: string;
+}
+
+export interface AboutInfo {
+  editorialIntro: string;
+  pillars: AboutPillar[];
 }
 
 export interface ExperienceEntry {
@@ -54,12 +75,27 @@ export interface ProjectEntry {
   period?: string;
   description: string;
   highlights: string[];
+  ownerReportedCapabilities?: string[];
+  inDevelopmentCapabilities?: string[];
+  plannedCapabilities?: string[];
   hardestDecision?: string;
   technologies: string[];
   liveUrl?: string;
   repoUrl?: string;
   imagePath?: string;
   optimizedImagePath?: string;
+}
+
+export interface JourneyMilestone {
+  id: string;
+  title: string;
+  dateLabel: string;
+  organization: string;
+  category: JourneyCategory;
+  status: JourneyStatus;
+  summary: string;
+  highlights: string[];
+  tags?: string[];
 }
 
 export type SkillsTaxonomy = Record<string, string[]>;
@@ -74,10 +110,12 @@ export interface ContactInfo {
 export interface ProfileData {
   profile: ProfileIdentity;
   education: EducationInfo;
+  about: AboutInfo;
   experience: ExperienceEntry[];
   projects: ProjectEntry[];
   skills: SkillsTaxonomy;
   leadership: LeadershipEntry[];
+  journey: JourneyMilestone[];
   contact: ContactInfo;
   achievements: string[];
 }

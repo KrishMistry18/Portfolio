@@ -10,12 +10,14 @@ export function buildAssistantSystemContext(data: ProfileData): string {
     profile: {
       name: data.profile.name,
       title: data.profile.title,
+      supportingStatement: data.profile.supportingStatement,
       brand: data.profile.brand,
       location: data.profile.location,
       availability: data.profile.availability,
       tagline: data.profile.tagline,
     },
     education: data.education,
+    about: data.about,
     experience: data.experience.map((exp) => ({
       company: exp.company,
       role: exp.role,
@@ -28,6 +30,7 @@ export function buildAssistantSystemContext(data: ProfileData): string {
       technologies: exp.technologies,
     })),
     leadership: data.leadership,
+    journey: data.journey,
     projects: data.projects.map((proj) => ({
       name: proj.name,
       fullTitle: proj.fullTitle,
@@ -35,6 +38,9 @@ export function buildAssistantSystemContext(data: ProfileData): string {
       period: proj.period,
       description: proj.description,
       highlights: proj.highlights,
+      ownerReportedCapabilities: proj.ownerReportedCapabilities,
+      inDevelopmentCapabilities: proj.inDevelopmentCapabilities,
+      plannedCapabilities: proj.plannedCapabilities,
       hardestDecision: proj.hardestDecision,
       technologies: proj.technologies,
       liveUrl: proj.liveUrl,

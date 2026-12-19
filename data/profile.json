@@ -2,6 +2,7 @@
   "profile": {
     "name": "Krish Hitendra Mistry",
     "title": "AI/ML Developer & Full-Stack Engineer",
+    "supportingStatement": "Building intelligent systems, scalable software and human-centered digital experiences.",
     "brand": "krish.dev",
     "location": "Mumbai, India",
     "availability": "Open to graduate engineering opportunities",
@@ -18,6 +19,35 @@
     "graduationYear": 2027,
     "cgpa": 9.2,
     "cgpaScale": 10
+  },
+  "about": {
+    "editorialIntro": "Final-year B.E. Information Technology student at St. Francis Institute of Technology, Mumbai (2023–2027), combining applied AI/ML engineering with full-stack product delivery, infrastructure governance, and campus community leadership.",
+    "pillars": [
+      {
+        "id": "education",
+        "title": "Education & Foundations",
+        "eyebrow": "2023 – 2027 · 9.2/10 CGPA",
+        "summary": "B.E. Information Technology at St. Francis Institute of Technology, Mumbai, grounded in data structures, algorithms, operating systems, databases, and software architecture."
+      },
+      {
+        "id": "ai-systems",
+        "title": "AI & Intelligent Systems",
+        "eyebrow": "Applied ML & Infrastructure",
+        "summary": "Hands-on ML experimentation across search ranking (~79M rows in DuckDB), NLP pipelines, on-device MobileNetV3 classification, YOLOv8 computer vision, and GPU inference governance."
+      },
+      {
+        "id": "full-stack",
+        "title": "Full-Stack Engineering",
+        "eyebrow": "End-to-End Delivery",
+        "summary": "Building typed, maintainable web and mobile systems using React, Next.js, TypeScript, FastAPI, Django, Node.js, Flutter, SQLite, PostgreSQL, Redis, and Docker."
+      },
+      {
+        "id": "leadership",
+        "title": "Leadership & Social Impact",
+        "eyebrow": "Community & Execution",
+        "summary": "Google Student Ambassador (May–Dec 2026), Cipher Monks Team Leader (since Jun 2025), Head of NSS SFIT (50+ volunteers), and Samadhan '26 Ideathon Organizer (100+ participants)."
+      }
+    ]
   },
   "experience": [
     {
@@ -137,11 +167,30 @@
     },
     {
       "name": "Symphonix",
+      "fullTitle": "Symphonix — Intelligent GPU Inference & Governance Stack",
       "status": "in-development",
       "featured": false,
-      "description": "Intelligent GPU inference scheduling and governance stack.",
+      "period": "2026-08",
+      "description": "Intelligent GPU inference scheduling and governance stack currently under active development.",
       "highlights": [
-        "Currently in active development focusing on GPU inference scheduling, role-based access, and audit logging."
+        "FastAPI and React architecture for single-GPU inference orchestration (owner-reported prototype scope; repository currently private).",
+        "Governance pipeline targeting authentication, role-based access control, sensitive-information checks, and prompt-injection screening.",
+        "Request scheduling, GPU memory availability checks, SHA-256 audit logging, and core automated test coverage."
+      ],
+      "ownerReportedCapabilities": [
+        "FastAPI + React inference management platform and monitoring UI (reported in owner résumé, Aug 2026 – Present; public source verification pending)",
+        "User authentication and role-based access control (RBAC)",
+        "Sensitive-information (PII) and prompt-injection screening gates",
+        "Single-GPU request scheduling and GPU memory checks",
+        "SHA-256-based audit logs and automated tests covering core workflows"
+      ],
+      "inDevelopmentCapabilities": [
+        "End-to-end single-GPU inference orchestration refinements and governance policy hardening",
+        "Public documentation, verification harness, and reproducible benchmark capture"
+      ],
+      "plannedCapabilities": [
+        "Multi-node GPU scheduling across heterogeneous workers",
+        "Production deployment hardening and continuous live telemetry dashboards"
       ],
       "technologies": ["Python", "FastAPI", "React"]
     },
@@ -306,6 +355,114 @@
       "start": "2025-03",
       "end": "2026-05",
       "status": "completed"
+    }
+  ],
+  "journey": [
+    {
+      "id": "started-coding",
+      "title": "Started Coding",
+      "dateLabel": "2022",
+      "organization": "Self-taught · Programming Fundamentals",
+      "category": "education",
+      "status": "completed",
+      "summary": "Wrote my first line of code and built foundational programming scripts from scratch.",
+      "highlights": [
+        "Explored core programming logic and web fundamentals independently before entering university."
+      ]
+    },
+    {
+      "id": "be-it-sfit",
+      "title": "B.E. Information Technology",
+      "dateLabel": "2023 – 2027",
+      "organization": "St. Francis Institute of Technology",
+      "category": "education",
+      "status": "ongoing",
+      "summary": "Pursuing B.E. Information Technology with a 9.2/10 CGPA across DSA, OS, and web fundamentals.",
+      "highlights": [
+        "First year dived deep into DSA, OS, and web fundamentals — the base everything else is built on."
+      ]
+    },
+    {
+      "id": "first-fullstack-projects",
+      "title": "First Full-Stack Projects",
+      "dateLabel": "2024",
+      "organization": "EduCycle & HeritageGuide",
+      "category": "project",
+      "status": "completed",
+      "summary": "Shipped multi-user backends, interactive Leaflet routing, and real-time API integrations.",
+      "highlights": [
+        "Built real-world apps with full backends, interactive maps, and API integrations — working alongside other contributors for the first time.",
+        "Managed Git workflows, code reviews, and feature splits across teammates."
+      ],
+      "tags": ["cross-functional teamwork"]
+    },
+    {
+      "id": "head-of-nss",
+      "title": "Head of NSS",
+      "dateLabel": "Mar 2025 – May 2026",
+      "organization": "SFIT · National Service Scheme",
+      "category": "leadership",
+      "status": "completed",
+      "summary": "Led 50+ student volunteers across community outreach and campus drives.",
+      "highlights": [
+        "Took on community outreach leadership — translating program goals into clear action plans for 50+ volunteers.",
+        "Coordinated faculty and student teams to plan events, manage execution, and complete post-event reporting."
+      ],
+      "tags": ["clear communication"]
+    },
+    {
+      "id": "hackathons-ambassadorship",
+      "title": "Hackathons, Ideathons & Ambassadorship",
+      "dateLabel": "2025 – 2026",
+      "organization": "Colloquium '25 · Samadhan '26 · Cipher Monks · Google",
+      "category": "achievement",
+      "status": "completed",
+      "summary": "Colloquium '25 2nd Prize, Cipher Monks Team Leader (Jun 2025–Present), Samadhan '26 Ideathon Organizer (100+ participants), and Google Student Ambassador (May–Dec 2026).",
+      "highlights": [
+        "Runner-up (2nd Prize) at Colloquium '25, SFIT's national-level competition, and later organized Samadhan '26 with 100+ participants and 3 NGO partnerships.",
+        "Led hackathon teams at Cipher Monks (Jun 2025–Present) and served as Google Student Ambassador (May–Dec 2026) while maintaining a 9.2/10 CGPA."
+      ],
+      "tags": ["leadership under pressure", "time management"]
+    },
+    {
+      "id": "internships-2026",
+      "title": "Applied AI/ML & Web Internships",
+      "dateLabel": "Jun – Oct 2026",
+      "organization": "InAmigos · FlyRank AI · OVA × ORELSE",
+      "category": "internship",
+      "status": "completed",
+      "summary": "Completed 3 engineering internships: InAmigos Foundation (Jun 2026), FlyRank Machine Learning (Jul–Sep 2026), and OVA × ORELSE AI/ML (Jul–Oct 2026).",
+      "highlights": [
+        "Built AI-integrated web features at InAmigos Foundation, analyzed ~79M search rows with DuckDB at FlyRank AI, and completed the 3-month AI/ML internship at OVA × ORELSE."
+      ],
+      "tags": ["applied ML", "NLP", "full-stack"]
+    },
+    {
+      "id": "flyrank-ai-fluency-training",
+      "title": "AI Fluency Training Program",
+      "dateLabel": "Jul – Sep 2026",
+      "organization": "FlyRank AI",
+      "category": "training",
+      "status": "completed",
+      "summary": "Completed the structured FlyRank AI Fluency training track alongside LLM and prompt-engineering coursework.",
+      "highlights": [
+        "Practiced structured LLM workflows, prompt validation, and personal agent prototyping."
+      ],
+      "tags": ["LLM fluency", "prompt validation"]
+    },
+    {
+      "id": "symphonix-and-nightwatch",
+      "title": "Systems Engineering: Symphonix & NIGHTWATCH",
+      "dateLabel": "Aug – Dec 2026",
+      "organization": "FastAPI · React · SQLite · Docker",
+      "category": "project",
+      "status": "in-development",
+      "summary": "Completed the NIGHTWATCH telecom network analytics platform (Dec 2026) and began building Symphonix for GPU inference governance (Aug 2026–Present).",
+      "highlights": [
+        "Completed NIGHTWATCH with a FastAPI REST backend, WAL-mode SQLite ingestion, React NOC UI, and Docker setup.",
+        "Advancing Symphonix single-GPU scheduling and governance guardrails."
+      ],
+      "tags": ["AI infrastructure", "in-development"]
     }
   ],
   "contact": {

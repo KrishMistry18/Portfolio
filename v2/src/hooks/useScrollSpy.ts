@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-export function useScrollSpy(sectionIds: readonly string[], offsetPx = 140): string {
+export function useScrollSpy(sectionIds: readonly string[], offsetPx = 150): string {
   const [activeId, setActiveId] = useState<string>(sectionIds[0] ?? '');
 
   useEffect(() => {
@@ -11,16 +11,25 @@ export function useScrollSpy(sectionIds: readonly string[], offsetPx = 140): str
       for (const id of sectionIds) {
         const el = document.getElementById(id);
         if (!el) continue;
-        if (window.scrollY >= el.offsetTop - offsetPx) {
+        if (el.getBoundingClientRect().top <= offsetPx) {
           current = id;
         }
+      }
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+        current = sectionIds[sectionIds.length - 1] ?? current;
       }
       setActiveId(current);
     };
 
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('resize', handleScroll, { passive: true });
+    window.addEventListener('hashchange', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+      window.removeEventListener('hashchange', handleScroll);
+    };
   }, [sectionIds, offsetPx]);
 
   return activeId;

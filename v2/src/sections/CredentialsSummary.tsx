@@ -7,16 +7,16 @@ import { resolvePublicAsset } from '../utils/format';
 export function CredentialsSummary() {
   return (
     <section
-      id="credentials"
-      aria-labelledby="credentials-heading"
+      id="trophy-room"
+      aria-labelledby="trophy-room-heading"
       className="v2-section"
     >
       <div className="v2-container">
         <SectionHeader
-          headingId="credentials-heading"
-          eyebrow="/ CREDENTIALS & PRIVACY GATE"
-          title="Achievements & Verified Skills"
-          subtitle="Only privacy-reviewed public assets (including the redacted public résumé PDF and 15 clean certificate previews) reside in v2/public."
+          headingId="trophy-room-heading"
+          eyebrow="/ TROPHY ROOM & CREDENTIALS · PENDING P6 REDESIGN"
+          title="Achievements & Privacy-Reviewed Credentials"
+          subtitle="Only privacy-reviewed public assets (including the redacted public résumé PDF and clean certificate previews) reside in v2/public; full Trophy Room gallery arrives in Phase P6."
         />
 
         <div className="v2-cards-grid">

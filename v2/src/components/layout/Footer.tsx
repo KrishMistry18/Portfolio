@@ -12,7 +12,7 @@ export function Footer({ profile, contact }: FooterProps) {
         <div>
           <strong className="v2-brand">{profile.brand}</strong>
           <p className="v2-footer-note">
-            Phase P1 Architecture Foundation — Root legacy portfolio remains the active production baseline until feature parity is verified.
+            Portfolio V2 Development Preview — Root legacy portfolio remains preserved in the repository until feature parity is complete.
           </p>
         </div>
         <div className="v2-footer-links">

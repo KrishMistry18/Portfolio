@@ -15,16 +15,16 @@ export function ProjectsFoundation() {
 
   return (
     <section
-      id="projects"
-      aria-labelledby="projects-heading"
+      id="work"
+      aria-labelledby="work-heading"
       className="v2-section"
     >
       <div className="v2-container">
         <SectionHeader
-          headingId="projects-heading"
-          eyebrow="/ PROJECTS INVENTORY"
+          headingId="work-heading"
+          eyebrow="/ WORK & PROJECTS · PENDING P3 REDESIGN"
           title={`Canonical Project Registry (${completedCount} Completed, ${inDevCount} In Development)`}
-          subtitle="Genuine project screenshots preserved; full showcase redesign deferred to Phase P2."
+          subtitle="Genuine project screenshots preserved from P1; full featured showcase and technical case studies scheduled for Phase P3."
         />
 
         <div className="v2-projects-grid">
