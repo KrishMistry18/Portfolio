@@ -4,237 +4,314 @@
     "title": "AI/ML Developer & Full-Stack Engineer",
     "brand": "krish.dev",
     "location": "Mumbai, India",
-    "availability": "Open to graduate engineering opportunities"
+    "availability": "Open to graduate engineering opportunities",
+    "tagline": "I turn real-world problems into usable full-stack products.",
+    "avatarPath": "assets/profile/My_profile_picture.jpeg",
+    "avatarOptimizedPath": "assets/profile/My_profile_picture.webp",
+    "publicResumePath": "assets/docs/Krish_Mistry_Resume_Public.pdf"
   },
   "education": {
     "institution": "St. Francis Institute of Technology",
+    "shortName": "SFIT, Mumbai",
     "degree": "B.E. Information Technology",
     "startYear": 2023,
     "graduationYear": 2027,
-    "cgpa": 9.2
+    "cgpa": 9.2,
+    "cgpaScale": 10
   },
   "experience": [
     {
       "company": "OVA × ORELSE",
       "role": "AI/ML Developer Intern",
+      "programType": "internship",
       "start": "2026-07-20",
       "end": "2026-10-19",
-      "status": "completed"
+      "status": "completed",
+      "logoPath": "assets/experience/ova.png",
+      "summary": "Completed the 3-month Career Development Internship Program on Artificial Intelligence and Machine Learning at Bharatiya Open Volunteer Association (OVA) with ORELSE Pvt. Ltd. as technology partner.",
+      "highlights": [
+        "Supported data collection, preprocessing, and analysis for training and evaluation.",
+        "Designed and conducted experiments to test hypotheses and validate models.",
+        "Assisted in the development and implementation of AI, ML, and NLP algorithms."
+      ],
+      "technologies": ["Python", "Machine Learning", "NLP"]
     },
     {
       "company": "FlyRank AI",
       "role": "Machine Learning Intern",
+      "programType": "internship",
       "start": "2026-07-01",
       "end": "2026-09-03",
-      "status": "completed"
+      "status": "completed",
+      "logoPath": "assets/experience/flyrank.png",
+      "summary": "Applied Search Intelligence: Google Search Ranking & Discoverability on anonymized FlyRank search data.",
+      "highlights": [
+        "Analyzed large datasets (~79M rows) using DuckDB and Hugging Face datasets.",
+        "Performed signal analysis for search ranking and discoverability.",
+        "Built and trained models focusing on readability and rule extraction."
+      ],
+      "technologies": ["Python", "DuckDB", "Hugging Face", "Machine Learning"]
     },
     {
       "company": "FlyRank AI",
       "role": "AI Fluency",
+      "programType": "training",
       "start": "2026-07-01",
       "end": "2026-09-13",
-      "status": "completed"
+      "status": "completed",
+      "logoPath": "assets/experience/flyrank.png",
+      "summary": "Completed the FlyRank AI Fluency training track focused on practical LLM workflows and personal agent engineering.",
+      "highlights": [
+        "Developed fluency in interacting with large language models and building AI-driven solutions.",
+        "Completed structured training on generative AI capabilities and prompt validation."
+      ],
+      "technologies": ["Generative AI", "LLMs", "Prompt Engineering"]
     },
     {
       "company": "InAmigos Foundation",
       "role": "Web Development Intern",
+      "programType": "internship",
       "start": "2026-06-03",
       "end": "2026-06-18",
-      "status": "completed"
+      "status": "completed",
+      "logoPath": "assets/experience/inamigos.png",
+      "summary": "Built and maintained AI-integrated web features for a social impact platform.",
+      "highlights": [
+        "Developed web features focused on performance and accessibility.",
+        "Shipped production-ready components with the engineering team."
+      ],
+      "technologies": ["Web Development", "AI Integration"]
     }
   ],
   "projects": [
     {
+      "name": "NIGHTWATCH",
+      "fullTitle": "Telecom Network Intelligence & Operations Dashboard",
+      "status": "completed",
+      "featured": true,
+      "period": "2026-12",
+      "description": "Telecom Network Intelligence & Operations Dashboard for streaming KPI telemetry, deterministic outage analytics, and NOC monitoring.",
+      "highlights": [
+        "Bounded streaming ingestion and deduplication pipeline backed by WAL-mode SQLite (~273k cleaned telemetry records; Phase 8 single-worker benchmark > 44k rows/s on isolated DB).",
+        "14-endpoint read-only FastAPI REST service with Pydantic validation and 12/12 independent verification checks.",
+        "React, TypeScript, Tailwind CSS, and Recharts NOC console packaged with Docker."
+      ],
+      "hardestDecision": "Separated deterministic SQLite analytics and bounded API aggregation from the UI so large telemetry histories remain responsive without streaming raw rows to the browser.",
+      "technologies": ["Python", "FastAPI", "React", "TypeScript", "SQLite", "Tailwind CSS", "Recharts", "Docker"],
+      "liveUrl": "https://nightwatch-5cpu.onrender.com/",
+      "repoUrl": "https://github.com/KrishMistry18/DigiPlus"
+    },
+    {
       "name": "ImpactGlobe",
       "status": "completed",
+      "featured": true,
       "description": "Real-time geopolitical and financial intelligence dashboard with a 3D globe.",
-      "technologies": [
-        "Next.js",
-        "TypeScript"
-      ]
-    },
-    {
-      "name": "TransitOps",
-      "status": "completed",
-      "description": "Enterprise fleet & logistics command center.",
-      "technologies": [
-        "React 19",
-        "TypeScript",
-        "Firebase",
-        "Tailwind"
-      ]
-    },
-    {
-      "name": "CrowdPulse",
-      "status": "completed",
-      "description": "Real-time Crowd Analysis Dashboard.",
-      "technologies": [
-        "Python",
-        "Flask",
-        "YOLOv8",
-        "PyTorch",
-        "CUDA",
-        "Hugging Face Spaces"
-      ]
-    },
-    {
-      "name": "AyurWell",
-      "status": "completed",
-      "description": "Educational wellness and Dosha assessment prototype.",
-      "technologies": [
-        "Vite",
-        "React",
-        "Django REST",
-        "Tailwind",
-        "LLMs"
-      ]
-    },
-    {
-      "name": "ChessAnalyzer",
-      "status": "completed",
-      "description": "Browser-based Stockfish engine.",
-      "technologies": [
-        "Next.js 15",
-        "TypeScript",
-        "Stockfish WASM",
-        "Web Workers"
-      ]
-    },
-    {
-      "name": "HeritageGuide",
-      "status": "completed",
-      "description": "Interactive map with routing.",
-      "technologies": [
-        "Django 5",
-        "Leaflet",
-        "Firebase",
-        "Redis",
-        "OpenRouteService APIs"
-      ]
-    },
-    {
-      "name": "EduCycle",
-      "status": "completed",
-      "description": "Verified peer-to-peer marketplace for students.",
-      "technologies": [
-        "Django REST",
-        "React.js",
-        "Stripe",
-        "Redis",
-        "WebSockets"
-      ]
-    },
-    {
-      "name": "WatchParty",
-      "status": "completed",
-      "description": "Real-time synchronized video streaming.",
-      "technologies": [
-        "WebRTC",
-        "Socket.IO",
-        "Node.js"
-      ]
-    },
-    {
-      "name": "Nexus Financial",
-      "status": "completed",
-      "description": "High-performance fintech dashboard.",
-      "technologies": [
-        "Java 22",
-        "MySQL 8",
-        "JDBC"
-      ]
+      "highlights": [
+        "3D globe (Three.js + Leaflet) mapping live geopolitical events with severity tiers and 24-hour replay.",
+        "Gemini 2.0 Flash structured news intelligence mapped to Forex pairs (EUR/USD, XAU/USD).",
+        "Real-time event tracking powered by Next.js and Firebase."
+      ],
+      "hardestDecision": "Debounced Firebase listeners and batched DOM updates outside the Three.js animation loop to avoid frame drops.",
+      "technologies": ["Next.js", "TypeScript", "Three.js", "Leaflet", "Gemini AI", "Firebase"],
+      "liveUrl": "https://impact-globe.vercel.app/",
+      "repoUrl": "https://github.com/KrishMistry18/ImpactGlobe",
+      "imagePath": "assets/projects/impactglobe.png",
+      "optimizedImagePath": "assets/projects/impactglobe.webp"
     },
     {
       "name": "HemiSphere",
       "status": "completed",
+      "featured": true,
       "description": "Community safety and incident reporting mobile application.",
-      "technologies": [
-        "Flutter",
-        "Firebase"
-      ]
+      "highlights": [
+        "MobileNetV3 CNN (Transfer Learning) classifies accidents, construction hazards, and garbage with on-device inference.",
+        "Heuristic regression for local CO2 emissions estimation.",
+        "Flutter + Firebase Firestore backend with real-time community sync."
+      ],
+      "hardestDecision": "Chose on-device MobileNetV3 inference over a cloud API to work offline, eliminate latency, and keep incident photos local.",
+      "technologies": ["Flutter", "TensorFlow", "MobileNetV3", "Firebase", "Python"],
+      "liveUrl": "https://hemisphere-dev.vercel.app/",
+      "repoUrl": "https://github.com/KrishMistry18/Hemisphere",
+      "imagePath": "assets/projects/hemisphere.png",
+      "optimizedImagePath": "assets/projects/hemisphere.webp"
     },
     {
       "name": "Symphonix",
       "status": "in-development",
+      "featured": false,
       "description": "Intelligent GPU inference scheduling and governance stack.",
-      "technologies": [
-        "Python",
-        "FastAPI",
-        "React"
-      ]
+      "highlights": [
+        "Currently in active development focusing on GPU inference scheduling, role-based access, and audit logging."
+      ],
+      "technologies": ["Python", "FastAPI", "React"]
+    },
+    {
+      "name": "TransitOps",
+      "status": "completed",
+      "featured": false,
+      "description": "Enterprise fleet & logistics command center.",
+      "highlights": [
+        "Logistics dashboard bridging hardware tracking, HR, and financial analytics.",
+        "Real-time trip lifecycle planning and fuel intelligence with anomaly detection.",
+        "Role-Based Access Control with gated writes and audit logging."
+      ],
+      "hardestDecision": "Coordinated real-time state across fleet, dispatch, and fuel modules without redundant Firebase fetches.",
+      "technologies": ["React 19", "TypeScript", "Firebase", "Tailwind"],
+      "liveUrl": "https://transit-ops-mu-liard.vercel.app",
+      "repoUrl": "https://github.com/KrishMistry18/TransitOps",
+      "imagePath": "assets/projects/TransitOps.png",
+      "optimizedImagePath": "assets/projects/TransitOps.webp"
+    },
+    {
+      "name": "CrowdPulse",
+      "status": "completed",
+      "featured": false,
+      "description": "Real-time Crowd Analysis Dashboard.",
+      "highlights": [
+        "Real-time object detection and density mapping pipelines using YOLOv8.",
+        "Flask web dashboard with passkey authentication and dynamic hotspot zones.",
+        "Deployed on Hugging Face Spaces with PyTorch and CUDA acceleration."
+      ],
+      "hardestDecision": "Moved AI inference to NVIDIA GPU (CUDA 12.1) and optimized YOLOv8 tracking for low-latency alerts.",
+      "technologies": ["Python", "Flask", "YOLOv8", "PyTorch", "CUDA", "Hugging Face Spaces"],
+      "liveUrl": "https://krishmistry18-crowdpulse.hf.space/",
+      "repoUrl": "https://github.com/KrishMistry18/CrowdPulse",
+      "imagePath": "assets/projects/CrowdPulse.png",
+      "optimizedImagePath": "assets/projects/CrowdPulse.webp"
+    },
+    {
+      "name": "AyurWell",
+      "status": "completed",
+      "featured": false,
+      "description": "Educational wellness and Dosha assessment prototype.",
+      "highlights": [
+        "Scoring algorithm mapping user survey inputs to Ayurvedic Dosha profiles.",
+        "LLM-assisted personalized wellness plans with Recharts visualization."
+      ],
+      "hardestDecision": "Implemented prompt chaining with validation layers for structured wellness output.",
+      "technologies": ["Vite", "React", "Django REST", "Tailwind", "LLMs"],
+      "liveUrl": "https://ayur-well.vercel.app/",
+      "repoUrl": "https://github.com/KrishMistry18/AyurWell",
+      "imagePath": "assets/projects/AyurWell.png",
+      "optimizedImagePath": "assets/projects/AyurWell.webp"
+    },
+    {
+      "name": "ChessAnalyzer",
+      "status": "completed",
+      "featured": false,
+      "description": "Browser-based Stockfish engine.",
+      "highlights": [
+        "Play-vs-Stockfish with adjustable strength and graceful WASM thread fallback.",
+        "Move classification, multi-PV engine lines, and game summaries with zero backend dependency."
+      ],
+      "hardestDecision": "Ran Stockfish compiled to WebAssembly inside Web Workers via message passing to avoid UI freezes.",
+      "technologies": ["Next.js 15", "TypeScript", "Stockfish WASM", "Web Workers"],
+      "liveUrl": "https://chess-analyzer-qf7v.vercel.app/",
+      "repoUrl": "https://github.com/KrishMistry18/ChessAnalyzer",
+      "imagePath": "assets/projects/chessanalyzer.png",
+      "optimizedImagePath": "assets/projects/chessanalyzer.webp"
+    },
+    {
+      "name": "HeritageGuide",
+      "status": "completed",
+      "featured": false,
+      "description": "Interactive map with routing.",
+      "highlights": [
+        "Dynamic map integration using Leaflet and OpenStreetMap.",
+        "Full-stack Django architecture with slot booking, auth, and Firebase real-time reviews."
+      ],
+      "hardestDecision": "Integrated OpenRouteService APIs and cached frequent routes in Redis to cut API cost and latency.",
+      "technologies": ["Django 5", "Leaflet", "Firebase", "Redis", "OpenRouteService APIs"],
+      "liveUrl": "https://heritage-guide.vercel.app/",
+      "repoUrl": "https://github.com/KrishMistry18/HeritageGuide",
+      "imagePath": "assets/projects/heritageguide.png",
+      "optimizedImagePath": "assets/projects/heritageguide.webp"
+    },
+    {
+      "name": "EduCycle",
+      "status": "completed",
+      "featured": false,
+      "description": "Verified peer-to-peer marketplace for students.",
+      "highlights": [
+        "Stripe integration for student-to-student transactions.",
+        "PWA architecture for offline browsing and Redis caching for feed latency."
+      ],
+      "hardestDecision": "Decoupled real-time P2P chat via WebSockets while keeping transactional data in Django.",
+      "technologies": ["Django REST", "React.js", "Stripe", "Redis", "WebSockets"],
+      "liveUrl": "https://edu-cycle-five.vercel.app/",
+      "repoUrl": "https://github.com/KrishMistry18/EduCycle",
+      "imagePath": "assets/projects/EduCycle.png",
+      "optimizedImagePath": "assets/projects/EduCycle.webp"
+    },
+    {
+      "name": "WatchParty",
+      "status": "completed",
+      "featured": false,
+      "description": "Real-time synchronized video streaming.",
+      "highlights": [
+        "Custom WebRTC signaling server using Socket.IO for low-latency peer connections.",
+        "Timestamp synchronization algorithms for P2P playback alignment."
+      ],
+      "hardestDecision": "Used a pure P2P mesh for smaller rooms with Socket.IO purely orchestrating signaling.",
+      "technologies": ["WebRTC", "Socket.IO", "Node.js"],
+      "liveUrl": "https://watchparty-42dp.onrender.com/",
+      "repoUrl": "https://github.com/KrishMistry18/WatchParty",
+      "imagePath": "assets/projects/WatchParty.png",
+      "optimizedImagePath": "assets/projects/WatchParty.webp"
+    },
+    {
+      "name": "Nexus Financial",
+      "status": "completed",
+      "featured": false,
+      "description": "High-performance fintech dashboard.",
+      "highlights": [
+        "Double-entry ledger system in Java for atomic, ACID-compliant transactions.",
+        "JDBC prepared statements and dual-table audit trail."
+      ],
+      "hardestDecision": "Used MySQL row-level locking (SELECT ... FOR UPDATE) to prevent concurrent race conditions.",
+      "technologies": ["Java 22", "MySQL 8", "JDBC"],
+      "repoUrl": "https://github.com/KrishMistry18/Nexus-Financial",
+      "imagePath": "assets/projects/Nexus.png",
+      "optimizedImagePath": "assets/projects/Nexus.webp"
     }
   ],
   "skills": {
-    "Frontend": [
-      "React 19",
-      "Next.js 15",
-      "Vite",
-      "Tailwind",
-      "HTML",
-      "CSS",
-      "TypeScript",
-      "JavaScript"
-    ],
-    "Backend": [
-      "Node.js",
-      "Django 5",
-      "Django REST",
-      "Flask",
-      "Java 22",
-      "Spring Boot",
-      "Python",
-      "FastAPI"
-    ],
-    "AI/ML": [
-      "TensorFlow",
-      "PyTorch",
-      "CUDA 12.1",
-      "YOLOv8",
-      "MobileNetV3",
-      "LLMs",
-      "Machine Learning",
-      "AI Integrations"
-    ],
-    "Databases": [
-      "Firebase",
-      "Firestore",
-      "Redis",
-      "MySQL 8",
-      "MongoDB",
-      "NoSQL",
-      "DuckDB",
-      "SQLite"
-    ],
-    "Mobile": [
-      "Flutter"
-    ],
-    "Tools": [
-      "WebRTC",
-      "Socket.IO",
-      "Leaflet",
-      "Stripe",
-      "Docker",
-      "Git",
-      "GitHub",
-      "Vercel"
-    ]
+    "Frontend": ["React 19", "Next.js 15", "Vite", "Tailwind", "HTML", "CSS", "TypeScript", "JavaScript"],
+    "Backend": ["Node.js", "Django 5", "Django REST", "Flask", "Java 22", "Spring Boot", "Python", "FastAPI"],
+    "AI/ML": ["TensorFlow", "PyTorch", "CUDA 12.1", "YOLOv8", "MobileNetV3", "LLMs", "Machine Learning", "AI Integrations"],
+    "Databases": ["Firebase", "Firestore", "Redis", "MySQL 8", "MongoDB", "NoSQL", "DuckDB", "SQLite"],
+    "Mobile": ["Flutter"],
+    "Tools": ["WebRTC", "Socket.IO", "Leaflet", "Stripe", "Docker", "Git", "GitHub", "Vercel"]
   },
   "leadership": [
     {
       "role": "Google Student Ambassador",
+      "organization": "Google",
       "start": "2026-05",
-      "end": "2026-12"
+      "end": "2026-12",
+      "status": "completed",
+      "logoPath": "assets/experience/gsa.jpeg"
+    },
+    {
+      "role": "Team Leader",
+      "organization": "Cipher Monks",
+      "start": "2025-06",
+      "end": null,
+      "status": "active",
+      "logoPath": "assets/experience/cipher-monks-logo.png"
     },
     {
       "role": "Head of NSS",
+      "organization": "St. Francis Institute of Technology",
       "start": "2025-03",
-      "end": "2026-05"
+      "end": "2026-05",
+      "status": "completed"
     }
   ],
   "contact": {
     "email": "mistrykrish2005@gmail.com",
     "github": "https://github.com/KrishMistry18",
-    "linkedin": "https://www.linkedin.com/in/krish-mistry/",
+    "linkedin": "https://linkedin.com/in/krishmistry18",
     "portfolio": "https://portfolio-eta-pied-17.vercel.app/"
   },
   "achievements": [

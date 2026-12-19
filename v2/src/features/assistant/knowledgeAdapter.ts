@@ -1,0 +1,81 @@
+import type { ProfileData } from '../../types/profile';
+
+/**
+ * Single-source-of-truth adapter for the AI Assistant.
+ * Ensures the assistant consumes the exact schema-validated ProfileData
+ * instead of maintaining a separate duplicate knowledge file.
+ */
+export function buildAssistantSystemContext(data: ProfileData): string {
+  const sanitizedProfile = {
+    profile: {
+      name: data.profile.name,
+      title: data.profile.title,
+      brand: data.profile.brand,
+      location: data.profile.location,
+      availability: data.profile.availability,
+      tagline: data.profile.tagline,
+    },
+    education: data.education,
+    experience: data.experience.map((exp) => ({
+      company: exp.company,
+      role: exp.role,
+      programType: exp.programType,
+      start: exp.start,
+      end: exp.end,
+      status: exp.status,
+      summary: exp.summary,
+      highlights: exp.highlights,
+      technologies: exp.technologies,
+    })),
+    leadership: data.leadership,
+    projects: data.projects.map((proj) => ({
+      name: proj.name,
+      fullTitle: proj.fullTitle,
+      status: proj.status,
+      period: proj.period,
+      description: proj.description,
+      highlights: proj.highlights,
+      hardestDecision: proj.hardestDecision,
+      technologies: proj.technologies,
+      liveUrl: proj.liveUrl,
+      repoUrl: proj.repoUrl,
+    })),
+    skills: data.skills,
+    contact: data.contact,
+    achievements: data.achievements,
+  };
+
+  return [
+    `You are the portfolio assistant for ${data.profile.name} (${data.profile.brand}).`,
+    'Answer strictly using the canonical verified JSON payload below.',
+    'Do not invent salaries, home addresses, private phone numbers, or unverified metrics.',
+    JSON.stringify(sanitizedProfile),
+  ].join('\n\n');
+}
+
+export function generateCanonicalFallbackReply(
+  query: string,
+  data: ProfileData
+): string {
+  const q = query.toLowerCase();
+
+  if (q.includes('salary') || q.includes('address') || q.includes('phone')) {
+    return "I don't have that information in Krish's public profile.";
+  }
+
+  for (const project of data.projects) {
+    if (q.includes(project.name.toLowerCase())) {
+      return `**${project.name}** (${project.status}) — ${project.description} Stack: ${project.technologies.map((t) => `\`${t}\``).join(', ')}.`;
+    }
+  }
+
+  if (q.includes('contact') || q.includes('email') || q.includes('github') || q.includes('linkedin')) {
+    return `Reach Krish at [${data.contact.email}](mailto:${data.contact.email}) or via [GitHub](${data.contact.github}) and [LinkedIn](${data.contact.linkedin}).`;
+  }
+
+  if (q.includes('who is') || q.includes('about krish')) {
+    return `**${data.profile.name}** is an *${data.profile.title}* based in ${data.profile.location} (${data.education.degree}, ${data.education.institution}, ${data.education.cgpa}/${data.education.cgpaScale} CGPA).`;
+  }
+
+  return "I don't have that information in Krish's public profile.";
+}

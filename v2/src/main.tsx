@@ -1,6 +1,10 @@
 import React from 'react';
-import {createRoot} from 'react-dom/client';
-import profile from '../../data/profile.json';
+import { createRoot } from 'react-dom/client';
+import { App } from './app/App';
 import './styles.css';
-function App(){const [light,setLight]=React.useState(false);return <main data-theme={light?'light':'dark'}><header><strong>{profile.profile.brand}</strong><button onClick={()=>setLight(!light)} aria-pressed={light}>Toggle theme</button></header><section><p className="eyebrow">ENGINEERING · INTELLIGENCE · INNOVATION</p><h1>{profile.profile.name}</h1><h2>{profile.profile.title}</h2><p>{profile.profile.availability}</p><div className="stats"><article>{profile.education.cgpa}/10 CGPA</article><article>{profile.experience.filter(x=>x.status==='completed').length} completed experience entries</article><article>{profile.education.graduationYear} graduation</article></div></section><section><h2>Project inventory</h2><div className="stats">{profile.projects.map(p=><article key={p.name}><h3>{p.name}</h3><p>{p.description}</p><small>{p.status}</small></article>)}</div></section><footer>Development preview — legacy portfolio remains the production implementation.</footer></main>};
-createRoot(document.getElementById('root')!).render(<React.StrictMode><App/></React.StrictMode>);
+
+createRoot(document.getElementById('root')!).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+);
