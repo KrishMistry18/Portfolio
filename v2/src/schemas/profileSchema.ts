@@ -261,6 +261,7 @@ function validateExperience(raw: unknown, issues: string[]): ExperienceEntry[] {
       assertStringArray(entry.capabilities, `${p}.capabilities`, issues);
     }
     assertStringArray(entry.technologies, `${p}.technologies`, issues);
+    assertOptionalString(entry.completionCredentialId, `${p}.completionCredentialId`, issues);
     assertOptionalString(entry.documentStatusNote, `${p}.documentStatusNote`, issues);
   });
   return raw as unknown as ExperienceEntry[];
@@ -603,19 +604,28 @@ function validateSkillCatalog(
   return raw as unknown as SkillCategoryCatalog[];
 }
 
-function validateLeadership(raw: unknown, issues: string[]): LeadershipEntry[] {
+function validateLeadership(
+  raw: unknown,
+  issues: string[]
+): LeadershipEntry[] {
   if (!Array.isArray(raw)) {
     issues.push('leadership must be an array');
     return [];
   }
+  const seenIds = new Set<string>();
   raw.forEach((entry, idx) => {
     const p = `leadership[${idx}]`;
     if (!isRecord(entry)) {
       issues.push(`${p} must be an object`);
       return;
     }
+    if (entry.id !== undefined && assertNonEmptyString(entry.id, `${p}.id`, issues)) {
+      if (seenIds.has(entry.id)) issues.push(`${p}.id ("${entry.id}") is duplicated`);
+      seenIds.add(entry.id);
+    }
     assertNonEmptyString(entry.role, `${p}.role`, issues);
     assertNonEmptyString(entry.organization, `${p}.organization`, issues);
+    assertOptionalString(entry.organizationGroupId, `${p}.organizationGroupId`, issues);
     if (assertNonEmptyString(entry.start, `${p}.start`, issues) && !isIsoDateOrMonth(entry.start)) {
       issues.push(`${p}.start must match YYYY-MM or YYYY-MM-DD`);
     }
@@ -630,6 +640,13 @@ function validateLeadership(raw: unknown, issues: string[]): LeadershipEntry[] {
       issues.push(`${p}.status must be "completed" or "active"`);
     }
     assertOptionalString(entry.logoPath, `${p}.logoPath`, issues);
+    assertOptionalString(entry.logoOptimizedPath, `${p}.logoOptimizedPath`, issues);
+    assertOptionalString(entry.tenureLabel, `${p}.tenureLabel`, issues);
+    assertOptionalString(entry.credentialNote, `${p}.credentialNote`, issues);
+    assertOptionalString(entry.summary, `${p}.summary`, issues);
+    if (entry.highlights !== undefined) assertStringArray(entry.highlights, `${p}.highlights`, issues);
+    if (entry.supportedEvents !== undefined) assertStringArray(entry.supportedEvents, `${p}.supportedEvents`, issues);
+    if (entry.relatedCredentialIds !== undefined) assertStringArray(entry.relatedCredentialIds, `${p}.relatedCredentialIds`, issues);
   });
   return raw as unknown as LeadershipEntry[];
 }
@@ -712,7 +729,9 @@ export function validateProfile(raw: unknown): ProfileData {
   validateLeadership(raw.leadership, issues);
   validateJourney(raw.journey, issues);
   validateContact(raw.contact, issues);
-  assertStringArray(raw.achievements, 'achievements', issues);
+  if (raw.achievements !== undefined) {
+    assertStringArray(raw.achievements, 'achievements', issues);
+  }
 
   if (issues.length > 0) {
     throw new ProfileValidationError(issues);

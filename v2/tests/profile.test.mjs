@@ -138,6 +138,7 @@ test('all referenced v2 public assets exist and sensitive documents/PII are excl
     assert.equal(lower.includes('offer-letter'), false, `Offer letter leaked into v2/public: ${filePath}`);
     assert.equal(lower.includes('contract'), false, `Contract leaked into v2/public: ${filePath}`);
     assert.equal(lower.includes('recommendation'), false, `Recommendation leaked into v2/public: ${filePath}`);
-    assert.equal(lower.includes('nss_'), false, `Unredacted NSS certificate leaked into v2/public: ${filePath}`);
+    assert.equal(lower.includes('nss_head_certificate'), false, `Unredacted NSS JPG leaked into v2/public: ${filePath}`);
+    assert.equal(lower.includes('nss_volunteer.jpg'), false, `Unredacted NSS JPG leaked into v2/public: ${filePath}`);
   }
 });

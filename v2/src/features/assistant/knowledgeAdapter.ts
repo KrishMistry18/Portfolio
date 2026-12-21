@@ -1,11 +1,15 @@
-import type { ProfileData } from '../../types/profile';
+import type { CredentialEntry, ProfileData } from '../../types/profile';
 
 /**
  * Single-source-of-truth adapter for the AI Assistant.
  * Ensures the assistant consumes the exact schema-validated ProfileData
  * instead of maintaining a separate duplicate knowledge file.
  */
-export function buildAssistantSystemContext(data: ProfileData): string {
+export function buildAssistantSystemContext(
+  data: ProfileData,
+  credentials?: readonly CredentialEntry[]
+): string {
+  const credentialSource = credentials ?? data.credentials ?? data.featuredCredentials ?? [];
   const sanitizedProfile = {
     profile: {
       name: data.profile.name,
@@ -77,6 +81,23 @@ export function buildAssistantSystemContext(data: ProfileData): string {
         evidenceNote: item.evidenceNote,
       })),
     })),
+    credentialSummary: data.credentialSummary,
+    credentials: credentialSource.map((cred) => ({
+      id: cred.id,
+      title: cred.title,
+      issuer: cred.issuer,
+      coIssuers: cred.coIssuers,
+      category: cred.category,
+      credentialType: cred.credentialType,
+      evidenceStatus: cred.evidenceStatus,
+      dateLabel: cred.dateLabel,
+      issuedDate: cred.issuedDate,
+      projectName: cred.projectName,
+      experienceId: cred.experienceId,
+      programLinkId: cred.programLinkId,
+      groupedVariantCount: cred.groupedVariantCount,
+      summary: cred.summary,
+    })),
     contact: data.contact,
     achievements: data.achievements,
   };
@@ -84,19 +105,60 @@ export function buildAssistantSystemContext(data: ProfileData): string {
   return [
     `You are the portfolio assistant for ${data.profile.name} (${data.profile.brand}).`,
     'Answer strictly using the canonical verified JSON payload below.',
-    'Do not invent salaries, home addresses, private phone numbers, or unverified metrics.',
+    'Distinguish verified competition awards from participation credentials, note that 6 Anthropic Academy courses are recorded at aggregate program level under FlyRank AI Fluency across 14 unique Anthropic courses without asserting which specific individual titles were tied to FlyRank unless documented, keep Google Student Ambassador role tenure (May–Dec 2026) separate from the Semester 1 certificate date (4 Nov 2026), and never invent salaries, home addresses, private phone numbers, or unverified metrics.',
     JSON.stringify(sanitizedProfile),
   ].join('\n\n');
 }
 
 export function generateCanonicalFallbackReply(
   query: string,
-  data: ProfileData
+  data: ProfileData,
+  credentials?: readonly CredentialEntry[]
 ): string {
   const q = query.toLowerCase();
+  const creds = credentials ?? data.credentials ?? data.featuredCredentials ?? [];
 
   if (q.includes('salary') || q.includes('address') || q.includes('phone')) {
     return "I don't have that information in Krish's public profile.";
+  }
+
+  if (q.includes('iccc') || q.includes('chess championship')) {
+    const iccc = creds.find((c) => c.id === 'iccc-autumn-2026');
+    if (iccc) {
+      return `**${iccc.title}** (${iccc.credentialType}): ${iccc.summary}`;
+    }
+  }
+
+  if (q.includes('colloquium')) {
+    const award = creds.find((c) => c.id === 'colloquium-2025-second-prize');
+    if (award) {
+      return `**${award.title}** (${award.dateLabel}) — ${award.summary}`;
+    }
+  }
+
+  if (q.includes('google student ambassador') || q.includes('gsa')) {
+    const gsa = data.leadership.find((l) => l.role === 'Google Student Ambassador');
+    if (gsa) {
+      return `**${gsa.role}** @ ${gsa.organization} (${gsa.start} to ${gsa.end}). ${gsa.credentialNote ?? ''}`.trim();
+    }
+  }
+
+  if (q.includes('cipher monks')) {
+    const cm = data.leadership.find((l) => l.organization === 'Cipher Monks');
+    if (cm) {
+      return `**${cm.role}** @ ${cm.organization} (${cm.start} – Present, ${cm.status}). ${cm.summary ?? ''}`.trim();
+    }
+  }
+
+  if (q.includes('anthropic') || q.includes('claude')) {
+    const count =
+      data.credentialSummary?.anthropicCourseCount ??
+      creds.filter((c) => c.issuer === 'Anthropic Academy').length;
+    const flyrankCount =
+      data.credentialSummary?.flyrankCourseCount ??
+      data.experience.find((e) => e.id === 'flyrank-ai-fluency')?.verifiedCourseCount ??
+      6;
+    return `Krish completed ${count} unique Anthropic Academy courses, including ${flyrankCount} recorded at program level within the FlyRank AI Fluency track (without double counting individual course titles).`;
   }
 
   for (const project of data.projects) {

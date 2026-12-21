@@ -115,3 +115,7 @@ export function buildSeoMetadata(
 ) {
   return selectors.buildSeoMetadata(data, activeProject);
 }
+
+export function getSortedLeadership(data: ProfileData = profileData) {
+  return selectors.getSortedLeadership(data);
+}

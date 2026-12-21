@@ -70,3 +70,18 @@
 | `assets/experience/flyrank.png` | Org Logo | FlyRank AI | 264,022 | 12,720 | `assets/experience/flyrank.{png,webp}` |
 | `assets/experience/ova.png` | Org Logo | OVA × ORELSE | 11,492 | 1,448 | `assets/experience/ova.{png,webp}` |
 | `assets/experience/cipher-monks-logo.png` | Org Logo | Cipher Monks | 240,899 | 21,702 | `assets/experience/cipher-monks-logo.{png,webp}` |
+
+---
+
+## P6 Credential Redaction & Public Preview Ledger
+
+- **Script:** `v2/scripts/prepare-credentials.py` (reads original `assets/certificates/` and `assets/experience/` non-destructively; outputs metadata-stripped WebPs in `v2/public/assets/certificates/` with permanent neutral `#181C28` pixel redaction).
+- **Total Files Audited:** `63` files in `assets/certificates/` + `4` completion certificates in `assets/experience/` (`OrElse_Completion_certificate.jpg`, `inamigos-internship-completion-certificate.png`, `completion-machine-learning.pdf`, `completion-ai-fluency.pdf`) + other withheld experience files (`contracts`, `offer-letters`, `recommendation-letter.pdf`).
+- **Deduplication & Representation Totals:**
+  - `67` original certificate/document files across `assets/certificates/` and `assets/experience/` completion records
+  - **Group C Withheld (`2` files):** `AIquiz_student_ambassador_certificate.jpg`, `gemini_game_night_certificate.jpg` (omitted from public gallery; originals preserved)
+  - **Raw PDF / JPG / PNG Originals Excluded from `v2/public/`:** `100%` (only metadata-free `.webp` previews reside in `v2/public/assets/certificates/`)
+  - **Co-Issuer Bootcamp Variants Grouped (`9` files -> `3` programs):** DevTown ML (`GDG`, `MSC GNIT`, `DevTown`), DevTown NoSQL (`GDG`, `MSC MSIT`, `DevTown`), WebAuth Intensive (`GDG`, `MSC MSIT`, `DevTown`)
+  - **Final Public Inventory:** **`35`** canonical unique credentials (`41` grouped co-issuer documents) -> **`41`** base gallery thumbnails (`10,086 B`–`44,454 B`, `1,260,584 B` combined, all `<= 45,000 B`) + **`14`** `-view.webp` high-readability modal variants (`1,280,154 B` combined, loaded strictly on demand) -> **`55`** total `.webp` files (`2,540,738 B` combined, `0` EXIF/XMP/metadata keys).
+- **Updated P1 Previews:** Re-sanitized `ISRO_BAH.webp` and `Google_cloud_GEN_AI.webp` to permanently redact their printed `Certificate ID` values under P6 privacy rules.
+- **Additional Redactions Verified Visually:** Signatures, QR verification codes, third-party verification URLs, enrolment/verification codes, `ICCC` certificate ID & signatories, `NoviTech` certificate ID, corporate/NGO registration IDs, certificate `Sr. No`, and family full name (`NSS_Volunteer.jpg`).

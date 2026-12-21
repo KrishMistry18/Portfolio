@@ -10,7 +10,11 @@ import { Badge } from '../components/ui/Badge';
 import { Card } from '../components/ui/Card';
 import { SectionHeader } from '../components/ui/SectionHeader';
 
-export function ExperienceSection() {
+interface ExperienceSectionProps {
+  onOpenCredential?: (credentialId: string, triggerEl: HTMLElement) => void;
+}
+
+export function ExperienceSection({ onOpenCredential }: ExperienceSectionProps) {
   const entries = getSortedExperience(profileData);
   const stats = getExperienceSummaryStats(profileData);
   const programs = getExperiencePrograms(profileData);
@@ -47,7 +51,11 @@ export function ExperienceSection() {
 
         <div className="v2-exp-grid">
           {entries.map((item) => (
-            <ExperienceCard key={item.id} item={item} />
+            <ExperienceCard
+              key={item.id}
+              item={item}
+              onOpenCredential={onOpenCredential}
+            />
           ))}
         </div>
 

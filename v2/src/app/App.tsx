@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { AppShell } from '../components/layout/AppShell';
 import { profileData } from '../data/profile';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
@@ -7,7 +7,6 @@ import { useTheme } from '../hooks/useTheme';
 import { AboutSection } from '../sections/AboutSection';
 import { ActivityBoundary } from '../sections/ActivityBoundary';
 import { ContactSection } from '../sections/ContactSection';
-import { CredentialsSummary } from '../sections/CredentialsSummary';
 import { CurrentFocusSection } from '../sections/CurrentFocusSection';
 import { ExperienceSection } from '../sections/ExperienceSection';
 import { HeroSection } from '../sections/HeroSection';
@@ -16,10 +15,43 @@ import { JourneyTimeline } from '../sections/JourneyTimeline';
 import { LeadershipSection } from '../sections/LeadershipSection';
 import { ProjectsSection } from '../sections/ProjectsSection';
 import { SkillsSection } from '../sections/SkillsSection';
+import { TrophyRoomSection } from '../sections/TrophyRoomSection';
+import type { CredentialEntry } from '../types/profile';
 
 const CaseStudyView = lazy(
   () => import('../components/projects/CaseStudyView')
 );
+
+const LazyViewerWithData = lazy(async () => {
+  const [{ CertificateViewerModal }, credsModule] = await Promise.all([
+    import('../components/credentials/CertificateViewerModal'),
+    import('../data/public-credentials.generated.json'),
+  ]);
+  const allCredentials = credsModule.default as CredentialEntry[];
+  return {
+    default: function LoadedViewer({
+      activeId,
+      collectionIds,
+      onSelectId,
+      onClose,
+    }: {
+      activeId: string;
+      collectionIds?: readonly string[];
+      onSelectId: (id: string) => void;
+      onClose: () => void;
+    }) {
+      return (
+        <CertificateViewerModal
+          credentials={allCredentials}
+          activeId={activeId}
+          collectionIds={collectionIds}
+          onSelectId={onSelectId}
+          onClose={onClose}
+        />
+      );
+    },
+  };
+});
 
 export function App() {
   const {
@@ -31,6 +63,33 @@ export function App() {
   useDocumentMetadata(activeProject);
   const { theme, toggleTheme } = useTheme();
   const prevInCaseStudyRef = useRef(false);
+
+  const [viewerState, setViewerState] = useState<{
+    credentialId: string;
+    collectionIds?: readonly string[];
+  } | null>(null);
+  const returnFocusElRef = useRef<HTMLElement | null>(null);
+
+  const openCredentialViewer = useCallback(
+    (
+      credentialId: string,
+      triggerEl: HTMLElement,
+      collectionIds?: readonly string[]
+    ) => {
+      returnFocusElRef.current = triggerEl;
+      setViewerState({ credentialId, collectionIds });
+    },
+    []
+  );
+
+  const closeCredentialViewer = useCallback(() => {
+    setViewerState(null);
+    const el = returnFocusElRef.current;
+    returnFocusElRef.current = null;
+    if (el) {
+      window.requestAnimationFrame(() => el.focus());
+    }
+  }, []);
 
   useEffect(() => {
     const wasInCaseStudy = prevInCaseStudyRef.current;
@@ -51,6 +110,27 @@ export function App() {
     }
   }, [activeProject, isInvalidSlug]);
 
+  const modalOverlay = viewerState ? (
+    <Suspense
+      fallback={
+        <div className="v2-cert-modal-backdrop" role="status">
+          <div className="v2-cert-modal v2-cert-modal-loading">
+            Loading redacted certificate preview…
+          </div>
+        </div>
+      }
+    >
+      <LazyViewerWithData
+        activeId={viewerState.credentialId}
+        collectionIds={viewerState.collectionIds}
+        onSelectId={(id) =>
+          setViewerState((prev) => (prev ? { ...prev, credentialId: id } : null))
+        }
+        onClose={closeCredentialViewer}
+      />
+    </Suspense>
+  ) : null;
+
   return (
     <AppShell
       profile={profileData.profile}
@@ -58,6 +138,8 @@ export function App() {
       theme={theme}
       onToggleTheme={toggleTheme}
       forceActiveId={activeProject ? 'work' : undefined}
+      modalOpen={Boolean(viewerState)}
+      modalOverlay={modalOverlay}
     >
       {activeProject ? (
         <Suspense
@@ -84,11 +166,11 @@ export function App() {
             invalidSlug={isInvalidSlug ? requestedSlug : null}
             onDismissInvalidRoute={() => closeCaseStudy()}
           />
-          <ExperienceSection />
+          <ExperienceSection onOpenCredential={openCredentialViewer} />
           <SkillsSection />
           <InteractiveLabSection />
-          <LeadershipSection />
-          <CredentialsSummary />
+          <LeadershipSection onOpenCredential={openCredentialViewer} />
+          <TrophyRoomSection onOpenViewer={openCredentialViewer} />
           <ActivityBoundary />
           <ContactSection />
         </>

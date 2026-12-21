@@ -45,7 +45,7 @@
         "id": "leadership",
         "title": "Leadership & Social Impact",
         "eyebrow": "Community & Execution",
-        "summary": "Google Student Ambassador (May–Dec 2026), Cipher Monks Team Leader (since Jun 2025), Head of NSS SFIT (50+ volunteers), and Samadhan '26 Ideathon Organizer (100+ participants)."
+        "summary": "Google Student Ambassador (May–Dec 2026), Cipher Monks Team Leader (since Jun 2025), Head of NSS SFIT (AY 2025–26), and SAMADHAN 2026 Ideathon Organizer."
       }
     ]
   },
@@ -69,8 +69,16 @@
         "Designed and conducted structured experiments to test hypotheses and validate candidate models.",
         "Documented technical findings and model evaluations to assist engineering integration."
       ],
-      "capabilities": ["Data Preparation", "Experimental Evaluation", "Model Validation"],
-      "technologies": ["Python", "LLMs & Prompt Engineering"],
+      "capabilities": [
+        "Data Preparation",
+        "Experimental Evaluation",
+        "Model Validation"
+      ],
+      "technologies": [
+        "Python",
+        "LLMs & Prompt Engineering"
+      ],
+      "completionCredentialId": "exp-ova-orelse-completion",
       "documentStatusNote": "Completed 3-month remote AI/ML internship track (Jul–Oct 2026)."
     },
     {
@@ -92,8 +100,14 @@
         "Completed 6 verified Anthropic Academy courses recorded under the FlyRank AI Fluency curriculum.",
         "Practiced structured LLM interactions, prompt validation, and applied assistant prototyping."
       ],
-      "capabilities": ["Prompt Engineering", "Structured AI Workflows"],
-      "technologies": ["LLMs & Prompt Engineering"],
+      "capabilities": [
+        "Prompt Engineering",
+        "Structured AI Workflows"
+      ],
+      "technologies": [
+        "LLMs & Prompt Engineering"
+      ],
+      "completionCredentialId": "exp-flyrank-aifluency-completion",
       "documentStatusNote": "Completed AI Fluency track and 6 Anthropic Academy courses (Jul–Sep 2026)."
     },
     {
@@ -116,8 +130,16 @@
         "Evaluated iterative scoring experiments for the Refresh / Content Opportunity Scoring workflow.",
         "Completed the accepted 'Google Search Ranking & Discoverability Capstone' reviewed by the lead track mentor."
       ],
-      "capabilities": ["Signal & Opportunity Scoring", "Data Wrangling", "Embeddings & Clustering"],
-      "technologies": ["Python", "Jupyter"],
+      "capabilities": [
+        "Signal & Opportunity Scoring",
+        "Data Wrangling",
+        "Embeddings & Clustering"
+      ],
+      "technologies": [
+        "Python",
+        "Jupyter"
+      ],
+      "completionCredentialId": "exp-flyrank-ml-completion",
       "documentStatusNote": "Completed ML internship track with mentor-accepted search ranking capstone."
     },
     {
@@ -137,8 +159,16 @@
         "Built frontend and backend web features using Next.js, React, and Node.js.",
         "Focused on application responsiveness, accessibility, and iterative code-review improvements."
       ],
-      "capabilities": ["Social-Impact Web Engineering", "Accessibility"],
-      "technologies": ["Next.js", "React", "Node.js"],
+      "capabilities": [
+        "Social-Impact Web Engineering",
+        "Accessibility"
+      ],
+      "technologies": [
+        "Next.js",
+        "React",
+        "Node.js"
+      ],
+      "completionCredentialId": "exp-inamigos-completion",
       "documentStatusNote": "Completed remote web development internship (3–18 June 2026)."
     }
   ],
@@ -149,7 +179,10 @@
       "title": "FlyRank AI — Combined Program Outcomes",
       "periodStart": "2026-07-01",
       "periodEnd": "2026-09-13",
-      "memberExperienceIds": ["flyrank-ai-fluency", "flyrank-ml-intern"],
+      "memberExperienceIds": [
+        "flyrank-ai-fluency",
+        "flyrank-ml-intern"
+      ],
       "sharedMetrics": [
         {
           "value": "36",
@@ -208,17 +241,58 @@
         "architecture": {
           "summary": "Layered ETL, SQLite storage, read-only REST API, and dual UI delivery.",
           "layers": [
-            { "id": "ingest", "label": "Streaming CSV Ingest", "detail": "Chunked parsing, vendor unit normalization, multiprocessing & conditional UPSERT", "status": "implemented" },
-            { "id": "storage", "label": "SQLite WAL Store", "detail": "Indexed `(cell_id, ts)` telemetry store with deterministic tie-breaking", "status": "implemented" },
-            { "id": "analytics", "label": "Analytics Modules", "detail": "Traffic deltas, contiguous outage clustering, PRB stats & sleeping-cell detection", "status": "implemented" },
-            { "id": "api", "label": "FastAPI REST API", "detail": "14 typed read-only endpoints + Pydantic response schemas (`backend/routes.py`)", "status": "implemented" },
-            { "id": "ui", "label": "React + TS NOC Console", "detail": "Enterprise Tailwind + Recharts UI, Docker build & Streamlit fallback", "status": "implemented" }
+            {
+              "id": "ingest",
+              "label": "Streaming CSV Ingest",
+              "detail": "Chunked parsing, vendor unit normalization, multiprocessing & conditional UPSERT",
+              "status": "implemented"
+            },
+            {
+              "id": "storage",
+              "label": "SQLite WAL Store",
+              "detail": "Indexed `(cell_id, ts)` telemetry store with deterministic tie-breaking",
+              "status": "implemented"
+            },
+            {
+              "id": "analytics",
+              "label": "Analytics Modules",
+              "detail": "Traffic deltas, contiguous outage clustering, PRB stats & sleeping-cell detection",
+              "status": "implemented"
+            },
+            {
+              "id": "api",
+              "label": "FastAPI REST API",
+              "detail": "14 typed read-only endpoints + Pydantic response schemas (`backend/routes.py`)",
+              "status": "implemented"
+            },
+            {
+              "id": "ui",
+              "label": "React + TS NOC Console",
+              "detail": "Enterprise Tailwind + Recharts UI, Docker build & Streamlit fallback",
+              "status": "implemented"
+            }
           ],
           "flows": [
-            { "from": "ingest", "to": "storage", "label": "Conditional UPSERT" },
-            { "from": "storage", "to": "analytics", "label": "Indexed KPI queries" },
-            { "from": "analytics", "to": "api", "label": "Aggregated JSON DTOs" },
-            { "from": "api", "to": "ui", "label": "Typed REST responses" }
+            {
+              "from": "ingest",
+              "to": "storage",
+              "label": "Conditional UPSERT"
+            },
+            {
+              "from": "storage",
+              "to": "analytics",
+              "label": "Indexed KPI queries"
+            },
+            {
+              "from": "analytics",
+              "to": "api",
+              "label": "Aggregated JSON DTOs"
+            },
+            {
+              "from": "api",
+              "to": "ui",
+              "label": "Typed REST responses"
+            }
           ]
         },
         "engineeringChallenges": [
@@ -232,18 +306,47 @@
           "Enforced read-only FastAPI endpoints with Pydantic schemas so heavy aggregation stays bounded server-side."
         ],
         "metrics": [
-          { "value": "~273K", "label": "Clean KPI Records", "context": "Cleaned telemetry rows persisted after deterministic deduplication (`FINAL_COMPLIANCE_AUDIT.md`, rev `20415e6`)" },
-          { "value": "58,514 rows/s", "label": "Peak CLI Ingest", "context": "Single-worker Phase 8 CLI benchmark on an isolated temporary DB (`>44K rows/s` target)" },
-          { "value": "14", "label": "FastAPI REST Endpoints", "context": "Read-only typed routes documented in `backend/routes.py`" },
-          { "value": "12 / 12", "label": "Oracle Verification", "context": "Independent verification checks passing in `scripts/verify_independent.py`" },
-          { "value": "25", "label": "Documented Pytest Checks", "context": "Automated tests recorded at Phase 8 audit revision `20415e6`" }
+          {
+            "value": "~273K",
+            "label": "Clean KPI Records",
+            "context": "Cleaned telemetry rows persisted after deterministic deduplication (`FINAL_COMPLIANCE_AUDIT.md`, rev `20415e6`)"
+          },
+          {
+            "value": "58,514 rows/s",
+            "label": "Peak CLI Ingest",
+            "context": "Single-worker Phase 8 CLI benchmark on an isolated temporary DB (`>44K rows/s` target)"
+          },
+          {
+            "value": "14",
+            "label": "FastAPI REST Endpoints",
+            "context": "Read-only typed routes documented in `backend/routes.py`"
+          },
+          {
+            "value": "12 / 12",
+            "label": "Oracle Verification",
+            "context": "Independent verification checks passing in `scripts/verify_independent.py`"
+          },
+          {
+            "value": "25",
+            "label": "Documented Pytest Checks",
+            "context": "Automated tests recorded at Phase 8 audit revision `20415e6`"
+          }
         ],
         "futureImprovements": [
           "Attach managed PostgreSQL/Timescale backing storage for the hosted Render deployment so DB state persists across restarts.",
           "Add incremental streaming webhook ingestion alongside scheduled CLI batch loads."
         ]
       },
-      "technologies": ["Python", "FastAPI", "React", "TypeScript", "SQLite", "Tailwind CSS", "Recharts", "Docker"],
+      "technologies": [
+        "Python",
+        "FastAPI",
+        "React",
+        "TypeScript",
+        "SQLite",
+        "Tailwind CSS",
+        "Recharts",
+        "Docker"
+      ],
       "liveUrl": "https://nightwatch-5cpu.onrender.com/",
       "repoUrl": "https://github.com/KrishMistry18/DigiPlus"
     },
@@ -272,16 +375,52 @@
         "architecture": {
           "summary": "Scheduled RSS & environmental ingestion feeding Gemini extraction, Firestore listeners, and dual 3D/2D viewports.",
           "layers": [
-            { "id": "feeds", "label": "External Data APIs", "detail": "RSS news feeds, Twelve Data FX, USGS Earthquakes, NASA EONET & weather/AQI APIs", "status": "implemented" },
-            { "id": "ai", "label": "Gemini 2.0 Flash Classifier", "detail": "Structured geopolitical event, sentiment, and Forex impact extraction (`/api/news`)", "status": "implemented" },
-            { "id": "sync", "label": "Firestore & Cron Routes", "detail": "Real-time Firestore sync + scheduled cleanup/heartbeat (`/api/cron`)", "status": "implemented" },
-            { "id": "viz", "label": "3D Globe & 2D Leaflet UI", "detail": "Three.js globe ripples, Leaflet map, Recharts FX sparklines & event modal filters", "status": "implemented" }
+            {
+              "id": "feeds",
+              "label": "External Data APIs",
+              "detail": "RSS news feeds, Twelve Data FX, USGS Earthquakes, NASA EONET & weather/AQI APIs",
+              "status": "implemented"
+            },
+            {
+              "id": "ai",
+              "label": "Gemini 2.0 Flash Classifier",
+              "detail": "Structured geopolitical event, sentiment, and Forex impact extraction (`/api/news`)",
+              "status": "implemented"
+            },
+            {
+              "id": "sync",
+              "label": "Firestore & Cron Routes",
+              "detail": "Real-time Firestore sync + scheduled cleanup/heartbeat (`/api/cron`)",
+              "status": "implemented"
+            },
+            {
+              "id": "viz",
+              "label": "3D Globe & 2D Leaflet UI",
+              "detail": "Three.js globe ripples, Leaflet map, Recharts FX sparklines & event modal filters",
+              "status": "implemented"
+            }
           ],
           "flows": [
-            { "from": "feeds", "to": "ai", "label": "RSS headlines" },
-            { "from": "ai", "to": "sync", "label": "Structured events" },
-            { "from": "feeds", "to": "viz", "label": "Env & FX overlays" },
-            { "from": "sync", "to": "viz", "label": "Realtime push" }
+            {
+              "from": "feeds",
+              "to": "ai",
+              "label": "RSS headlines"
+            },
+            {
+              "from": "ai",
+              "to": "sync",
+              "label": "Structured events"
+            },
+            {
+              "from": "feeds",
+              "to": "viz",
+              "label": "Env & FX overlays"
+            },
+            {
+              "from": "sync",
+              "to": "viz",
+              "label": "Realtime push"
+            }
           ]
         },
         "engineeringChallenges": [
@@ -297,7 +436,14 @@
           "Add user-saved watchlists and historical event replay scrubbers backed by indexed Firestore queries."
         ]
       },
-      "technologies": ["Next.js", "TypeScript", "Three.js", "Leaflet", "Gemini AI", "Firebase"],
+      "technologies": [
+        "Next.js",
+        "TypeScript",
+        "Three.js",
+        "Leaflet",
+        "Gemini AI",
+        "Firebase"
+      ],
       "liveUrl": "https://impact-globe.vercel.app/",
       "repoUrl": "https://github.com/KrishMistry18/ImpactGlobe",
       "imagePath": "assets/projects/impactglobe.png",
@@ -328,15 +474,47 @@
         "architecture": {
           "summary": "On-device TFLite ML runtime + geolocation services synced to Cloud Firestore and optional cloud NLP.",
           "layers": [
-            { "id": "client", "label": "Flutter Client (^3.11.1)", "detail": "`provider` + `ValueNotifier` state, custom theme, camera & `geolocator` capture", "status": "implemented" },
-            { "id": "tflite", "label": "On-Device TFLite Runtime", "detail": "4 bundled `.tflite` models for incident/waste vision & CO₂ regression", "status": "implemented" },
-            { "id": "maps", "label": "Geospatial Mapping", "detail": "`flutter_map` + Mapbox interactive hazard pins & SOS coordinates", "status": "implemented" },
-            { "id": "cloud", "label": "Firebase & Groq NLP", "detail": "Firebase Auth, Firestore real-time sync/chat & Groq LLM API for NLP", "status": "implemented" }
+            {
+              "id": "client",
+              "label": "Flutter Client (^3.11.1)",
+              "detail": "`provider` + `ValueNotifier` state, custom theme, camera & `geolocator` capture",
+              "status": "implemented"
+            },
+            {
+              "id": "tflite",
+              "label": "On-Device TFLite Runtime",
+              "detail": "4 bundled `.tflite` models for incident/waste vision & CO₂ regression",
+              "status": "implemented"
+            },
+            {
+              "id": "maps",
+              "label": "Geospatial Mapping",
+              "detail": "`flutter_map` + Mapbox interactive hazard pins & SOS coordinates",
+              "status": "implemented"
+            },
+            {
+              "id": "cloud",
+              "label": "Firebase & Groq NLP",
+              "detail": "Firebase Auth, Firestore real-time sync/chat & Groq LLM API for NLP",
+              "status": "implemented"
+            }
           ],
           "flows": [
-            { "from": "client", "to": "tflite", "label": "Local image/input tensors" },
-            { "from": "client", "to": "maps", "label": "GPS coordinates" },
-            { "from": "tflite", "to": "cloud", "label": "Classified report metadata" }
+            {
+              "from": "client",
+              "to": "tflite",
+              "label": "Local image/input tensors"
+            },
+            {
+              "from": "client",
+              "to": "maps",
+              "label": "GPS coordinates"
+            },
+            {
+              "from": "tflite",
+              "to": "cloud",
+              "label": "Classified report metadata"
+            }
           ]
         },
         "engineeringChallenges": [
@@ -351,7 +529,13 @@
           "Complete repository credential audit and add end-to-end automated integration tests for SOS alert workflows."
         ]
       },
-      "technologies": ["Flutter", "TensorFlow", "MobileNetV3", "Firebase", "Python"],
+      "technologies": [
+        "Flutter",
+        "TensorFlow",
+        "MobileNetV3",
+        "Firebase",
+        "Python"
+      ],
       "liveUrl": "https://hemisphere-dev.vercel.app/",
       "repoUrl": "https://github.com/KrishMistry18/Hemisphere",
       "imagePath": "assets/projects/hemisphere.png",
@@ -398,15 +582,47 @@
         "architecture": {
           "summary": "Layered request governance, single-GPU scheduling prototype, and planned distributed scheduler.",
           "layers": [
-            { "id": "gate", "label": "Auth, RBAC & Safety Gates", "detail": "Identity checks, role permissions, PII detection & prompt-injection filtering (Prototype)", "status": "in-development" },
-            { "id": "sched", "label": "Single-GPU Memory Scheduler", "detail": "Queue admission & VRAM availability verification before dispatch (Prototype)", "status": "in-development" },
-            { "id": "audit", "label": "SHA-256 Audit & React UI", "detail": "Cryptographic audit trail & FastAPI/React status views (Prototype)", "status": "in-development" },
-            { "id": "cluster", "label": "Multi-Node GPU Workers", "detail": "Cross-node scheduling & continuous live cluster telemetry", "status": "planned" }
+            {
+              "id": "gate",
+              "label": "Auth, RBAC & Safety Gates",
+              "detail": "Identity checks, role permissions, PII detection & prompt-injection filtering (Prototype)",
+              "status": "in-development"
+            },
+            {
+              "id": "sched",
+              "label": "Single-GPU Memory Scheduler",
+              "detail": "Queue admission & VRAM availability verification before dispatch (Prototype)",
+              "status": "in-development"
+            },
+            {
+              "id": "audit",
+              "label": "SHA-256 Audit & React UI",
+              "detail": "Cryptographic audit trail & FastAPI/React status views (Prototype)",
+              "status": "in-development"
+            },
+            {
+              "id": "cluster",
+              "label": "Multi-Node GPU Workers",
+              "detail": "Cross-node scheduling & continuous live cluster telemetry",
+              "status": "planned"
+            }
           ],
           "flows": [
-            { "from": "gate", "to": "sched", "label": "Cleared requests" },
-            { "from": "sched", "to": "audit", "label": "Execution & SHA-256 log" },
-            { "from": "sched", "to": "cluster", "label": "Future multi-node dispatch" }
+            {
+              "from": "gate",
+              "to": "sched",
+              "label": "Cleared requests"
+            },
+            {
+              "from": "sched",
+              "to": "audit",
+              "label": "Execution & SHA-256 log"
+            },
+            {
+              "from": "sched",
+              "to": "cluster",
+              "label": "Future multi-node dispatch"
+            }
           ]
         },
         "engineeringChallenges": [
@@ -422,7 +638,11 @@
           "Extend the scheduler to coordinate heterogeneous multi-GPU worker pools."
         ]
       },
-      "technologies": ["Python", "FastAPI", "React"]
+      "technologies": [
+        "Python",
+        "FastAPI",
+        "React"
+      ]
     },
     {
       "name": "TransitOps",
@@ -440,7 +660,12 @@
         "Role-Based Access Control with gated writes and audit logging."
       ],
       "hardestDecision": "Coordinated real-time state across fleet, dispatch, and fuel modules without redundant Firebase fetches.",
-      "technologies": ["React 19", "TypeScript", "Firebase", "Tailwind"],
+      "technologies": [
+        "React 19",
+        "TypeScript",
+        "Firebase",
+        "Tailwind"
+      ],
       "liveUrl": "https://transit-ops-mu-liard.vercel.app",
       "repoUrl": "https://github.com/KrishMistry18/TransitOps",
       "imagePath": "assets/projects/TransitOps.png",
@@ -463,7 +688,14 @@
         "Deployed on Hugging Face Spaces with PyTorch and CUDA acceleration."
       ],
       "hardestDecision": "Moved AI inference to NVIDIA GPU (CUDA 12.1) and optimized YOLOv8 tracking for low-latency alerts.",
-      "technologies": ["Python", "Flask", "YOLOv8", "PyTorch", "CUDA", "Hugging Face Spaces"],
+      "technologies": [
+        "Python",
+        "Flask",
+        "YOLOv8",
+        "PyTorch",
+        "CUDA",
+        "Hugging Face Spaces"
+      ],
       "liveUrl": "https://krishmistry18-crowdpulse.hf.space/",
       "repoUrl": "https://github.com/KrishMistry18/CrowdPulse",
       "imagePath": "assets/projects/CrowdPulse.png",
@@ -484,7 +716,13 @@
         "LLM-assisted personalized wellness plans with Recharts visualization."
       ],
       "hardestDecision": "Implemented prompt chaining with validation layers for structured wellness output.",
-      "technologies": ["Vite", "React", "Django REST", "Tailwind", "LLMs"],
+      "technologies": [
+        "Vite",
+        "React",
+        "Django REST",
+        "Tailwind",
+        "LLMs"
+      ],
       "liveUrl": "https://ayur-well.vercel.app/",
       "repoUrl": "https://github.com/KrishMistry18/AyurWell",
       "imagePath": "assets/projects/AyurWell.png",
@@ -505,7 +743,12 @@
         "Move classification, multi-PV engine lines, and game summaries with zero backend dependency."
       ],
       "hardestDecision": "Ran Stockfish compiled to WebAssembly inside Web Workers via message passing to avoid UI freezes.",
-      "technologies": ["Next.js 15", "TypeScript", "Stockfish WASM", "Web Workers"],
+      "technologies": [
+        "Next.js 15",
+        "TypeScript",
+        "Stockfish WASM",
+        "Web Workers"
+      ],
       "liveUrl": "https://chess-analyzer-qf7v.vercel.app/",
       "repoUrl": "https://github.com/KrishMistry18/ChessAnalyzer",
       "imagePath": "assets/projects/chessanalyzer.png",
@@ -526,7 +769,13 @@
         "Full-stack Django architecture with slot booking, auth, and Firebase real-time reviews."
       ],
       "hardestDecision": "Integrated OpenRouteService APIs and cached frequent routes in Redis to cut API cost and latency.",
-      "technologies": ["Django 5", "Leaflet", "Firebase", "Redis", "OpenRouteService APIs"],
+      "technologies": [
+        "Django 5",
+        "Leaflet",
+        "Firebase",
+        "Redis",
+        "OpenRouteService APIs"
+      ],
       "liveUrl": "https://heritage-guide.vercel.app/",
       "repoUrl": "https://github.com/KrishMistry18/HeritageGuide",
       "imagePath": "assets/projects/heritageguide.png",
@@ -548,7 +797,13 @@
         "PWA architecture for offline browsing and Redis caching for feed latency."
       ],
       "hardestDecision": "Decoupled real-time P2P chat via WebSockets while keeping transactional data in Django.",
-      "technologies": ["Django REST", "React.js", "Stripe", "Redis", "WebSockets"],
+      "technologies": [
+        "Django REST",
+        "React.js",
+        "Stripe",
+        "Redis",
+        "WebSockets"
+      ],
       "liveUrl": "https://edu-cycle-five.vercel.app/",
       "repoUrl": "https://github.com/KrishMistry18/EduCycle",
       "imagePath": "assets/projects/EduCycle.png",
@@ -570,7 +825,11 @@
         "Timestamp synchronization algorithms for P2P playback alignment."
       ],
       "hardestDecision": "Used a pure P2P mesh for smaller rooms with Socket.IO purely orchestrating signaling.",
-      "technologies": ["WebRTC", "Socket.IO", "Node.js"],
+      "technologies": [
+        "WebRTC",
+        "Socket.IO",
+        "Node.js"
+      ],
       "liveUrl": "https://watchparty-42dp.onrender.com/",
       "repoUrl": "https://github.com/KrishMistry18/WatchParty",
       "imagePath": "assets/projects/WatchParty.png",
@@ -592,21 +851,80 @@
         "JDBC prepared statements and dual-table audit trail."
       ],
       "hardestDecision": "Used MySQL row-level locking (SELECT ... FOR UPDATE) to prevent concurrent race conditions.",
-      "technologies": ["Java 22", "MySQL 8", "JDBC"],
+      "technologies": [
+        "Java 22",
+        "MySQL 8",
+        "JDBC"
+      ],
       "repoUrl": "https://github.com/KrishMistry18/Nexus-Financial",
       "imagePath": "assets/projects/Nexus.png",
       "optimizedImagePath": "assets/projects/Nexus.webp"
     }
   ],
   "skills": {
-    "Programming Languages": ["Python", "TypeScript", "JavaScript", "Java", "Dart", "C", "C++", "SQL"],
-    "Frontend Engineering": ["React", "Next.js", "Vite", "Tailwind CSS", "HTML5 & CSS3"],
-    "Backend & API Development": ["FastAPI", "Django / Django REST", "Flask", "Node.js", "Express.js"],
-    "AI, Machine Learning & Computer Vision": ["TensorFlow / TFLite", "PyTorch", "YOLOv8", "MobileNetV3", "Gemini API", "LLMs & Prompt Engineering", "Pandas", "NumPy", "Matplotlib"],
-    "Databases & Data Engineering": ["SQLite", "MySQL", "Firebase / Firestore", "Redis", "PostgreSQL", "Supabase", "MongoDB"],
-    "Mobile Development": ["Flutter"],
-    "Interactive Graphics & Realtime Systems": ["Three.js", "WebGL", "Web Workers", "WebRTC", "Socket.IO", "Leaflet", "Recharts"],
-    "Developer Tools & Deployment": ["Git", "GitHub", "Docker", "Vercel", "Jupyter"]
+    "Programming Languages": [
+      "Python",
+      "TypeScript",
+      "JavaScript",
+      "Java",
+      "Dart",
+      "C",
+      "C++",
+      "SQL"
+    ],
+    "Frontend Engineering": [
+      "React",
+      "Next.js",
+      "Vite",
+      "Tailwind CSS",
+      "HTML5 & CSS3"
+    ],
+    "Backend & API Development": [
+      "FastAPI",
+      "Django / Django REST",
+      "Flask",
+      "Node.js",
+      "Express.js"
+    ],
+    "AI, Machine Learning & Computer Vision": [
+      "TensorFlow / TFLite",
+      "PyTorch",
+      "YOLOv8",
+      "MobileNetV3",
+      "Gemini API",
+      "LLMs & Prompt Engineering",
+      "Pandas",
+      "NumPy",
+      "Matplotlib"
+    ],
+    "Databases & Data Engineering": [
+      "SQLite",
+      "MySQL",
+      "Firebase / Firestore",
+      "Redis",
+      "PostgreSQL",
+      "Supabase",
+      "MongoDB"
+    ],
+    "Mobile Development": [
+      "Flutter"
+    ],
+    "Interactive Graphics & Realtime Systems": [
+      "Three.js",
+      "WebGL",
+      "Web Workers",
+      "WebRTC",
+      "Socket.IO",
+      "Leaflet",
+      "Recharts"
+    ],
+    "Developer Tools & Deployment": [
+      "Git",
+      "GitHub",
+      "Docker",
+      "Vercel",
+      "Jupyter"
+    ]
   },
   "skillCatalog": [
     {
@@ -614,14 +932,149 @@
       "title": "Programming Languages",
       "capabilitySummary": "Strongly typed application logic, backend services, data pipelines, and cross-platform clients.",
       "items": [
-        { "id": "python", "name": "Python", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project", "in-development-prototype", "internship"], "projectSlugs": ["nightwatch", "hemisphere", "symphonix", "crowdpulse"], "experienceIds": ["ova-orelse-aiml", "flyrank-ml-intern"], "aliases": ["python"] },
-        { "id": "typescript", "name": "TypeScript", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project"], "projectSlugs": ["nightwatch", "impactglobe", "transitops", "chessanalyzer"], "labReference": true, "experienceIds": [], "aliases": ["typescript"] },
-        { "id": "javascript", "name": "JavaScript", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project", "internship"], "projectSlugs": ["watchparty", "educycle"], "experienceIds": ["inamigos-web-intern"], "aliases": ["javascript"] },
-        { "id": "java", "name": "Java", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project"], "projectSlugs": ["nexus-financial"], "experienceIds": [], "aliases": ["java", "java 22"] },
-        { "id": "dart", "name": "Dart", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project"], "projectSlugs": ["hemisphere"], "experienceIds": [], "aliases": ["dart"], "evidenceNote": "Verified in HemiSphere Flutter pubspec.yaml (SDK >=3.11.1) and lib/main.dart." },
-        { "id": "c-lang", "name": "C", "classification": "foundational", "kind": "technology", "evidenceTypes": ["coursework-foundational"], "projectSlugs": [], "experienceIds": [], "aliases": ["c"], "evidenceNote": "Academic & systems foundation reported in résumé coursework." },
-        { "id": "cpp", "name": "C++", "classification": "foundational", "kind": "technology", "evidenceTypes": ["coursework-foundational"], "projectSlugs": [], "experienceIds": [], "aliases": ["c++"], "evidenceNote": "Coursework & algorithm foundation reported in public résumé." },
-        { "id": "sql", "name": "SQL", "classification": "foundational", "kind": "technology", "evidenceTypes": ["coursework-foundational"], "projectSlugs": [], "experienceIds": [], "aliases": ["sql"], "evidenceNote": "Relational querying background used alongside SQLite & MySQL work (coursework and résumé)." }
+        {
+          "id": "python",
+          "name": "Python",
+          "classification": "verified",
+          "kind": "technology",
+          "evidenceTypes": [
+            "completed-project",
+            "in-development-prototype",
+            "internship"
+          ],
+          "projectSlugs": [
+            "nightwatch",
+            "hemisphere",
+            "symphonix",
+            "crowdpulse"
+          ],
+          "experienceIds": [
+            "ova-orelse-aiml",
+            "flyrank-ml-intern"
+          ],
+          "aliases": [
+            "python"
+          ]
+        },
+        {
+          "id": "typescript",
+          "name": "TypeScript",
+          "classification": "verified",
+          "kind": "technology",
+          "evidenceTypes": [
+            "completed-project"
+          ],
+          "projectSlugs": [
+            "nightwatch",
+            "impactglobe",
+            "transitops",
+            "chessanalyzer"
+          ],
+          "labReference": true,
+          "experienceIds": [],
+          "aliases": [
+            "typescript"
+          ]
+        },
+        {
+          "id": "javascript",
+          "name": "JavaScript",
+          "classification": "verified",
+          "kind": "technology",
+          "evidenceTypes": [
+            "completed-project",
+            "internship"
+          ],
+          "projectSlugs": [
+            "watchparty",
+            "educycle"
+          ],
+          "experienceIds": [
+            "inamigos-web-intern"
+          ],
+          "aliases": [
+            "javascript"
+          ]
+        },
+        {
+          "id": "java",
+          "name": "Java",
+          "classification": "verified",
+          "kind": "technology",
+          "evidenceTypes": [
+            "completed-project"
+          ],
+          "projectSlugs": [
+            "nexus-financial"
+          ],
+          "experienceIds": [],
+          "aliases": [
+            "java",
+            "java 22"
+          ]
+        },
+        {
+          "id": "dart",
+          "name": "Dart",
+          "classification": "verified",
+          "kind": "technology",
+          "evidenceTypes": [
+            "completed-project"
+          ],
+          "projectSlugs": [
+            "hemisphere"
+          ],
+          "experienceIds": [],
+          "aliases": [
+            "dart"
+          ],
+          "evidenceNote": "Verified in HemiSphere Flutter pubspec.yaml (SDK >=3.11.1) and lib/main.dart."
+        },
+        {
+          "id": "c-lang",
+          "name": "C",
+          "classification": "foundational",
+          "kind": "technology",
+          "evidenceTypes": [
+            "coursework-foundational"
+          ],
+          "projectSlugs": [],
+          "experienceIds": [],
+          "aliases": [
+            "c"
+          ],
+          "evidenceNote": "Academic & systems foundation reported in résumé coursework."
+        },
+        {
+          "id": "cpp",
+          "name": "C++",
+          "classification": "foundational",
+          "kind": "technology",
+          "evidenceTypes": [
+            "coursework-foundational"
+          ],
+          "projectSlugs": [],
+          "experienceIds": [],
+          "aliases": [
+            "c++"
+          ],
+          "evidenceNote": "Coursework & algorithm foundation reported in public résumé."
+        },
+        {
+          "id": "sql",
+          "name": "SQL",
+          "classification": "foundational",
+          "kind": "technology",
+          "evidenceTypes": [
+            "coursework-foundational"
+          ],
+          "projectSlugs": [],
+          "experienceIds": [],
+          "aliases": [
+            "sql"
+          ],
+          "evidenceNote": "Relational querying background used alongside SQLite & MySQL work (coursework and résumé)."
+        }
       ]
     },
     {
@@ -629,11 +1082,115 @@
       "title": "Frontend Engineering",
       "capabilitySummary": "Accessible React and Next.js interfaces, design tokens, and responsive state architecture.",
       "items": [
-        { "id": "react", "name": "React", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project", "in-development-prototype", "internship"], "projectSlugs": ["nightwatch", "transitops", "ayurwell", "educycle", "symphonix"], "labReference": true, "experienceIds": ["inamigos-web-intern"], "aliases": ["react", "react 19", "react.js"] },
-        { "id": "nextjs", "name": "Next.js", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project", "internship"], "projectSlugs": ["impactglobe", "chessanalyzer"], "experienceIds": ["inamigos-web-intern"], "aliases": ["next.js", "next.js 15"] },
-        { "id": "vite", "name": "Vite", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project"], "projectSlugs": ["ayurwell"], "labReference": true, "experienceIds": [], "aliases": ["vite"] },
-        { "id": "tailwind-css", "name": "Tailwind CSS", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project"], "projectSlugs": ["nightwatch", "transitops", "ayurwell"], "experienceIds": [], "aliases": ["tailwind", "tailwind css", "tailwindcss"] },
-        { "id": "html-css", "name": "HTML5 & CSS3", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project", "internship"], "projectSlugs": ["transitops", "heritageguide"], "labReference": true, "experienceIds": ["inamigos-web-intern"], "aliases": ["html", "css", "html5", "html5 & css3"] }
+        {
+          "id": "react",
+          "name": "React",
+          "classification": "verified",
+          "kind": "technology",
+          "evidenceTypes": [
+            "completed-project",
+            "in-development-prototype",
+            "internship"
+          ],
+          "projectSlugs": [
+            "nightwatch",
+            "transitops",
+            "ayurwell",
+            "educycle",
+            "symphonix"
+          ],
+          "labReference": true,
+          "experienceIds": [
+            "inamigos-web-intern"
+          ],
+          "aliases": [
+            "react",
+            "react 19",
+            "react.js"
+          ]
+        },
+        {
+          "id": "nextjs",
+          "name": "Next.js",
+          "classification": "verified",
+          "kind": "technology",
+          "evidenceTypes": [
+            "completed-project",
+            "internship"
+          ],
+          "projectSlugs": [
+            "impactglobe",
+            "chessanalyzer"
+          ],
+          "experienceIds": [
+            "inamigos-web-intern"
+          ],
+          "aliases": [
+            "next.js",
+            "next.js 15"
+          ]
+        },
+        {
+          "id": "vite",
+          "name": "Vite",
+          "classification": "verified",
+          "kind": "technology",
+          "evidenceTypes": [
+            "completed-project"
+          ],
+          "projectSlugs": [
+            "ayurwell"
+          ],
+          "labReference": true,
+          "experienceIds": [],
+          "aliases": [
+            "vite"
+          ]
+        },
+        {
+          "id": "tailwind-css",
+          "name": "Tailwind CSS",
+          "classification": "verified",
+          "kind": "technology",
+          "evidenceTypes": [
+            "completed-project"
+          ],
+          "projectSlugs": [
+            "nightwatch",
+            "transitops",
+            "ayurwell"
+          ],
+          "experienceIds": [],
+          "aliases": [
+            "tailwind",
+            "tailwind css",
+            "tailwindcss"
+          ]
+        },
+        {
+          "id": "html-css",
+          "name": "HTML5 & CSS3",
+          "classification": "verified",
+          "kind": "technology",
+          "evidenceTypes": [
+            "completed-project",
+            "internship"
+          ],
+          "projectSlugs": [
+            "transitops",
+            "heritageguide"
+          ],
+          "labReference": true,
+          "experienceIds": [
+            "inamigos-web-intern"
+          ],
+          "aliases": [
+            "html",
+            "css",
+            "html5",
+            "html5 & css3"
+          ]
+        }
       ]
     },
     {
@@ -641,11 +1198,95 @@
       "title": "Backend & API Development",
       "capabilitySummary": "Typed REST services, validation boundaries, authentication workflows, and signaling servers.",
       "items": [
-        { "id": "fastapi", "name": "FastAPI", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project", "in-development-prototype"], "projectSlugs": ["nightwatch", "symphonix"], "experienceIds": [], "aliases": ["fastapi"] },
-        { "id": "django", "name": "Django / Django REST", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project"], "projectSlugs": ["heritageguide", "educycle", "ayurwell"], "experienceIds": [], "aliases": ["django", "django 5", "django rest", "django / django rest"] },
-        { "id": "flask", "name": "Flask", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project"], "projectSlugs": ["crowdpulse"], "experienceIds": [], "aliases": ["flask"] },
-        { "id": "nodejs", "name": "Node.js", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project", "internship"], "projectSlugs": ["watchparty"], "experienceIds": ["inamigos-web-intern"], "aliases": ["node.js"] },
-        { "id": "express", "name": "Express.js", "classification": "foundational", "kind": "technology", "evidenceTypes": ["coursework-foundational"], "projectSlugs": [], "experienceIds": [], "aliases": ["express.js"], "evidenceNote": "Listed in public résumé & legacy skills; not tied to a flagship portfolio repository." }
+        {
+          "id": "fastapi",
+          "name": "FastAPI",
+          "classification": "verified",
+          "kind": "technology",
+          "evidenceTypes": [
+            "completed-project",
+            "in-development-prototype"
+          ],
+          "projectSlugs": [
+            "nightwatch",
+            "symphonix"
+          ],
+          "experienceIds": [],
+          "aliases": [
+            "fastapi"
+          ]
+        },
+        {
+          "id": "django",
+          "name": "Django / Django REST",
+          "classification": "verified",
+          "kind": "technology",
+          "evidenceTypes": [
+            "completed-project"
+          ],
+          "projectSlugs": [
+            "heritageguide",
+            "educycle",
+            "ayurwell"
+          ],
+          "experienceIds": [],
+          "aliases": [
+            "django",
+            "django 5",
+            "django rest",
+            "django / django rest"
+          ]
+        },
+        {
+          "id": "flask",
+          "name": "Flask",
+          "classification": "verified",
+          "kind": "technology",
+          "evidenceTypes": [
+            "completed-project"
+          ],
+          "projectSlugs": [
+            "crowdpulse"
+          ],
+          "experienceIds": [],
+          "aliases": [
+            "flask"
+          ]
+        },
+        {
+          "id": "nodejs",
+          "name": "Node.js",
+          "classification": "verified",
+          "kind": "technology",
+          "evidenceTypes": [
+            "completed-project",
+            "internship"
+          ],
+          "projectSlugs": [
+            "watchparty"
+          ],
+          "experienceIds": [
+            "inamigos-web-intern"
+          ],
+          "aliases": [
+            "node.js"
+          ]
+        },
+        {
+          "id": "express",
+          "name": "Express.js",
+          "classification": "foundational",
+          "kind": "technology",
+          "evidenceTypes": [
+            "coursework-foundational"
+          ],
+          "projectSlugs": [],
+          "experienceIds": [],
+          "aliases": [
+            "express.js"
+          ],
+          "evidenceNote": "Listed in public résumé & legacy skills; not tied to a flagship portfolio repository."
+        }
       ]
     },
     {
@@ -653,16 +1294,178 @@
       "title": "AI, Machine Learning & Computer Vision",
       "capabilitySummary": "Applied model integration, on-device inference, computer vision detection, and structured prompt workflows.",
       "items": [
-        { "id": "tensorflow", "name": "TensorFlow / TFLite", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project"], "projectSlugs": ["hemisphere"], "experienceIds": [], "aliases": ["tensorflow", "tensorflow / tflite"] },
-        { "id": "pytorch", "name": "PyTorch", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project"], "projectSlugs": ["crowdpulse"], "experienceIds": [], "aliases": ["pytorch", "cuda", "cuda 12.1"] },
-        { "id": "yolov8", "name": "YOLOv8", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project"], "projectSlugs": ["crowdpulse"], "experienceIds": [], "aliases": ["yolov8"] },
-        { "id": "mobilenetv3", "name": "MobileNetV3", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project"], "projectSlugs": ["hemisphere"], "experienceIds": [], "aliases": ["mobilenetv3"] },
-        { "id": "gemini-api", "name": "Gemini API", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project"], "projectSlugs": ["impactglobe"], "experienceIds": [], "aliases": ["gemini ai", "gemini api"] },
-        { "id": "llms-prompting", "name": "Prompt Engineering & LLM Integration", "classification": "verified", "kind": "capability", "evidenceTypes": ["completed-project", "internship", "coursework-foundational"], "projectSlugs": ["ayurwell", "impactglobe"], "experienceIds": ["flyrank-ai-fluency", "ova-orelse-aiml"], "aliases": ["llms", "llms & prompt engineering", "prompt engineering & llm integration", "ai integrations"], "evidenceNote": "Applied LLM integration and structured prompt validation capability." },
-        { "id": "on-device-inference", "name": "On-Device Inference", "classification": "verified", "kind": "capability", "evidenceTypes": ["completed-project"], "projectSlugs": ["hemisphere"], "experienceIds": [], "aliases": ["on-device inference"], "evidenceNote": "Offline MobileNetV3 TFLite image classification inside HemiSphere." },
-        { "id": "pandas", "name": "Pandas", "classification": "foundational", "kind": "technology", "evidenceTypes": ["coursework-foundational"], "projectSlugs": [], "experienceIds": [], "aliases": ["pandas"], "evidenceNote": "Foundational tabular analysis tool reported in public résumé." },
-        { "id": "numpy", "name": "NumPy", "classification": "foundational", "kind": "technology", "evidenceTypes": ["coursework-foundational"], "projectSlugs": [], "experienceIds": [], "aliases": ["numpy"], "evidenceNote": "Foundational numerical array tool reported in public résumé." },
-        { "id": "matplotlib", "name": "Matplotlib", "classification": "foundational", "kind": "technology", "evidenceTypes": ["coursework-foundational"], "projectSlugs": [], "experienceIds": [], "aliases": ["matplotlib"], "evidenceNote": "Coursework & notebook plotting library." }
+        {
+          "id": "tensorflow",
+          "name": "TensorFlow / TFLite",
+          "classification": "verified",
+          "kind": "technology",
+          "evidenceTypes": [
+            "completed-project"
+          ],
+          "projectSlugs": [
+            "hemisphere"
+          ],
+          "experienceIds": [],
+          "aliases": [
+            "tensorflow",
+            "tensorflow / tflite"
+          ]
+        },
+        {
+          "id": "pytorch",
+          "name": "PyTorch",
+          "classification": "verified",
+          "kind": "technology",
+          "evidenceTypes": [
+            "completed-project"
+          ],
+          "projectSlugs": [
+            "crowdpulse"
+          ],
+          "experienceIds": [],
+          "aliases": [
+            "pytorch",
+            "cuda",
+            "cuda 12.1"
+          ]
+        },
+        {
+          "id": "yolov8",
+          "name": "YOLOv8",
+          "classification": "verified",
+          "kind": "technology",
+          "evidenceTypes": [
+            "completed-project"
+          ],
+          "projectSlugs": [
+            "crowdpulse"
+          ],
+          "experienceIds": [],
+          "aliases": [
+            "yolov8"
+          ]
+        },
+        {
+          "id": "mobilenetv3",
+          "name": "MobileNetV3",
+          "classification": "verified",
+          "kind": "technology",
+          "evidenceTypes": [
+            "completed-project"
+          ],
+          "projectSlugs": [
+            "hemisphere"
+          ],
+          "experienceIds": [],
+          "aliases": [
+            "mobilenetv3"
+          ]
+        },
+        {
+          "id": "gemini-api",
+          "name": "Gemini API",
+          "classification": "verified",
+          "kind": "technology",
+          "evidenceTypes": [
+            "completed-project"
+          ],
+          "projectSlugs": [
+            "impactglobe"
+          ],
+          "experienceIds": [],
+          "aliases": [
+            "gemini ai",
+            "gemini api"
+          ]
+        },
+        {
+          "id": "llms-prompting",
+          "name": "Prompt Engineering & LLM Integration",
+          "classification": "verified",
+          "kind": "capability",
+          "evidenceTypes": [
+            "completed-project",
+            "internship",
+            "coursework-foundational"
+          ],
+          "projectSlugs": [
+            "ayurwell",
+            "impactglobe"
+          ],
+          "experienceIds": [
+            "flyrank-ai-fluency",
+            "ova-orelse-aiml"
+          ],
+          "aliases": [
+            "llms",
+            "llms & prompt engineering",
+            "prompt engineering & llm integration",
+            "ai integrations"
+          ],
+          "evidenceNote": "Applied LLM integration and structured prompt validation capability."
+        },
+        {
+          "id": "on-device-inference",
+          "name": "On-Device Inference",
+          "classification": "verified",
+          "kind": "capability",
+          "evidenceTypes": [
+            "completed-project"
+          ],
+          "projectSlugs": [
+            "hemisphere"
+          ],
+          "experienceIds": [],
+          "aliases": [
+            "on-device inference"
+          ],
+          "evidenceNote": "Offline MobileNetV3 TFLite image classification inside HemiSphere."
+        },
+        {
+          "id": "pandas",
+          "name": "Pandas",
+          "classification": "foundational",
+          "kind": "technology",
+          "evidenceTypes": [
+            "coursework-foundational"
+          ],
+          "projectSlugs": [],
+          "experienceIds": [],
+          "aliases": [
+            "pandas"
+          ],
+          "evidenceNote": "Foundational tabular analysis tool reported in public résumé."
+        },
+        {
+          "id": "numpy",
+          "name": "NumPy",
+          "classification": "foundational",
+          "kind": "technology",
+          "evidenceTypes": [
+            "coursework-foundational"
+          ],
+          "projectSlugs": [],
+          "experienceIds": [],
+          "aliases": [
+            "numpy"
+          ],
+          "evidenceNote": "Foundational numerical array tool reported in public résumé."
+        },
+        {
+          "id": "matplotlib",
+          "name": "Matplotlib",
+          "classification": "foundational",
+          "kind": "technology",
+          "evidenceTypes": [
+            "coursework-foundational"
+          ],
+          "projectSlugs": [],
+          "experienceIds": [],
+          "aliases": [
+            "matplotlib"
+          ],
+          "evidenceNote": "Coursework & notebook plotting library."
+        }
       ]
     },
     {
@@ -670,13 +1473,124 @@
       "title": "Databases & Data Engineering",
       "capabilitySummary": "Deterministic WAL-mode SQLite ingestion, ACID transactional queries, caching, and cloud document sync.",
       "items": [
-        { "id": "sqlite", "name": "SQLite", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project"], "projectSlugs": ["nightwatch"], "experienceIds": [], "aliases": ["sqlite"] },
-        { "id": "mysql", "name": "MySQL", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project"], "projectSlugs": ["nexus-financial"], "experienceIds": [], "aliases": ["mysql", "mysql 8"] },
-        { "id": "firebase", "name": "Firebase / Firestore", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project"], "projectSlugs": ["impactglobe", "hemisphere", "transitops", "heritageguide"], "experienceIds": [], "aliases": ["firebase", "firestore", "firebase / firestore"] },
-        { "id": "redis", "name": "Redis", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project"], "projectSlugs": ["heritageguide", "educycle"], "experienceIds": [], "aliases": ["redis"] },
-        { "id": "postgresql", "name": "PostgreSQL", "classification": "foundational", "kind": "technology", "evidenceTypes": ["coursework-foundational"], "projectSlugs": [], "experienceIds": [], "aliases": ["postgresql", "postgres"], "evidenceNote": "Relational database background reported in public résumé." },
-        { "id": "supabase", "name": "Supabase", "classification": "foundational", "kind": "technology", "evidenceTypes": ["coursework-foundational"], "projectSlugs": [], "experienceIds": [], "aliases": ["supabase"], "evidenceNote": "BaaS familiarity reported in public résumé." },
-        { "id": "mongodb", "name": "MongoDB", "classification": "foundational", "kind": "technology", "evidenceTypes": ["coursework-foundational"], "projectSlugs": [], "experienceIds": [], "aliases": ["mongodb", "nosql"], "evidenceNote": "NoSQL modeling supported by résumé and Devtown bootcamp certification." }
+        {
+          "id": "sqlite",
+          "name": "SQLite",
+          "classification": "verified",
+          "kind": "technology",
+          "evidenceTypes": [
+            "completed-project"
+          ],
+          "projectSlugs": [
+            "nightwatch"
+          ],
+          "experienceIds": [],
+          "aliases": [
+            "sqlite"
+          ]
+        },
+        {
+          "id": "mysql",
+          "name": "MySQL",
+          "classification": "verified",
+          "kind": "technology",
+          "evidenceTypes": [
+            "completed-project"
+          ],
+          "projectSlugs": [
+            "nexus-financial"
+          ],
+          "experienceIds": [],
+          "aliases": [
+            "mysql",
+            "mysql 8"
+          ]
+        },
+        {
+          "id": "firebase",
+          "name": "Firebase / Firestore",
+          "classification": "verified",
+          "kind": "technology",
+          "evidenceTypes": [
+            "completed-project"
+          ],
+          "projectSlugs": [
+            "impactglobe",
+            "hemisphere",
+            "transitops",
+            "heritageguide"
+          ],
+          "experienceIds": [],
+          "aliases": [
+            "firebase",
+            "firestore",
+            "firebase / firestore"
+          ]
+        },
+        {
+          "id": "redis",
+          "name": "Redis",
+          "classification": "verified",
+          "kind": "technology",
+          "evidenceTypes": [
+            "completed-project"
+          ],
+          "projectSlugs": [
+            "heritageguide",
+            "educycle"
+          ],
+          "experienceIds": [],
+          "aliases": [
+            "redis"
+          ]
+        },
+        {
+          "id": "postgresql",
+          "name": "PostgreSQL",
+          "classification": "foundational",
+          "kind": "technology",
+          "evidenceTypes": [
+            "coursework-foundational"
+          ],
+          "projectSlugs": [],
+          "experienceIds": [],
+          "aliases": [
+            "postgresql",
+            "postgres"
+          ],
+          "evidenceNote": "Relational database background reported in public résumé."
+        },
+        {
+          "id": "supabase",
+          "name": "Supabase",
+          "classification": "foundational",
+          "kind": "technology",
+          "evidenceTypes": [
+            "coursework-foundational"
+          ],
+          "projectSlugs": [],
+          "experienceIds": [],
+          "aliases": [
+            "supabase"
+          ],
+          "evidenceNote": "BaaS familiarity reported in public résumé."
+        },
+        {
+          "id": "mongodb",
+          "name": "MongoDB",
+          "classification": "foundational",
+          "kind": "technology",
+          "evidenceTypes": [
+            "coursework-foundational"
+          ],
+          "projectSlugs": [],
+          "experienceIds": [],
+          "aliases": [
+            "mongodb",
+            "nosql"
+          ],
+          "evidenceNote": "NoSQL modeling supported by résumé and Devtown bootcamp certification."
+        }
       ]
     },
     {
@@ -684,8 +1598,39 @@
       "title": "Mobile Development",
       "capabilitySummary": "Cross-platform Flutter delivery combining local TFLite models with real-time map & SOS workflows.",
       "items": [
-        { "id": "flutter", "name": "Flutter", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project"], "projectSlugs": ["hemisphere"], "experienceIds": [], "aliases": ["flutter"] },
-        { "id": "geolocation-mapping", "name": "Geolocation & Mobile Incident Mapping", "classification": "verified", "kind": "capability", "evidenceTypes": ["completed-project"], "projectSlugs": ["hemisphere"], "experienceIds": [], "aliases": ["geolocation"], "evidenceNote": "Live hazard pinning and SOS coordinates via flutter_map & geolocator." }
+        {
+          "id": "flutter",
+          "name": "Flutter",
+          "classification": "verified",
+          "kind": "technology",
+          "evidenceTypes": [
+            "completed-project"
+          ],
+          "projectSlugs": [
+            "hemisphere"
+          ],
+          "experienceIds": [],
+          "aliases": [
+            "flutter"
+          ]
+        },
+        {
+          "id": "geolocation-mapping",
+          "name": "Geolocation & Mobile Incident Mapping",
+          "classification": "verified",
+          "kind": "capability",
+          "evidenceTypes": [
+            "completed-project"
+          ],
+          "projectSlugs": [
+            "hemisphere"
+          ],
+          "experienceIds": [],
+          "aliases": [
+            "geolocation"
+          ],
+          "evidenceNote": "Live hazard pinning and SOS coordinates via flutter_map & geolocator."
+        }
       ]
     },
     {
@@ -693,13 +1638,124 @@
       "title": "Interactive Graphics & Realtime Systems",
       "capabilitySummary": "Demand-rendered WebGL scenes, background Web Workers, WebRTC signaling, and geospatial maps.",
       "items": [
-        { "id": "threejs", "name": "Three.js", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project"], "projectSlugs": ["impactglobe"], "labReference": true, "experienceIds": [], "aliases": ["three.js"] },
-        { "id": "webgl", "name": "WebGL", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project"], "projectSlugs": ["impactglobe"], "labReference": true, "experienceIds": [], "aliases": ["webgl", "webgl 2"] },
-        { "id": "web-workers", "name": "Web Workers", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project"], "projectSlugs": ["chessanalyzer"], "labReference": true, "experienceIds": [], "aliases": ["web workers"] },
-        { "id": "webrtc", "name": "WebRTC", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project"], "projectSlugs": ["watchparty"], "experienceIds": [], "aliases": ["webrtc"] },
-        { "id": "socketio", "name": "Socket.IO", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project"], "projectSlugs": ["watchparty"], "experienceIds": [], "aliases": ["socket.io"] },
-        { "id": "leaflet", "name": "Leaflet", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project"], "projectSlugs": ["impactglobe", "heritageguide"], "experienceIds": [], "aliases": ["leaflet"] },
-        { "id": "recharts", "name": "Recharts", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project"], "projectSlugs": ["nightwatch", "ayurwell"], "experienceIds": [], "aliases": ["recharts"] }
+        {
+          "id": "threejs",
+          "name": "Three.js",
+          "classification": "verified",
+          "kind": "technology",
+          "evidenceTypes": [
+            "completed-project"
+          ],
+          "projectSlugs": [
+            "impactglobe"
+          ],
+          "labReference": true,
+          "experienceIds": [],
+          "aliases": [
+            "three.js"
+          ]
+        },
+        {
+          "id": "webgl",
+          "name": "WebGL",
+          "classification": "verified",
+          "kind": "technology",
+          "evidenceTypes": [
+            "completed-project"
+          ],
+          "projectSlugs": [
+            "impactglobe"
+          ],
+          "labReference": true,
+          "experienceIds": [],
+          "aliases": [
+            "webgl",
+            "webgl 2"
+          ]
+        },
+        {
+          "id": "web-workers",
+          "name": "Web Workers",
+          "classification": "verified",
+          "kind": "technology",
+          "evidenceTypes": [
+            "completed-project"
+          ],
+          "projectSlugs": [
+            "chessanalyzer"
+          ],
+          "labReference": true,
+          "experienceIds": [],
+          "aliases": [
+            "web workers"
+          ]
+        },
+        {
+          "id": "webrtc",
+          "name": "WebRTC",
+          "classification": "verified",
+          "kind": "technology",
+          "evidenceTypes": [
+            "completed-project"
+          ],
+          "projectSlugs": [
+            "watchparty"
+          ],
+          "experienceIds": [],
+          "aliases": [
+            "webrtc"
+          ]
+        },
+        {
+          "id": "socketio",
+          "name": "Socket.IO",
+          "classification": "verified",
+          "kind": "technology",
+          "evidenceTypes": [
+            "completed-project"
+          ],
+          "projectSlugs": [
+            "watchparty"
+          ],
+          "experienceIds": [],
+          "aliases": [
+            "socket.io"
+          ]
+        },
+        {
+          "id": "leaflet",
+          "name": "Leaflet",
+          "classification": "verified",
+          "kind": "technology",
+          "evidenceTypes": [
+            "completed-project"
+          ],
+          "projectSlugs": [
+            "impactglobe",
+            "heritageguide"
+          ],
+          "experienceIds": [],
+          "aliases": [
+            "leaflet"
+          ]
+        },
+        {
+          "id": "recharts",
+          "name": "Recharts",
+          "classification": "verified",
+          "kind": "technology",
+          "evidenceTypes": [
+            "completed-project"
+          ],
+          "projectSlugs": [
+            "nightwatch",
+            "ayurwell"
+          ],
+          "experienceIds": [],
+          "aliases": [
+            "recharts"
+          ]
+        }
       ]
     },
     {
@@ -707,37 +1763,192 @@
       "title": "Developer Tools & Deployment",
       "capabilitySummary": "Reproducible packaging, Git workflows, notebook experimentation, and preview/cloud deployments.",
       "items": [
-        { "id": "git", "name": "Git", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project", "internship"], "projectSlugs": ["nightwatch", "impactglobe"], "labReference": true, "experienceIds": ["inamigos-web-intern"], "aliases": ["git"] },
-        { "id": "github", "name": "GitHub", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project"], "projectSlugs": ["impactglobe", "transitops", "chessanalyzer", "heritageguide", "educycle", "watchparty", "nexus-financial"], "experienceIds": [], "aliases": ["github"] },
-        { "id": "docker", "name": "Docker", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project"], "projectSlugs": ["nightwatch"], "experienceIds": [], "aliases": ["docker"] },
-        { "id": "vercel", "name": "Vercel", "classification": "verified", "kind": "technology", "evidenceTypes": ["completed-project"], "projectSlugs": ["impactglobe", "transitops", "ayurwell", "chessanalyzer", "heritageguide"], "labReference": true, "experienceIds": [], "aliases": ["vercel"] },
-        { "id": "jupyter", "name": "Jupyter", "classification": "verified", "kind": "technology", "evidenceTypes": ["internship"], "projectSlugs": [], "experienceIds": ["flyrank-ml-intern"], "aliases": ["jupyter", "jupyter notebook", "jupyter notebooks"] }
+        {
+          "id": "git",
+          "name": "Git",
+          "classification": "verified",
+          "kind": "technology",
+          "evidenceTypes": [
+            "completed-project",
+            "internship"
+          ],
+          "projectSlugs": [
+            "nightwatch",
+            "impactglobe"
+          ],
+          "labReference": true,
+          "experienceIds": [
+            "inamigos-web-intern"
+          ],
+          "aliases": [
+            "git"
+          ]
+        },
+        {
+          "id": "github",
+          "name": "GitHub",
+          "classification": "verified",
+          "kind": "technology",
+          "evidenceTypes": [
+            "completed-project"
+          ],
+          "projectSlugs": [
+            "impactglobe",
+            "transitops",
+            "chessanalyzer",
+            "heritageguide",
+            "educycle",
+            "watchparty",
+            "nexus-financial"
+          ],
+          "experienceIds": [],
+          "aliases": [
+            "github"
+          ]
+        },
+        {
+          "id": "docker",
+          "name": "Docker",
+          "classification": "verified",
+          "kind": "technology",
+          "evidenceTypes": [
+            "completed-project"
+          ],
+          "projectSlugs": [
+            "nightwatch"
+          ],
+          "experienceIds": [],
+          "aliases": [
+            "docker"
+          ]
+        },
+        {
+          "id": "vercel",
+          "name": "Vercel",
+          "classification": "verified",
+          "kind": "technology",
+          "evidenceTypes": [
+            "completed-project"
+          ],
+          "projectSlugs": [
+            "impactglobe",
+            "transitops",
+            "ayurwell",
+            "chessanalyzer",
+            "heritageguide"
+          ],
+          "labReference": true,
+          "experienceIds": [],
+          "aliases": [
+            "vercel"
+          ]
+        },
+        {
+          "id": "jupyter",
+          "name": "Jupyter",
+          "classification": "verified",
+          "kind": "technology",
+          "evidenceTypes": [
+            "internship"
+          ],
+          "projectSlugs": [],
+          "experienceIds": [
+            "flyrank-ml-intern"
+          ],
+          "aliases": [
+            "jupyter",
+            "jupyter notebook",
+            "jupyter notebooks"
+          ]
+        }
       ]
     }
   ],
   "leadership": [
     {
-      "role": "Google Student Ambassador",
-      "organization": "Google",
-      "start": "2026-05",
-      "end": "2026-12",
-      "status": "completed",
-      "logoPath": "assets/experience/gsa.jpeg"
-    },
-    {
+      "id": "cipher-monks-lead",
       "role": "Team Leader",
       "organization": "Cipher Monks",
       "start": "2025-06",
       "end": null,
       "status": "active",
-      "logoPath": "assets/experience/cipher-monks-logo.png"
+      "logoPath": "assets/experience/cipher-monks-logo.png",
+      "logoOptimizedPath": "assets/experience/cipher-monks-logo.webp",
+      "summary": "Leading an engineering hackathon team across system architecture, technical task delegation, and prototype delivery.",
+      "highlights": [
+        "Spearheaded architecture planning and coordinated multi-contributor builds across hackathons under tight deadlines.",
+        "Facilitated technical reviews, integration sequencing, and end-to-end delivery."
+      ],
+      "relatedCredentialIds": []
     },
     {
+      "id": "google-student-ambassador",
+      "role": "Google Student Ambassador",
+      "organization": "Google",
+      "start": "2026-05",
+      "end": "2026-12",
+      "status": "completed",
+      "logoPath": "assets/experience/gsa.jpeg",
+      "logoOptimizedPath": "assets/experience/gsa.webp",
+      "credentialNote": "Semester 1 certificate issued 4 November 2026; full role tenure ran May – December 2026.",
+      "summary": "Represented Google campus developer initiatives, organizing technical workshops and student community sessions.",
+      "highlights": [
+        "Advocated for Google Cloud, Android, and applied AI workflows across campus developer events.",
+        "Collaborated with student builders and technical leads to host workshops and study sessions."
+      ],
+      "supportedEvents": [
+        "Google Student Ambassador Program — Semester 1"
+      ],
+      "relatedCredentialIds": [
+        "gsa-semester-1"
+      ]
+    },
+    {
+      "id": "nss-head-sfit",
       "role": "Head of NSS",
-      "organization": "St. Francis Institute of Technology",
+      "organization": "St. Francis Institute of Technology (NSS Unit)",
+      "organizationGroupId": "sfit-nss",
       "start": "2025-03",
       "end": "2026-05",
-      "status": "completed"
+      "status": "completed",
+      "tenureLabel": "Mar 2025 – May 2026 · AY 2025–26 Recognition",
+      "summary": "Led SFIT's National Service Scheme student unit across Academic Year 2025–26, coordinating community programs and SAMADHAN 2026.",
+      "highlights": [
+        "Awarded Certificate of Appreciation for serving as NSS Head of SFIT during Academic Year 2025–26.",
+        "Co-organized SAMADHAN 2026 — Inter-Collegiate Ideathon at SFIT.",
+        "Completed the 7-day NSS Special Camp (9–15 December 2025) at Naik Foundation, Tandulwadi, Saphale, Maharashtra during this unit service."
+      ],
+      "supportedEvents": [
+        "SAMADHAN 2026 — Inter-Collegiate Ideathon",
+        "7-Day NSS Special Camp (9–15 Dec 2025, Tandulwadi, Saphale)"
+      ],
+      "relatedCredentialIds": [
+        "nss-head-sfit",
+        "samadhan-2026-organizer",
+        "nss-volunteer-special-camp"
+      ]
+    },
+    {
+      "id": "nss-volunteer-sfit",
+      "role": "NSS Volunteer",
+      "organization": "St. Francis Institute of Technology (NSS Unit)",
+      "organizationGroupId": "sfit-nss",
+      "start": "2024-06",
+      "end": "2025-03",
+      "status": "completed",
+      "tenureLabel": "Jun 2024 – Mar 2025 · Part of 2024–2026 University of Mumbai NSS Service",
+      "summary": "Served as an active University of Mumbai NSS student volunteer prior to appointment as Head of NSS in March 2025.",
+      "highlights": [
+        "Rendered University of Mumbai National Service Scheme social service spanning 2024–2026.",
+        "Volunteered at SFIT's Colloquium '25 (4–5 April 2025, IT for Good Governance)."
+      ],
+      "supportedEvents": [
+        "Colloquium '25 Volunteering (4–5 Apr 2025)"
+      ],
+      "relatedCredentialIds": [
+        "nss-volunteer-special-camp",
+        "colloquium-2025-volunteering"
+      ]
     }
   ],
   "journey": [
@@ -777,7 +1988,9 @@
         "Built real-world apps with full backends, interactive maps, and API integrations — working alongside other contributors for the first time.",
         "Managed Git workflows, code reviews, and feature splits across teammates."
       ],
-      "tags": ["cross-functional teamwork"]
+      "tags": [
+        "cross-functional teamwork"
+      ]
     },
     {
       "id": "head-of-nss",
@@ -786,12 +1999,14 @@
       "organization": "SFIT · National Service Scheme",
       "category": "leadership",
       "status": "completed",
-      "summary": "Led 50+ student volunteers across community outreach and campus drives.",
+      "summary": "Led the SFIT National Service Scheme unit across Academic Year 2025–26, community initiatives, and Special Camp activities.",
       "highlights": [
-        "Took on community outreach leadership — translating program goals into clear action plans for 50+ volunteers.",
-        "Coordinated faculty and student teams to plan events, manage execution, and complete post-event reporting."
+        "Appointed NSS Head for Academic Year 2025–26 after beginning University of Mumbai NSS service as a volunteer in 2024.",
+        "Coordinated faculty and student teams alongside the 7-day NSS Special Camp (9–15 December 2025, Tandulwadi, Saphale)."
       ],
-      "tags": ["clear communication"]
+      "tags": [
+        "clear communication"
+      ]
     },
     {
       "id": "hackathons-ambassadorship",
@@ -800,12 +2015,15 @@
       "organization": "Colloquium '25 · Samadhan '26 · Cipher Monks · Google",
       "category": "achievement",
       "status": "completed",
-      "summary": "Colloquium '25 2nd Prize, Cipher Monks Team Leader (Jun 2025–Present), Samadhan '26 Ideathon Organizer (100+ participants), and Google Student Ambassador (May–Dec 2026).",
+      "summary": "Colloquium '25 2nd Prize (HistoryGate), Cipher Monks Team Leader (Jun 2025–Present), SAMADHAN 2026 Ideathon Organizer, and Google Student Ambassador (May–Dec 2026).",
       "highlights": [
-        "Runner-up (2nd Prize) at Colloquium '25, SFIT's national-level competition, and later organized Samadhan '26 with 100+ participants and 3 NGO partnerships.",
+        "Secured Second Prize (Runner-up) at Colloquium '25 for HistoryGate (4–5 April 2025) and later served on the organizing team for SAMADHAN 2026 Inter-Collegiate Ideathon.",
         "Led hackathon teams at Cipher Monks (Jun 2025–Present) and served as Google Student Ambassador (May–Dec 2026) while maintaining a 9.2/10 CGPA."
       ],
-      "tags": ["leadership under pressure", "time management"]
+      "tags": [
+        "leadership under pressure",
+        "time management"
+      ]
     },
     {
       "id": "internships-2026",
@@ -818,7 +2036,11 @@
       "highlights": [
         "Built AI-integrated web features at InAmigos Foundation, completed the FlyRank Machine Learning track with an accepted search ranking capstone, and completed the 3-month AI/ML internship at OVA × ORELSE."
       ],
-      "tags": ["applied ML", "NLP", "full-stack"]
+      "tags": [
+        "applied ML",
+        "NLP",
+        "full-stack"
+      ]
     },
     {
       "id": "flyrank-ai-fluency-training",
@@ -831,7 +2053,10 @@
       "highlights": [
         "Practiced structured LLM workflows, prompt validation, and assistant prototyping."
       ],
-      "tags": ["LLM fluency", "prompt validation"]
+      "tags": [
+        "LLM fluency",
+        "prompt validation"
+      ]
     },
     {
       "id": "symphonix-and-nightwatch",
@@ -845,7 +2070,10 @@
         "Completed NIGHTWATCH with a FastAPI REST backend, WAL-mode SQLite ingestion, React NOC UI, and Docker setup.",
         "Advancing Symphonix single-GPU scheduling and governance guardrails."
       ],
-      "tags": ["AI infrastructure", "in-development"]
+      "tags": [
+        "AI infrastructure",
+        "in-development"
+      ]
     }
   ],
   "contact": {
@@ -854,30 +2082,896 @@
     "linkedin": "https://linkedin.com/in/krishmistry18",
     "portfolio": "https://portfolio-eta-pied-17.vercel.app/"
   },
+  "credentials": [
+    {
+      "id": "colloquium-2025-second-prize",
+      "title": "Colloquium '25 — Second Prize (HistoryGate)",
+      "issuer": "St. Francis Institute of Technology · Dept. of IT",
+      "coIssuers": [
+        "IDP IELTS (Title Partner)"
+      ],
+      "category": "competitions",
+      "credentialType": "competition-award",
+      "evidenceStatus": "document-inspected",
+      "redactionStatus": "redacted",
+      "featuredHonor": true,
+      "honorRank": 1,
+      "issuedDate": "2025-04-05",
+      "dateLabel": "4–5 April 2025",
+      "sortDate": "2025-04-05",
+      "relatedEvent": "COLLOQUIUM'25 — IT for Good Governance",
+      "projectName": "HistoryGate",
+      "previewImagePath": "assets/certificates/Colloquium_2025_2nd_Prize.webp",
+      "viewerImagePath": "assets/certificates/Colloquium_2025_2nd_Prize-view.webp",
+      "width": 560,
+      "height": 390,
+      "altText": "Colloquium 2025 Second Prize Certificate of Excellence awarded to Krish Mistry for HistoryGate, with signatory details redacted",
+      "summary": "Certificate of Excellence awarding Second Prize for the competition entry HistoryGate at COLLOQUIUM'25 (IT for Good Governance).",
+      "redactionNote": "Official signatures and signatory names permanently redacted from public preview.",
+      "groupedVariantCount": 1
+    },
+    {
+      "id": "nss-head-sfit",
+      "title": "Head of NSS — St. Francis Institute of Technology",
+      "issuer": "St. Francis Institute of Technology · NSS Unit",
+      "category": "leadership-service",
+      "credentialType": "leadership-recognition",
+      "evidenceStatus": "document-inspected",
+      "redactionStatus": "redacted",
+      "featuredHonor": true,
+      "honorRank": 2,
+      "issuedDate": null,
+      "dateLabel": "Academic Year 2025–26 (Mar 2025 – May 2026 tenure)",
+      "sortDate": "2026-05",
+      "relatedEvent": "National Service Scheme Leadership — SFIT Unit",
+      "previewImagePath": "assets/certificates/NSS_Head_SFIT.webp",
+      "viewerImagePath": "assets/certificates/NSS_Head_SFIT-view.webp",
+      "width": 720,
+      "height": 530,
+      "altText": "SFIT National Service Scheme Head appreciation certificate for Academic Year 2025–26, with signatures redacted",
+      "summary": "Certificate of Appreciation recognizing leadership as NSS Head of St. Francis Institute of Technology for Academic Year 2025–26.",
+      "redactionNote": "Institutional signatory blocks permanently redacted.",
+      "groupedVariantCount": 1
+    },
+    {
+      "id": "samadhan-2026-organizer",
+      "title": "SAMADHAN 2026 — Inter-Collegiate Ideathon Organizer",
+      "issuer": "St. Francis Institute of Technology · NSS Unit",
+      "category": "leadership-service",
+      "credentialType": "leadership-recognition",
+      "evidenceStatus": "document-inspected",
+      "redactionStatus": "redacted",
+      "featuredHonor": true,
+      "honorRank": 3,
+      "issuedDate": null,
+      "dateLabel": "2026 (Issue date not printed)",
+      "sortDate": "2026",
+      "relatedEvent": "SAMADHAN 2026 — Inter-Collegiate Ideathon",
+      "previewImagePath": "assets/certificates/Samadhan_2026_Organizer.webp",
+      "width": 595,
+      "height": 435,
+      "altText": "SAMADHAN 2026 Inter-Collegiate Ideathon organizer Certificate of Appreciation, with signatures redacted",
+      "summary": "Certificate of Appreciation for organizing SAMADHAN 2026, SFIT's inter-collegiate ideathon.",
+      "redactionNote": "Official signatures permanently redacted.",
+      "groupedVariantCount": 1
+    },
+    {
+      "id": "gsa-semester-1",
+      "title": "Google Student Ambassador — Semester 1 Recognition",
+      "issuer": "Google Student Ambassador Program 2026",
+      "coIssuers": [
+        "#TeamGemini",
+        "Ping Network"
+      ],
+      "category": "leadership-service",
+      "credentialType": "leadership-recognition",
+      "evidenceStatus": "document-inspected",
+      "redactionStatus": "redacted",
+      "featuredHonor": true,
+      "honorRank": 4,
+      "issuedDate": "2026-11-04",
+      "dateLabel": "4 November 2026 (Role tenure May–Dec 2026)",
+      "sortDate": "2026-11-04",
+      "relatedEvent": "Google Student Ambassador Program 2026 — Semester 1",
+      "previewImagePath": "assets/certificates/GSA_Semester_1.webp",
+      "width": 1152,
+      "height": 801,
+      "altText": "Google Student Ambassador Program 2026 Semester 1 Certificate of Participation, with QR code and signatures redacted",
+      "summary": "Certificate of Participation recognizing active contribution as a Google Student Ambassador during Semester 1.",
+      "redactionNote": "Verification QR code and third-party signatures permanently redacted.",
+      "groupedVariantCount": 1
+    },
+    {
+      "id": "google-cloud-gen-ai-apac-2026",
+      "title": "Google Cloud Gen AI Academy APAC 2026 — Cohort 2",
+      "issuer": "Google Cloud",
+      "coIssuers": [
+        "Hack2skill"
+      ],
+      "category": "ai-cloud",
+      "credentialType": "course-completion",
+      "evidenceStatus": "document-inspected",
+      "redactionStatus": "redacted",
+      "featuredHighlight": true,
+      "honorRank": 5,
+      "issuedDate": "2026-07-31",
+      "dateLabel": "31 July 2026",
+      "sortDate": "2026-07-31",
+      "relatedEvent": "Gen AI Academy APAC Edition — Cohort 2",
+      "previewImagePath": "assets/certificates/Google_cloud_GEN_AI.webp",
+      "width": 601,
+      "height": 450,
+      "altText": "Google Cloud Gen AI Academy APAC 2026 Cohort 2 Certificate of Completion, with certificate ID redacted",
+      "summary": "Hands-on completion credential focused on data, analytics, and intelligent AI systems on Google Cloud.",
+      "redactionNote": "Certificate verification ID permanently redacted.",
+      "groupedVariantCount": 1
+    },
+    {
+      "id": "isro-bah-2026",
+      "title": "Bharatiya Antariksh Hackathon 2026 — Idea Submission",
+      "issuer": "Indian Space Research Organisation (ISRO)",
+      "coIssuers": [
+        "Hack2skill"
+      ],
+      "category": "competitions",
+      "credentialType": "competition-participation",
+      "evidenceStatus": "document-inspected",
+      "redactionStatus": "redacted",
+      "featuredHighlight": true,
+      "honorRank": 6,
+      "issuedDate": null,
+      "dateLabel": "2026 (Date not printed)",
+      "sortDate": "2026",
+      "relatedEvent": "Bharatiya Antariksh Hackathon 2026",
+      "previewImagePath": "assets/certificates/ISRO_BAH.webp",
+      "width": 601,
+      "height": 450,
+      "altText": "ISRO Bharatiya Antariksh Hackathon 2026 Certificate of Participation, with certificate ID redacted",
+      "summary": "Certificate of Participation recognizing successful national space challenge idea submission.",
+      "redactionNote": "Certificate verification ID permanently redacted.",
+      "groupedVariantCount": 1
+    },
+    {
+      "id": "iccc-autumn-2026",
+      "title": "India College Chess Championship — Autumn 2026 (Division 20)",
+      "issuer": "Chess.com India",
+      "category": "competitions",
+      "credentialType": "competition-participation",
+      "evidenceStatus": "document-inspected",
+      "redactionStatus": "redacted",
+      "featuredHighlight": true,
+      "honorRank": 7,
+      "issuedDate": "2026-11-21",
+      "dateLabel": "21 November 2026",
+      "sortDate": "2026-11-21",
+      "relatedEvent": "India College Chess Championship · Autumn 2026",
+      "previewImagePath": "assets/certificates/ICCC_Autumn_2026.webp",
+      "width": 1200,
+      "height": 849,
+      "altText": "India College Chess Championship Autumn 2026 Certificate of Participation in Division 20 representing SFIT, with signatures and ID redacted",
+      "summary": "Represented St. Francis Institute of Technology in Division 20 across an event-wide field of 1,500+ players from 165 colleges across India.",
+      "redactionNote": "Verification ID and third-party signatory blocks permanently redacted.",
+      "groupedVariantCount": 1
+    },
+    {
+      "id": "colloquium-2026-participation",
+      "title": "Colloquium '26 — IT for Smart Mobility",
+      "issuer": "St. Francis Institute of Technology · Dept. of IT",
+      "coIssuers": [
+        "IDP IELTS (Title Partner)"
+      ],
+      "category": "competitions",
+      "credentialType": "competition-participation",
+      "evidenceStatus": "document-inspected",
+      "redactionStatus": "redacted",
+      "issuedDate": "2026-04-11",
+      "dateLabel": "10–11 April 2026",
+      "sortDate": "2026-04-11",
+      "relatedEvent": "COLLOQUIUM'26 — IT for Smart Mobility",
+      "previewImagePath": "assets/certificates/Colloquium_2026_Participation.webp",
+      "viewerImagePath": "assets/certificates/Colloquium_2026_Participation-view.webp",
+      "width": 920,
+      "height": 651,
+      "altText": "Colloquium 2026 Certificate of Participation on 10–11 April 2026, with signatures redacted",
+      "summary": "Certificate of Participation in COLLOQUIUM'26 (IT for Smart Mobility) organized by the Department of IT, SFIT.",
+      "redactionNote": "Official signatures permanently redacted.",
+      "groupedVariantCount": 1
+    },
+    {
+      "id": "prayas-2024",
+      "title": "PRAYAS 2024 — Project Exhibition",
+      "issuer": "St. Francis Institute of Technology · Dept. of Basic Science & Humanities",
+      "coIssuers": [
+        "ISTE",
+        "IEEE Bombay Section",
+        "IIC"
+      ],
+      "category": "competitions",
+      "credentialType": "event-participation",
+      "evidenceStatus": "document-inspected",
+      "redactionStatus": "redacted",
+      "issuedDate": "2024-03-13",
+      "dateLabel": "13 March 2024",
+      "sortDate": "2024-03-13",
+      "relatedEvent": "PRAYAS 2024 Project Exhibition",
+      "previewImagePath": "assets/certificates/Prayas_2024.webp",
+      "viewerImagePath": "assets/certificates/Prayas_2024-view.webp",
+      "width": 720,
+      "height": 502,
+      "altText": "PRAYAS 2024 Project Exhibition Certificate of Participation on 13 March 2024, with signatures redacted",
+      "summary": "First-year Information Technology project exhibition participation organized with ISTE, IEEE Bombay Section, and IIC.",
+      "redactionNote": "Official signatures permanently redacted.",
+      "groupedVariantCount": 1
+    },
+    {
+      "id": "nss-volunteer-special-camp",
+      "title": "NSS Volunteer (2024–2026) & 7-Day Special Camp",
+      "issuer": "Government of India · Ministry of Youth Affairs & Sports · University of Mumbai NSS",
+      "coIssuers": [
+        "St. Francis Institute of Technology"
+      ],
+      "category": "leadership-service",
+      "credentialType": "volunteer-recognition",
+      "evidenceStatus": "document-inspected",
+      "redactionStatus": "redacted",
+      "issuedDate": null,
+      "dateLabel": "2024–2026 · Camp 9–15 December 2025",
+      "eventDateLabel": "7-Day Special Camp: 9–15 Dec 2025 (Naik Foundation, Tandulwadi, Saphale, Maharashtra)",
+      "sortDate": "2025-12-15",
+      "relatedEvent": "University of Mumbai NSS Service & 7-Day Special Camp",
+      "previewImagePath": "assets/certificates/NSS_Volunteer_SFIT.webp",
+      "width": 1200,
+      "height": 848,
+      "altText": "University of Mumbai National Service Scheme Volunteer and 7-day Special Camp certificate, with serial number, family name, and signatures redacted",
+      "summary": "National Service Scheme social service from 2024 to 2026 plus the 7-day Special Camp (9–15 December 2025) at Naik Foundation, Tandulwadi, Saphale, Maharashtra.",
+      "redactionNote": "Certificate serial number, family name, and all five official signatures permanently redacted.",
+      "groupedVariantCount": 1
+    },
+    {
+      "id": "colloquium-2025-volunteering",
+      "title": "Colloquium '25 — Event Volunteering Appreciation",
+      "issuer": "St. Francis Institute of Technology · Dept. of IT",
+      "coIssuers": [
+        "IDP IELTS (Title Partner)"
+      ],
+      "category": "leadership-service",
+      "credentialType": "volunteer-recognition",
+      "evidenceStatus": "document-inspected",
+      "redactionStatus": "redacted",
+      "issuedDate": "2025-04-05",
+      "dateLabel": "4–5 April 2025",
+      "sortDate": "2025-04-05",
+      "relatedEvent": "COLLOQUIUM'25 Volunteering",
+      "previewImagePath": "assets/certificates/Colloquium_2025_Volunteering.webp",
+      "viewerImagePath": "assets/certificates/Colloquium_2025_Volunteering-view.webp",
+      "width": 920,
+      "height": 665,
+      "altText": "Colloquium 2025 Volunteering Certificate of Appreciation on 4–5 April 2025, with signatures redacted",
+      "summary": "Certificate of Appreciation for volunteering during COLLOQUIUM'25 (distinct from the Second Prize competition award).",
+      "redactionNote": "Official signatures permanently redacted.",
+      "groupedVariantCount": 1
+    },
+    {
+      "id": "anthropic-ai-fluency-framework",
+      "title": "AI Fluency: Framework & Foundations",
+      "issuer": "Anthropic Academy",
+      "coIssuers": [
+        "UCC",
+        "Ringling College",
+        "HEA",
+        "National Forum"
+      ],
+      "category": "ai-cloud",
+      "credentialType": "course-completion",
+      "evidenceStatus": "document-inspected",
+      "redactionStatus": "cleared",
+      "issuedDate": null,
+      "dateLabel": "Date not printed · Completed within FlyRank AI Fluency window (Jul–Sep 2026)",
+      "sortDate": null,
+      "previewImagePath": "assets/certificates/AI_Fluency_Framework_and_Foundation.webp",
+      "width": 1650,
+      "height": 1275,
+      "altText": "Anthropic Academy Certificate of Completion for AI Fluency: Framework & Foundations",
+      "summary": "Foundational AI Fluency framework covering delegation, description, discernment, and diligence in human-AI collaboration.",
+      "groupedVariantCount": 1
+    },
+    {
+      "id": "anthropic-claude-101",
+      "title": "Claude 101",
+      "issuer": "Anthropic Academy",
+      "category": "ai-cloud",
+      "credentialType": "course-completion",
+      "evidenceStatus": "document-inspected",
+      "redactionStatus": "cleared",
+      "issuedDate": null,
+      "dateLabel": "Date not printed · Completed within FlyRank AI Fluency window (Jul–Sep 2026)",
+      "sortDate": null,
+      "previewImagePath": "assets/certificates/Claude_101.webp",
+      "width": 1650,
+      "height": 1275,
+      "altText": "Anthropic Academy Certificate of Completion for Claude 101",
+      "summary": "Core prompting concepts, context structuring, and practical workflows with Claude models.",
+      "groupedVariantCount": 1
+    },
+    {
+      "id": "anthropic-claude-cowork",
+      "title": "Introduction to Claude Cowork",
+      "issuer": "Anthropic Academy",
+      "category": "ai-cloud",
+      "credentialType": "course-completion",
+      "evidenceStatus": "document-inspected",
+      "redactionStatus": "cleared",
+      "issuedDate": null,
+      "dateLabel": "Date not printed · Completed within FlyRank AI Fluency window (Jul–Sep 2026)",
+      "sortDate": null,
+      "previewImagePath": "assets/certificates/Introduction_to_Claude_Cowork.webp",
+      "width": 792,
+      "height": 612,
+      "altText": "Anthropic Academy Certificate of Completion for Introduction to Claude Cowork",
+      "summary": "Workflow fundamentals for task delegation and collaborative knowledge work.",
+      "groupedVariantCount": 1
+    },
+    {
+      "id": "anthropic-ai-fluency-small-businesses",
+      "title": "AI Fluency for Small Businesses",
+      "issuer": "Anthropic Academy",
+      "coIssuers": [
+        "PayPal"
+      ],
+      "category": "ai-cloud",
+      "credentialType": "course-completion",
+      "evidenceStatus": "document-inspected",
+      "redactionStatus": "cleared",
+      "issuedDate": null,
+      "dateLabel": "Date not printed · Completed within FlyRank AI Fluency window (Jul–Sep 2026)",
+      "sortDate": null,
+      "previewImagePath": "assets/certificates/AI_Fluency_for_Small_Businesses.webp",
+      "width": 792,
+      "height": 612,
+      "altText": "Anthropic Academy Certificate of Completion for AI Fluency for Small Businesses",
+      "summary": "Practical AI workflow design and operational efficiency co-issued with PayPal.",
+      "groupedVariantCount": 1
+    },
+    {
+      "id": "anthropic-ai-fluency-educators",
+      "title": "AI Fluency for Educators",
+      "issuer": "Anthropic Academy",
+      "coIssuers": [
+        "UCC",
+        "Ringling College",
+        "HEA",
+        "National Forum"
+      ],
+      "category": "ai-cloud",
+      "credentialType": "course-completion",
+      "evidenceStatus": "document-inspected",
+      "redactionStatus": "cleared",
+      "issuedDate": null,
+      "dateLabel": "Date not printed · Completed within FlyRank AI Fluency window (Jul–Sep 2026)",
+      "sortDate": null,
+      "previewImagePath": "assets/certificates/AI_Fluency_for_Educators.webp",
+      "width": 1200,
+      "height": 927,
+      "altText": "Anthropic Academy Certificate of Completion for AI Fluency for Educators",
+      "summary": "Integrating critical AI evaluation and structured fluency practices into instructional workflows.",
+      "groupedVariantCount": 1
+    },
+    {
+      "id": "anthropic-teaching-ai-fluency",
+      "title": "Teaching the AI Fluency Framework",
+      "issuer": "Anthropic Academy",
+      "coIssuers": [
+        "UCC",
+        "Ringling College",
+        "HEA",
+        "National Forum"
+      ],
+      "category": "ai-cloud",
+      "credentialType": "course-completion",
+      "evidenceStatus": "document-inspected",
+      "redactionStatus": "cleared",
+      "issuedDate": null,
+      "dateLabel": "Date not printed · Completed within FlyRank AI Fluency window (Jul–Sep 2026)",
+      "sortDate": null,
+      "previewImagePath": "assets/certificates/Teaching_AI_Fluency.webp",
+      "width": 1650,
+      "height": 1275,
+      "altText": "Anthropic Academy Certificate of Completion for Teaching the AI Fluency Framework",
+      "summary": "Facilitating structured AI discernment and responsible workflow adoption.",
+      "groupedVariantCount": 1
+    },
+    {
+      "id": "anthropic-ai-capabilities-limitations",
+      "title": "AI Fluency: AI Capabilities & Limitations",
+      "issuer": "Anthropic Academy",
+      "category": "ai-cloud",
+      "credentialType": "course-completion",
+      "evidenceStatus": "document-inspected",
+      "redactionStatus": "cleared",
+      "issuedDate": null,
+      "dateLabel": "Date not printed on certificate",
+      "sortDate": null,
+      "previewImagePath": "assets/certificates/AI_Capabilities_and_Limitations.webp",
+      "width": 1650,
+      "height": 1275,
+      "altText": "Anthropic Academy Certificate of Completion for AI Fluency: AI Capabilities and Limitations",
+      "summary": "Technical assessment of modern LLM capabilities, failure modes, and safety boundaries.",
+      "groupedVariantCount": 1
+    },
+    {
+      "id": "anthropic-ai-fluency-students",
+      "title": "AI Fluency for Students",
+      "issuer": "Anthropic Academy",
+      "coIssuers": [
+        "UCC",
+        "Ringling College",
+        "HEA",
+        "National Forum"
+      ],
+      "category": "ai-cloud",
+      "credentialType": "course-completion",
+      "evidenceStatus": "document-inspected",
+      "redactionStatus": "cleared",
+      "issuedDate": null,
+      "dateLabel": "Date not printed on certificate",
+      "sortDate": null,
+      "previewImagePath": "assets/certificates/AI_Fluency_for_students.webp",
+      "width": 1650,
+      "height": 1275,
+      "altText": "Anthropic Academy Certificate of Completion for AI Fluency for Students",
+      "summary": "Academic and engineering problem-solving practices using critical evaluation.",
+      "groupedVariantCount": 1
+    },
+    {
+      "id": "anthropic-ai-fluency-builders",
+      "title": "AI Fluency for Builders",
+      "issuer": "Anthropic Academy",
+      "coIssuers": [
+        "CodePath.org"
+      ],
+      "category": "ai-cloud",
+      "credentialType": "course-completion",
+      "evidenceStatus": "document-inspected",
+      "redactionStatus": "cleared",
+      "issuedDate": null,
+      "dateLabel": "Date not printed on certificate",
+      "sortDate": null,
+      "previewImagePath": "assets/certificates/AI_Fluency_for_Builders.webp",
+      "width": 1650,
+      "height": 1275,
+      "altText": "Anthropic Academy and CodePath.org Certificate of Completion for AI Fluency for Builders",
+      "summary": "Software-builder workflows, iterative debugging, and specification refinement co-issued with CodePath.org.",
+      "groupedVariantCount": 1
+    },
+    {
+      "id": "anthropic-ai-fluency-nonprofits",
+      "title": "AI Fluency for Nonprofits",
+      "issuer": "Anthropic Academy",
+      "coIssuers": [
+        "GivingTuesday"
+      ],
+      "category": "ai-cloud",
+      "credentialType": "course-completion",
+      "evidenceStatus": "document-inspected",
+      "redactionStatus": "cleared",
+      "issuedDate": null,
+      "dateLabel": "Date not printed on certificate",
+      "sortDate": null,
+      "previewImagePath": "assets/certificates/AI_Fluency_for_nonprofits.webp",
+      "width": 1650,
+      "height": 1275,
+      "altText": "Anthropic Academy and GivingTuesday Certificate of Completion for AI Fluency for Nonprofits",
+      "summary": "Applied AI fluency for mission-driven organizations co-issued with GivingTuesday.",
+      "groupedVariantCount": 1
+    },
+    {
+      "id": "anthropic-claude-api",
+      "title": "Claude with the Anthropic API",
+      "issuer": "Anthropic Academy",
+      "category": "ai-cloud",
+      "credentialType": "course-completion",
+      "evidenceStatus": "document-inspected",
+      "redactionStatus": "cleared",
+      "issuedDate": null,
+      "dateLabel": "Date not printed on certificate",
+      "sortDate": null,
+      "previewImagePath": "assets/certificates/Building_with_the_Claude_API.webp",
+      "width": 1650,
+      "height": 1275,
+      "altText": "Anthropic Academy Certificate of Completion for Claude with the Anthropic API",
+      "summary": "API integration patterns, structured outputs, tool use, and prompt evaluation.",
+      "groupedVariantCount": 1
+    },
+    {
+      "id": "anthropic-claude-code-101",
+      "title": "Claude Code 101",
+      "issuer": "Anthropic Academy",
+      "category": "ai-cloud",
+      "credentialType": "course-completion",
+      "evidenceStatus": "document-inspected",
+      "redactionStatus": "cleared",
+      "issuedDate": null,
+      "dateLabel": "Date not printed on certificate",
+      "sortDate": null,
+      "previewImagePath": "assets/certificates/Claude_Code_101.webp",
+      "width": 1650,
+      "height": 1275,
+      "altText": "Anthropic Academy Certificate of Completion for Claude Code 101",
+      "summary": "Terminal-first agentic coding workflows, repository inspection, and test verification.",
+      "groupedVariantCount": 1
+    },
+    {
+      "id": "anthropic-claude-code-in-action",
+      "title": "Claude Code in Action",
+      "issuer": "Anthropic Academy",
+      "category": "ai-cloud",
+      "credentialType": "course-completion",
+      "evidenceStatus": "document-inspected",
+      "redactionStatus": "cleared",
+      "issuedDate": null,
+      "dateLabel": "Date not printed on certificate",
+      "sortDate": null,
+      "previewImagePath": "assets/certificates/Claude_Code_in_Action.webp",
+      "width": 1650,
+      "height": 1275,
+      "altText": "Anthropic Academy Certificate of Completion for Claude Code in Action",
+      "summary": "Applied multi-step engineering workflows, context management, and tool integration.",
+      "groupedVariantCount": 1
+    },
+    {
+      "id": "anthropic-claude-platform-101",
+      "title": "Claude Platform 101",
+      "issuer": "Anthropic Academy",
+      "category": "ai-cloud",
+      "credentialType": "course-completion",
+      "evidenceStatus": "document-inspected",
+      "redactionStatus": "cleared",
+      "issuedDate": null,
+      "dateLabel": "Date not printed on certificate",
+      "sortDate": null,
+      "previewImagePath": "assets/certificates/Claude_Platform_101.webp",
+      "width": 1650,
+      "height": 1275,
+      "altText": "Anthropic Academy Certificate of Completion for Claude Platform 101",
+      "summary": "Console tooling, prompt iteration, evaluation workflows, and platform fundamentals.",
+      "groupedVariantCount": 1
+    },
+    {
+      "id": "devtown-ml-bootcamp",
+      "title": "Machine Learning Mastery (5-Day Bootcamp)",
+      "issuer": "DevTown",
+      "coIssuers": [
+        "GDG on Campus CSMU",
+        "Microsoft Student Chapter GNIT",
+        "MSC MSIT Chapter"
+      ],
+      "category": "engineering-bootcamps",
+      "credentialType": "bootcamp-completion",
+      "evidenceStatus": "document-inspected",
+      "redactionStatus": "redacted",
+      "issuedDate": "2026-06-02",
+      "dateLabel": "1–2 June 2026",
+      "sortDate": "2026-06-02",
+      "relatedEvent": "DevTown Machine Learning Mastery Bootcamp",
+      "previewImagePath": "assets/certificates/Devtown_ML_GDG.webp",
+      "viewerImagePath": "assets/certificates/Devtown_ML_GDG-view.webp",
+      "width": 920,
+      "height": 672,
+      "altText": "DevTown and GDG on Campus CSMU Machine Learning Mastery Bootcamp certificate dated 2 June 2026, with signature and QR code redacted",
+      "summary": "Three co-issued certificates (DevTown, GDG CSMU, MSC GNIT) grouped into one verified learning program.",
+      "redactionNote": "Founder signature, QR code, and verification URLs permanently redacted.",
+      "groupedVariantCount": 3,
+      "variants": [
+        {
+          "id": "devtown-ml-gdg",
+          "coIssuer": "GDG on Campus · CSMU",
+          "label": "GDG CSMU Variant (02 Jun 2026)",
+          "issuedDate": "2026-06-02",
+          "previewImagePath": "assets/certificates/Devtown_ML_GDG.webp",
+          "viewerImagePath": "assets/certificates/Devtown_ML_GDG-view.webp",
+          "width": 920,
+          "height": 672
+        },
+        {
+          "id": "devtown-ml-msit",
+          "coIssuer": "Microsoft Student Chapter · GNIT",
+          "label": "MSC GNIT Variant (02 Jun 2026)",
+          "issuedDate": "2026-06-02",
+          "previewImagePath": "assets/certificates/Devtown_ML_MSIT.webp",
+          "viewerImagePath": "assets/certificates/Devtown_ML_MSIT-view.webp",
+          "width": 920,
+          "height": 672
+        },
+        {
+          "id": "devtown-ml-participation",
+          "coIssuer": "DevTown × MSC MSIT",
+          "label": "DevTown 5-Day Completion (01 Jun 2026)",
+          "issuedDate": "2026-06-01",
+          "previewImagePath": "assets/certificates/Devtown_ML_Devtown.webp",
+          "width": 1200,
+          "height": 875
+        }
+      ]
+    },
+    {
+      "id": "devtown-nosql-mongodb",
+      "title": "NoSQL Ninjas: MongoDB Edition (5-Day Bootcamp)",
+      "issuer": "DevTown",
+      "coIssuers": [
+        "GDG on Campus VIT-AP",
+        "Microsoft Student Chapter MSIT",
+        "MSC MSIT Chapter"
+      ],
+      "category": "engineering-bootcamps",
+      "credentialType": "bootcamp-completion",
+      "evidenceStatus": "document-inspected",
+      "redactionStatus": "redacted",
+      "issuedDate": "2025-09-06",
+      "dateLabel": "4–6 September 2025",
+      "sortDate": "2025-09-06",
+      "relatedEvent": "DevTown NoSQL & MongoDB Bootcamp",
+      "previewImagePath": "assets/certificates/Devtown_NoSQL_GDG.webp",
+      "width": 978,
+      "height": 707,
+      "altText": "DevTown and GDG on Campus VIT-AP NoSQL Ninjas MongoDB certificate dated 6 September 2025, with signature and QR code redacted",
+      "summary": "Three co-issued certificates (DevTown, GDG VIT-AP, MSC MSIT) grouped into one verified NoSQL bootcamp program.",
+      "redactionNote": "Founder signature, QR code, and verification URLs permanently redacted.",
+      "groupedVariantCount": 3,
+      "variants": [
+        {
+          "id": "devtown-nosql-gdg",
+          "coIssuer": "GDG on Campus · VIT-AP",
+          "label": "GDG VIT-AP Variant (06 Sep 2025)",
+          "issuedDate": "2025-09-06",
+          "previewImagePath": "assets/certificates/Devtown_NoSQL_GDG.webp",
+          "width": 978,
+          "height": 707
+        },
+        {
+          "id": "devtown-nosql-msit",
+          "coIssuer": "Microsoft Student Chapter · MSIT",
+          "label": "MSC MSIT Variant (06 Sep 2025)",
+          "issuedDate": "2025-09-06",
+          "previewImagePath": "assets/certificates/Devtown_NoSQL_MSIT.webp",
+          "width": 996,
+          "height": 724
+        },
+        {
+          "id": "devtown-nosql-participation",
+          "coIssuer": "DevTown × MSC MSIT",
+          "label": "DevTown 5-Day Completion (04 Sep 2025)",
+          "issuedDate": "2025-09-04",
+          "previewImagePath": "assets/certificates/Devtown_NoSQL_Devtown.webp",
+          "width": 729,
+          "height": 531
+        }
+      ]
+    },
+    {
+      "id": "webauth-security-intensive",
+      "title": "Web Auth Intensive: From Basic to Advance Security",
+      "issuer": "DevTown",
+      "coIssuers": [
+        "GDG on Campus VIT-AP",
+        "Microsoft Student Chapter MSIT",
+        "MSC MSIT Chapter"
+      ],
+      "category": "engineering-bootcamps",
+      "credentialType": "bootcamp-completion",
+      "evidenceStatus": "document-inspected",
+      "redactionStatus": "redacted",
+      "issuedDate": "2025-10-03",
+      "dateLabel": "3 October 2025",
+      "sortDate": "2025-10-03",
+      "relatedEvent": "DevTown Web Auth Intensive Bootcamp",
+      "previewImagePath": "assets/certificates/WebAuth_GDG.webp",
+      "viewerImagePath": "assets/certificates/WebAuth_GDG-view.webp",
+      "width": 920,
+      "height": 672,
+      "altText": "DevTown Web Auth Intensive certificate dated 3 October 2025, with signature and QR code redacted",
+      "summary": "Three co-issued certificates dated 3 October 2025 covering web authentication and application security fundamentals.",
+      "redactionNote": "Founder signature, QR code, and verification URLs permanently redacted.",
+      "groupedVariantCount": 3,
+      "variants": [
+        {
+          "id": "webauth-gdg",
+          "coIssuer": "GDG on Campus · VIT-AP",
+          "label": "GDG VIT-AP Variant (03 Oct 2025)",
+          "issuedDate": "2025-10-03",
+          "previewImagePath": "assets/certificates/WebAuth_GDG.webp",
+          "viewerImagePath": "assets/certificates/WebAuth_GDG-view.webp",
+          "width": 920,
+          "height": 672
+        },
+        {
+          "id": "webauth-msit",
+          "coIssuer": "Microsoft Student Chapter · MSIT",
+          "label": "MSC MSIT Variant (03 Oct 2025)",
+          "issuedDate": "2025-10-03",
+          "previewImagePath": "assets/certificates/WebAuth_MSIT.webp",
+          "viewerImagePath": "assets/certificates/WebAuth_MSIT-view.webp",
+          "width": 920,
+          "height": 672
+        },
+        {
+          "id": "webauth-devtown",
+          "coIssuer": "DevTown × MSC MSIT",
+          "label": "DevTown 5-Day Completion (03 Oct 2025)",
+          "issuedDate": "2025-10-03",
+          "previewImagePath": "assets/certificates/WebAuth_Devtown.webp",
+          "width": 1200,
+          "height": 875
+        }
+      ]
+    },
+    {
+      "id": "novitech-data-analytics",
+      "title": "Data Analytics 3-Hour Bootcamp",
+      "issuer": "NoviTech R&D Private Limited",
+      "category": "engineering-bootcamps",
+      "credentialType": "bootcamp-completion",
+      "evidenceStatus": "document-inspected",
+      "redactionStatus": "redacted",
+      "issuedDate": "2026-06-07",
+      "dateLabel": "7 June 2026",
+      "sortDate": "2026-06-07",
+      "relatedEvent": "NoviTech Data Analytics Bootcamp",
+      "previewImagePath": "assets/certificates/NoviTech_Data_Analytics.webp",
+      "width": 1200,
+      "height": 840,
+      "altText": "NoviTech R&D Data Analytics Bootcamp Certificate of Completion dated 7 June 2026, with signatures and ID redacted",
+      "summary": "Completed the 3-hour Data Analytics bootcamp conducted by NoviTech R&D Private Limited on 7 June 2026.",
+      "redactionNote": "Certificate ID and third-party signatory blocks permanently redacted.",
+      "groupedVariantCount": 1
+    },
+    {
+      "id": "forage-data-labeling",
+      "title": "Data Labeling Job Simulation",
+      "issuer": "Forage",
+      "category": "engineering-bootcamps",
+      "credentialType": "workshop-completion",
+      "evidenceStatus": "document-inspected",
+      "redactionStatus": "redacted",
+      "issuedDate": "2026-06-16",
+      "dateLabel": "16 June 2026",
+      "sortDate": "2026-06-16",
+      "relatedEvent": "Forage Data Labeling Practical Simulation",
+      "previewImagePath": "assets/certificates/Forage_Data_Labeling.webp",
+      "width": 1200,
+      "height": 848,
+      "altText": "Forage Data Labeling Job Simulation Certificate of Completion dated 16 June 2026, with signature and verification codes redacted",
+      "summary": "Completed practical job simulation modules in Batch Labeling & PII Awareness and Review, Quality Control & Iteration.",
+      "redactionNote": "Signature and Forage enrolment/user verification codes permanently redacted.",
+      "groupedVariantCount": 1
+    },
+    {
+      "id": "botcampus-ai-agent-builder",
+      "title": "AI Agent Builder Workshop",
+      "issuer": "BotCampus AI",
+      "category": "engineering-bootcamps",
+      "credentialType": "workshop-completion",
+      "evidenceStatus": "document-inspected",
+      "redactionStatus": "redacted",
+      "issuedDate": null,
+      "dateLabel": "Date not printed · Issued to 'Krish Hitendra'",
+      "sortDate": null,
+      "relatedEvent": "BotCampus AI Agent Builder Workshop",
+      "previewImagePath": "assets/certificates/BotCampusAI_Workshop.webp",
+      "viewerImagePath": "assets/certificates/BotCampusAI_Workshop-view.webp",
+      "width": 820,
+      "height": 580,
+      "altText": "BotCampus AI Agent Builder Workshop Certificate of Recognition issued to Krish Hitendra, with founder signature redacted",
+      "summary": "Certificate of Recognition for attending the AI Agent Builder Workshop conducted by BotCampus AI (printed recipient: 'Krish Hitendra', no date printed).",
+      "redactionNote": "Founder signature permanently redacted; unprinted date and abbreviated recipient name preserved accurately.",
+      "groupedVariantCount": 1
+    },
+    {
+      "id": "exp-ova-orelse-completion",
+      "title": "AI & Machine Learning Internship Completion (3 Months)",
+      "issuer": "Bharatiya Open Volunteer Association (OVA) × ORELSE Pvt. Ltd.",
+      "category": "professional-experience",
+      "credentialType": "internship-completion",
+      "evidenceStatus": "document-inspected",
+      "redactionStatus": "redacted",
+      "issuedDate": "2026-10-29",
+      "dateLabel": "Issued 29 Oct 2026 · Internship 20 Jul – 19 Oct 2026",
+      "sortDate": "2026-10-29",
+      "experienceId": "ova-orelse-aiml",
+      "previewImagePath": "assets/certificates/Exp_OVA_ORELSE_Completion.webp",
+      "viewerImagePath": "assets/certificates/Exp_OVA_ORELSE_Completion-view.webp",
+      "width": 920,
+      "height": 651,
+      "altText": "OVA and ORELSE AI/ML Internship Certificate of Completion for 20 July to 19 October 2026, with QR code and signature redacted",
+      "summary": "Official 3-month Career Development Internship completion certificate on AI and Machine Learning under OVA with ORELSE Pvt. Ltd.",
+      "redactionNote": "Verification QR code, CEO signature, and registration IDs permanently redacted.",
+      "groupedVariantCount": 1
+    },
+    {
+      "id": "exp-flyrank-aifluency-completion",
+      "title": "FlyRank AI Fluency Track — Certificate of Completion",
+      "issuer": "FlyRank AI (FlyRank Corp.)",
+      "category": "professional-experience",
+      "credentialType": "structured-training-completion",
+      "evidenceStatus": "document-inspected",
+      "redactionStatus": "redacted",
+      "issuedDate": "2026-09-13",
+      "dateLabel": "Issued 13 Sep 2026 · Track 1 Jul – 13 Sep 2026",
+      "sortDate": "2026-09-13",
+      "experienceId": "flyrank-ai-fluency",
+      "previewImagePath": "assets/certificates/Exp_FlyRank_AIFluency_Completion.webp",
+      "viewerImagePath": "assets/certificates/Exp_FlyRank_AIFluency_Completion-view.webp",
+      "width": 920,
+      "height": 651,
+      "altText": "FlyRank AI Fluency structured training Certificate of Completion dated 13 September 2026, with signature and verification IDs redacted",
+      "summary": "Completion certificate for the FlyRank AI Fluency curriculum (1 July – 13 September 2026).",
+      "redactionNote": "CEO signature, verification ID, and verification URL permanently redacted.",
+      "groupedVariantCount": 1
+    },
+    {
+      "id": "exp-flyrank-ml-completion",
+      "title": "FlyRank Machine Learning Track — Certificate of Completion",
+      "issuer": "FlyRank AI (FlyRank Corp.)",
+      "category": "professional-experience",
+      "credentialType": "internship-completion",
+      "evidenceStatus": "document-inspected",
+      "redactionStatus": "redacted",
+      "issuedDate": "2026-09-03",
+      "dateLabel": "Issued 3 Sep 2026 · Track 1 Jul – 3 Sep 2026",
+      "sortDate": "2026-09-03",
+      "experienceId": "flyrank-ml-intern",
+      "previewImagePath": "assets/certificates/Exp_FlyRank_ML_Completion.webp",
+      "viewerImagePath": "assets/certificates/Exp_FlyRank_ML_Completion-view.webp",
+      "width": 920,
+      "height": 651,
+      "altText": "FlyRank Machine Learning Internship Certificate of Completion dated 3 September 2026, with signature and verification IDs redacted",
+      "summary": "Completion certificate for the FlyRank Machine Learning internship track (1 July – 3 September 2026).",
+      "redactionNote": "CEO signature, verification ID, and verification URL permanently redacted.",
+      "groupedVariantCount": 1
+    },
+    {
+      "id": "exp-inamigos-completion",
+      "title": "InAmigos Foundation Web Development Internship Certificate",
+      "issuer": "InAmigos Foundation (IAF)",
+      "category": "professional-experience",
+      "credentialType": "internship-completion",
+      "evidenceStatus": "document-inspected",
+      "redactionStatus": "redacted",
+      "issuedDate": "2026-06-30",
+      "dateLabel": "Issued 30 Jun 2026 · Internship 3–18 Jun 2026",
+      "sortDate": "2026-06-30",
+      "experienceId": "inamigos-web-intern",
+      "previewImagePath": "assets/certificates/Exp_InAmigos_Completion.webp",
+      "viewerImagePath": "assets/certificates/Exp_InAmigos_Completion-view.webp",
+      "width": 920,
+      "height": 650,
+      "altText": "InAmigos Foundation Web Development Internship Certificate for 3 to 18 June 2026, with signature and registration IDs redacted",
+      "summary": "Official Certificate of Internship for completing the remote Web Development Internship (3–18 June 2026).",
+      "redactionNote": "HR Operations Lead signature and corporate registration/Darpan/80G numbers permanently redacted.",
+      "groupedVariantCount": 1
+    }
+  ],
   "achievements": [
+    "Colloquium '25 — Second Prize (HistoryGate)",
+    "Head of NSS — SFIT (AY 2025–26)",
+    "SAMADHAN 2026 — Inter-Collegiate Ideathon Organizer",
     "Google Student Ambassador (Semester 1)",
-    "India College Chess Championship Autumn 2026 (Chess.com)",
-    "OVA & ORELSE AI/ML Internship Completion",
-    "Colloquium 25 - 2nd Prize",
-    "Head of NSS - SFIT",
-    "NSS Volunteer - SFIT",
-    "AI Agent Builder Workshop",
-    "Machine Learning Mastery (GDG)",
-    "Machine Learning Mastery (MSIT)",
-    "Claude 101",
-    "AI Capabilities & Limitations",
-    "NoSQL & MongoDB (GDG)",
-    "NoSQL & MongoDB (MSIT)",
-    "Web Auth Intensive (GDG)",
-    "Web Auth Intensive (MSIT)",
-    "NoviTech Data Analytics",
-    "AI Fluency for Students",
-    "AI Fluency Framework & Foundation",
-    "AI Fluency for Small Businesses",
-    "Google Cloud GEN AI",
-    "Introduction to Claude Cowork",
-    "BotCampusAI Certificate",
-    "Devtown Participation",
-    "Prayas Certificate"
+    "Google Cloud Gen AI Academy APAC 2026 — Cohort 2",
+    "ISRO Bharatiya Antariksh Hackathon 2026",
+    "India College Chess Championship Autumn 2026 (Division 20 · SFIT)",
+    "NSS Volunteer (2024–2026) & 7-Day Special Camp",
+    "Colloquium '26 — IT for Smart Mobility",
+    "Colloquium '25 — Volunteering Appreciation",
+    "PRAYAS 2024 — Project Exhibition",
+    "OVA × ORELSE AI/ML Internship Completion",
+    "FlyRank AI Machine Learning Internship Completion",
+    "FlyRank AI Fluency Training Completion",
+    "InAmigos Foundation Web Development Internship",
+    "DevTown Machine Learning Mastery (3 Co-Issuer Variants)",
+    "DevTown NoSQL Ninjas: MongoDB Edition (3 Co-Issuer Variants)",
+    "DevTown Web Auth Intensive (3 Co-Issuer Variants)",
+    "NoviTech Data Analytics Bootcamp",
+    "Forage Data Labeling Job Simulation",
+    "BotCampus AI Agent Builder Workshop",
+    "14 Anthropic Academy Credentials (incl. Claude Code & API)"
   ]
 }

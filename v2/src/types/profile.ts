@@ -1,3 +1,77 @@
+export type CredentialCategory =
+  | 'ai-cloud'
+  | 'competitions'
+  | 'leadership-service'
+  | 'engineering-bootcamps'
+  | 'professional-experience';
+export type CredentialType =
+  | 'competition-award'
+  | 'competition-participation'
+  | 'course-completion'
+  | 'internship-completion'
+  | 'structured-training-completion'
+  | 'leadership-recognition'
+  | 'volunteer-recognition'
+  | 'workshop-completion'
+  | 'bootcamp-completion'
+  | 'event-participation';
+export type CredentialEvidenceStatus = 'document-inspected' | 'owner-reported';
+export type CredentialRedactionStatus = 'cleared' | 'redacted' | 'metadata-only';
+
+export interface CredentialVariant {
+  id: string;
+  coIssuer: string;
+  label: string;
+  issuedDate?: string | null;
+  previewImagePath?: string;
+  viewerImagePath?: string;
+  width?: number;
+  height?: number;
+}
+
+export interface CredentialEntry {
+  id: string;
+  title: string;
+  issuer: string;
+  coIssuers?: string[];
+  category: CredentialCategory;
+  credentialType: CredentialType;
+  evidenceStatus: CredentialEvidenceStatus;
+  redactionStatus: CredentialRedactionStatus;
+  featuredHonor?: boolean;
+  featuredHighlight?: boolean;
+  honorRank?: number;
+  issuedDate: string | null;
+  dateLabel: string;
+  eventDateLabel?: string;
+  sortDate: string | null;
+  relatedEvent?: string;
+  projectName?: string;
+  experienceId?: string;
+  programLinkId?: string;
+  programAttributionNote?: string;
+  previewImagePath?: string;
+  viewerImagePath?: string;
+  width?: number;
+  height?: number;
+  altText: string;
+  summary: string;
+  redactionNote?: string;
+  groupedVariantCount: number;
+  variants?: CredentialVariant[];
+}
+
+export interface CredentialSummaryStats {
+  uniqueCredentials: number;
+  verifiedCompetitionAwards: number;
+  courseCompletions: number;
+  bootcampWorkshops: number;
+  professionalCompletionCredentials: number;
+  leadershipRecognitions: number;
+  groupedDocumentCount: number;
+  anthropicCourseCount: number;
+  flyrankCourseCount: number;
+}
 export type WorkStatus = 'completed' | 'active';
 export type ExperienceProgramType = 'internship' | 'training';
 export type ProjectStatus = 'completed' | 'in-development';
@@ -91,6 +165,7 @@ export interface ExperienceEntry {
   highlights: string[];
   capabilities?: string[];
   technologies: string[];
+  completionCredentialId?: string;
   documentStatusNote?: string;
 }
 
@@ -118,12 +193,21 @@ export interface ExperienceProgramGroup {
 }
 
 export interface LeadershipEntry {
+  id?: string;
   role: string;
   organization: string;
+  organizationGroupId?: string;
   start: string;
   end: string | null;
   status: WorkStatus;
   logoPath?: string;
+  logoOptimizedPath?: string;
+  tenureLabel?: string;
+  credentialNote?: string;
+  summary?: string;
+  highlights?: string[];
+  supportedEvents?: string[];
+  relatedCredentialIds?: string[];
 }
 
 export interface ArchitectureLayer {
@@ -240,8 +324,11 @@ export interface ProfileData {
   projects: ProjectEntry[];
   skills: SkillsTaxonomy;
   skillCatalog?: SkillCategoryCatalog[];
+  credentials?: CredentialEntry[];
+  featuredCredentials?: CredentialEntry[];
+  credentialSummary?: CredentialSummaryStats;
   leadership: LeadershipEntry[];
   journey: JourneyMilestone[];
   contact: ContactInfo;
-  achievements: string[];
+  achievements?: string[];
 }

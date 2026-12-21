@@ -66,3 +66,23 @@
    - `cdnjs.cloudflare.com/ajax/libs/lenis/1.1.13/lenis.min.js`: **HTTP 404** (`text/plain` body blocked by Chrome `ERR_BLOCKED_BY_ORB`).
    - `api.visitorbadge.io`: Intermittent **HTTP 400** in automated browser runs (returned `200` `image/svg+xml` on standalone probe).
    - **P2 Plan:** Replace external graph image with GitHub API data + fallback UI; bundle audited `lenis` npm package (or use CSS smooth scroll) with reduced-motion guard; replace/gracefully hide unstable visitor badge.
+
+---
+
+## 4. Phase P6 Credential, Date & Community Impact Reconciliation
+
+| Entity / Credential | Source / Legacy Variance | Verified Canonical Treatment in `data/profile.json` |
+|---|---|---|
+| **ICCC Autumn 2026** | Unsubstantiated `"3rd prize"` mention | Document (`ICCC_Autumn_2026_Certificate.jpg/.pdf`) states Participation in `Division 20` (`one of 1500+ players from 165 colleges across India`). Published strictly as `competition-participation`; third-place claim tracked privately as `owner-reported` and omitted publicly. |
+| **Colloquium '25** | Generic title without entry project | Document (`Colloquium_certificate.jpg`) confirms Second Prize for **`HistoryGate`** (`04–05 Apr 2025`, `COLLOQUIUM'25 — IT for Good Governance`), distinct from `Volunteering_Colloquium_certificate.jpg` on the same dates and `HeritageGuide` repo. |
+| **Colloquium '26 & PRAYAS '24** | Unlisted in legacy P1 data | Verified from `Colloquium_2026_certificate.jpg` (`10–11 Apr 2026`) and `Prayas_certificate.jpg` (`13 Mar 2024`). |
+| **NSS Head & Volunteers** | `"50+ volunteers"` in `index.html` / early P2 text | `NSS_HEAD_Certificate.jpg` verifies AY `2025–26` Head role (`Mar 2025 – May 2026`); `"50+ volunteers"` count removed/withheld across `about`, `journey`, `leadership`, and `credentials`. |
+| **NSS Volunteer & Special Camp** | Overlapping `2024–2026` dates | Separated `NSS Volunteer` (`2024-06` – `2025-03`) from `Head of NSS` (`2025-03` – `2026-05`) while documenting overall `2024–2026` University of Mumbai service and associating the `7-Day Special Camp` (`9–15 Dec 2025`, Naik Foundation, Tandulwadi, Saphale) accurately with the ongoing unit tenure. |
+| **SAMADHAN 2026** | `"100+ participants · 3 NGO partners"` & `"23 Feb 2026"` | Organizer Certificate of Appreciation verifies Inter-Collegiate Ideathon organization (`2026`); participant/NGO counts withheld and unprinted `23 Feb 2026` omitted (`dateLabel: "2026 (Issue date not printed)"`). |
+| **Google Student Ambassador** | Certificate `04-11-2026` vs legacy `"Nov 2026"` vs role `"Dec 2026"` | Owner-confirmed role tenure kept at `2026-05` – `2026-12`; Semester 1 certificate (`2026-11-04`) stored as a distinct credential record without inferring early role termination. |
+| **WebAuth Intensive** | Assumed May 2026 in early notes | Visually verified on all 3 variants (`GDG`, `MSC MSIT`, `DevTown`) as **`3 October 2025`** (`2025-10-03`). |
+| **DevTown ML & NoSQL** | Multiple co-issuer copies per bootcamp | Reconciled as `1–2 June 2026` (ML) and `4–6 September 2025` (NoSQL), grouped cleanly (`groupedVariantCount: 3`). |
+| **NoviTech & Forage** | Unclassified in P1 | Verified `7 June 2026` (`NoviTech Data Analytics`) and `16 June 2026` (`Forage Data Labeling Job Simulation`). |
+| **BotCampus AI & Anthropic** | Printed without issue dates | Stored with `issuedDate: null`, `sortDate: null` (deterministic sorting); `BotCampusAI` notes recipient printed as `'Krish Hitendra'` without date. |
+| **Anthropic Academy (`14` courses)** | `13` JPG/WebPs + `1` PDF-only (`AI Fluency for Educators`) | Added redacted WebP preview for `AI Fluency for Educators` and preserved all `14` unique courses. While `recommendation-letter.pdf` confirms `6` Anthropic Academy courses completed within FlyRank AI Fluency (`experience[1].verifiedCourseCount = 6`), neither the letter nor resume specifies *which* 6 course titles were part of FlyRank; individual `programLinkId` mappings inferred from PDF timestamps were removed to avoid unverified per-course attribution. |
+| **Group C (`AIquiz`, `gemini_game_night`)** | Issuer template typo (`28-05-2006`, `"Linkdien"`) + third-party names | Withheld from public gallery; original files preserved untouched. |

@@ -42,6 +42,30 @@ function stripInternalKeys(value) {
   return value;
 }
 
+export function computeCredentialSummary(credentials = [], experience = []) {
+  const flyrankExp = experience.find((e) => e.id === 'flyrank-ai-fluency');
+  return {
+    uniqueCredentials: credentials.length,
+    verifiedCompetitionAwards: credentials.filter(
+      (c) => c.credentialType === 'competition-award' && c.evidenceStatus === 'document-inspected'
+    ).length,
+    courseCompletions: credentials.filter((c) => c.credentialType === 'course-completion').length,
+    bootcampWorkshops: credentials.filter(
+      (c) => c.credentialType === 'bootcamp-completion' || c.credentialType === 'workshop-completion'
+    ).length,
+    professionalCompletionCredentials: credentials.filter(
+      (c) => c.credentialType === 'internship-completion' || c.credentialType === 'structured-training-completion'
+    ).length,
+    leadershipRecognitions: credentials.filter(
+      (c) => c.credentialType === 'leadership-recognition' || c.credentialType === 'volunteer-recognition'
+    ).length,
+    groupedDocumentCount: credentials.reduce((sum, c) => sum + (c.groupedVariantCount ?? 1), 0),
+    anthropicCourseCount: credentials.filter((c) => c.issuer === 'Anthropic Academy').length,
+    flyrankCourseCount:
+      typeof flyrankExp?.verifiedCourseCount === 'number' ? flyrankExp.verifiedCourseCount : 0,
+  };
+}
+
 export function buildSanitizedPublicProfile(rawProfile, publicPolicy = {}) {
   const cleaned = stripInternalKeys(structuredClone(rawProfile));
   const repoPolicies =
@@ -84,7 +108,29 @@ export function buildSanitizedPublicProfile(rawProfile, publicPolicy = {}) {
     });
   }
 
+  if (Array.isArray(cleaned.credentials)) {
+    cleaned.credentials = cleaned.credentials.map((cred) => ({ ...cred }));
+  }
+
   return cleaned;
+}
+
+export function splitPublicPayloads(sanitizedProfile) {
+  const publicProfile = structuredClone(sanitizedProfile);
+  const publicCredentials = Array.isArray(publicProfile.credentials)
+    ? publicProfile.credentials
+    : [];
+
+  if (publicCredentials.length > 0) {
+    publicProfile.credentialSummary = computeCredentialSummary(
+      publicCredentials,
+      publicProfile.experience
+    );
+    delete publicProfile.credentials;
+    delete publicProfile.achievements;
+  }
+
+  return { publicProfile, publicCredentials };
 }
 
 const isMain =
@@ -104,8 +150,13 @@ if (isMain) {
     ? JSON.parse(readFileSync(policyPath, 'utf8'))
     : {};
 
-  const publicProfile = buildSanitizedPublicProfile(rawProfile, publicPolicy);
+  const sanitized = buildSanitizedPublicProfile(rawProfile, publicPolicy);
+  const { publicProfile, publicCredentials } = splitPublicPayloads(sanitized);
   const outPath = path.join(v2Root, 'src', 'data', 'public-profile.generated.json');
   writeFileSync(outPath, JSON.stringify(publicProfile, null, 2) + '\n', 'utf8');
-  console.log(`Generated sanitized public dataset -> ${path.relative(repoRoot, outPath)}`);
+  const credsPath = path.join(v2Root, 'src', 'data', 'public-credentials.generated.json');
+  writeFileSync(credsPath, JSON.stringify(publicCredentials, null, 2) + '\n', 'utf8');
+  console.log(
+    `Generated sanitized public dataset -> ${path.relative(repoRoot, outPath)} & ${path.relative(repoRoot, credsPath)}`
+  );
 }

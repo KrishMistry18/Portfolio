@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { validateProfile, ProfileValidationError } from '../src/schemas/profileSchema.ts';
+import { validateFullProfile } from '../src/schemas/credentialSchema.ts';
 import { getHeroStats, getProjectByName } from '../src/data/selectors.ts';
 import {
   buildAssistantSystemContext,
@@ -13,11 +14,13 @@ const rawProfile = JSON.parse(
 );
 
 test('runtime schema validation accepts canonical data/profile.json', () => {
-  const validated = validateProfile(rawProfile);
+  const validated = validateFullProfile(rawProfile, validateProfile);
   assert.equal(validated.profile.name, 'Krish Hitendra Mistry');
   assert.equal(validated.projects.length, 12);
   assert.equal(validated.about.pillars.length, 4);
   assert.ok(validated.journey.length >= 7);
+  assert.equal(validated.leadership.length, 4);
+  assert.equal(validated.credentials?.length, 35);
 
   const stats = getHeroStats(validated);
   assert.equal(stats.cgpaLabel, '9.2/10');

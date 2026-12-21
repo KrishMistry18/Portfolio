@@ -1,6 +1,7 @@
 import type {
   ExperienceEntry,
   ExperienceProgramGroup,
+  LeadershipEntry,
   ProfileData,
   ProjectCategory,
   ProjectEntry,
@@ -210,4 +211,12 @@ export function buildSeoMetadata(
     title: `${data.profile.name} — ${data.profile.title}`,
     description: `${data.profile.title} · ${data.profile.location}. ${stats.completedProjects} completed projects (+${stats.inDevelopmentProjects} in development), ${stats.completedInternships} completed internships (+${stats.completedTrainings} training), ${stats.cgpaLabel} CGPA (${stats.graduationYear}).`,
   };
+}
+
+export function getSortedLeadership(data: ProfileData): LeadershipEntry[] {
+  return [...data.leadership].sort((a, b) => {
+    if (a.status === 'active' && b.status !== 'active') return -1;
+    if (a.status !== 'active' && b.status === 'active') return 1;
+    return b.start.localeCompare(a.start);
+  });
 }

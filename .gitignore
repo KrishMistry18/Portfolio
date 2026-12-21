@@ -11,3 +11,4 @@ api/image.png
 node_modules/
 data/internal-evidence.local.json
 v2/src/data/public-profile.generated.json
+v2/src/data/public-credentials.generated.json

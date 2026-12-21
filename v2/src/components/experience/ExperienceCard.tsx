@@ -7,9 +7,10 @@ import { SmartImage } from '../ui/SmartImage';
 
 interface ExperienceCardProps {
   item: ExperienceEntry;
+  onOpenCredential?: (credentialId: string, triggerEl: HTMLElement) => void;
 }
 
-export function ExperienceCard({ item }: ExperienceCardProps) {
+export function ExperienceCard({ item, onOpenCredential }: ExperienceCardProps) {
   const [expanded, setExpanded] = useState(false);
   const detailsId = useId();
   const isInternship = item.programType === 'internship';
@@ -87,6 +88,17 @@ export function ExperienceCard({ item }: ExperienceCardProps) {
           <span>{expanded ? 'Hide Engineering Details' : 'View Engineering Details'}</span>
           <span aria-hidden="true">{expanded ? '▴' : '↻'}</span>
         </button>
+
+        {item.completionCredentialId && onOpenCredential ? (
+          <button
+            type="button"
+            className="v2-btn v2-btn-secondary v2-dir-details-btn"
+            data-testid={`exp-cert-${item.id}`}
+            onClick={(e) => onOpenCredential(item.completionCredentialId!, e.currentTarget)}
+          >
+            View Completion Certificate
+          </button>
+        ) : null}
       </div>
 
       {expanded ? (
