@@ -44,6 +44,27 @@ export function getCredentialsByCategory(
   return sorted.filter((cred) => cred.category === category);
 }
 
+export function getProgressiveCredentialDirectoryState(
+  category: 'all' | CredentialCategory,
+  showAll: boolean,
+  credentials: readonly CredentialEntry[],
+  initialLimit = 6
+): {
+  filtered: CredentialEntry[];
+  displayed: CredentialEntry[];
+  hasMore: boolean;
+  totalInCategory: number;
+} {
+  const filtered = getCredentialsByCategory(category, credentials);
+  const displayed = showAll ? filtered : filtered.slice(0, initialLimit);
+  return {
+    filtered,
+    displayed,
+    hasMore: filtered.length > initialLimit,
+    totalInCategory: filtered.length,
+  };
+}
+
 export function getCredentialCategoryCounts(
   credentials: readonly CredentialEntry[]
 ): Record<'all' | CredentialCategory, number> {

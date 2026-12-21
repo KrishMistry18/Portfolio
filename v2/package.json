@@ -15,7 +15,9 @@
     "pretest": "npm run generate:data",
     "test": "node --test tests/*.test.mjs",
     "prevalidate:schema": "npm run generate:data",
-    "validate:schema": "node --test tests/schema.test.mjs"
+    "validate:schema": "node --test tests/schema.test.mjs",
+    "preeval:assistant": "npm run generate:data",
+    "eval:assistant": "node scripts/eval-assistant.mjs"
   },
   "dependencies": {
     "chess.js": "1.4.0",

@@ -1,6 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { AppShell } from '../components/layout/AppShell';
 import { profileData } from '../data/profile';
+import { AssistantLauncher } from '../features/assistant/AssistantLauncher';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import { useProjectRouter } from '../hooks/useProjectRouter';
 import { useTheme } from '../hooks/useTheme';
@@ -69,6 +70,30 @@ export function App() {
     collectionIds?: readonly string[];
   } | null>(null);
   const returnFocusElRef = useRef<HTMLElement | null>(null);
+  const [assistantOpen, setAssistantOpen] = useState(false);
+  const [assistantActivated, setAssistantActivated] = useState(false);
+  const [isMobileSheet, setIsMobileSheet] = useState(() =>
+    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      ? window.matchMedia('(max-width: 639px)').matches
+      : false
+  );
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+    const mq = window.matchMedia('(max-width: 639px)');
+    const sync = () => setIsMobileSheet(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    const onOpenAssistant = () => {
+      setAssistantActivated(true);
+      setAssistantOpen(true);
+    };
+    window.addEventListener('v2:open-assistant', onOpenAssistant);
+    return () => {
+      mq.removeEventListener('change', sync);
+      window.removeEventListener('v2:open-assistant', onOpenAssistant);
+    };
+  }, []);
 
   const openCredentialViewer = useCallback(
     (
@@ -138,7 +163,20 @@ export function App() {
       theme={theme}
       onToggleTheme={toggleTheme}
       forceActiveId={activeProject ? 'work' : undefined}
-      modalOpen={Boolean(viewerState)}
+      modalOpen={Boolean(viewerState) || (assistantOpen && isMobileSheet)}
+      floatingOverlay={
+        <AssistantLauncher
+          open={assistantOpen && !viewerState}
+          hasActivated={assistantActivated}
+          isMobileSheet={isMobileSheet}
+          hiddenBehindModal={Boolean(viewerState)}
+          onOpen={() => {
+            setAssistantActivated(true);
+            setAssistantOpen(true);
+          }}
+          onClose={() => setAssistantOpen(false)}
+        />
+      }
       modalOverlay={modalOverlay}
     >
       {activeProject ? (

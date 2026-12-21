@@ -2,8 +2,8 @@ import { useId, useRef, useState } from 'react';
 import {
   CREDENTIAL_CATEGORY_OPTIONS,
   getCredentialCategoryCounts,
-  getCredentialsByCategory,
   getCredentialSummaryStats,
+  getProgressiveCredentialDirectoryState,
 } from '../../data/credentialSelectors';
 import { profileData } from '../../data/profile';
 import type { CredentialCategory, CredentialEntry } from '../../types/profile';
@@ -49,11 +49,16 @@ export function TrophyRoomGallery({
 
   const counts = getCredentialCategoryCounts(credentials);
   const summary = getCredentialSummaryStats(profileData, credentials);
-  const filtered = getCredentialsByCategory(selectedCategory, credentials);
-  const displayedCredentials = showAllDirectory
-    ? filtered
-    : filtered.slice(0, INITIAL_VISIBLE_COUNT);
-  const hasMoreCredentials = filtered.length > INITIAL_VISIBLE_COUNT;
+  const {
+    filtered,
+    displayed: displayedCredentials,
+    hasMore: hasMoreCredentials,
+  } = getProgressiveCredentialDirectoryState(
+    selectedCategory,
+    showAllDirectory,
+    credentials,
+    INITIAL_VISIBLE_COUNT
+  );
   const visibleIds = filtered
     .filter((c) => c.redactionStatus !== 'metadata-only' && Boolean(c.previewImagePath))
     .map((c) => c.id);

@@ -13,6 +13,7 @@ interface AppShellProps {
   forceActiveId?: string;
   modalOpen?: boolean;
   modalOverlay?: React.ReactNode;
+  floatingOverlay?: React.ReactNode;
   children: React.ReactNode;
 }
 
@@ -24,6 +25,7 @@ export function AppShell({
   forceActiveId,
   modalOpen = false,
   modalOverlay,
+  floatingOverlay,
   children,
 }: AppShellProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -86,6 +88,7 @@ export function AppShell({
       <div ref={footerWrapperRef}>
         <Footer profile={profile} contact={contact} />
       </div>
+      {floatingOverlay}
       {modalOverlay}
     </div>
   );

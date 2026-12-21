@@ -11,6 +11,7 @@ import {
   getCredentialCategoryCounts,
   getCredentialsByCategory,
   getCredentialSummaryStats,
+  getProgressiveCredentialDirectoryState,
   getSortedCredentials,
 } from '../src/data/credentialSelectors.ts';
 import { getSortedLeadership } from '../src/data/selectors.ts';
@@ -293,4 +294,31 @@ test('P6 SSR smoke checks verify LeadershipGrid, TrophyRoomGallery, CertificateV
   assert.match(generateCanonicalFallbackReply('What is his home address?', validated, publicCredentials), /don't have that information/);
   assert.match(generateCanonicalFallbackReply('What is his salary expectation?', validated, publicCredentials), /don't have that information/);
   assert.match(generateCanonicalFallbackReply('What is his phone number?', validated, publicCredentials), /don't have that information/);
+});
+
+test('P6 progressive disclosure state transitions preserve 6-item limit, expansion to 35, and filter-change resets', () => {
+  // Initial 'all' view caps at 6 of 35
+  const initial = getProgressiveCredentialDirectoryState('all', false, publicCredentials, 6);
+  assert.equal(initial.totalInCategory, 35);
+  assert.equal(initial.displayed.length, 6);
+  assert.equal(initial.hasMore, true);
+
+  // Expanding shows all 35
+  const expandedAll = getProgressiveCredentialDirectoryState('all', true, publicCredentials, 6);
+  assert.equal(expandedAll.displayed.length, 35);
+
+  // Category filter with >6 items ('ai-cloud' has 15) resets back to 6 after filter switch
+  const aiFiltered = getProgressiveCredentialDirectoryState('ai-cloud', false, publicCredentials, 6);
+  assert.equal(aiFiltered.totalInCategory, 15);
+  assert.equal(aiFiltered.displayed.length, 6);
+  assert.equal(aiFiltered.hasMore, true);
+
+  const aiExpanded = getProgressiveCredentialDirectoryState('ai-cloud', true, publicCredentials, 6);
+  assert.equal(aiExpanded.displayed.length, 15);
+
+  // Small category ('competitions' has 5) shows all without extra toggle
+  const compFiltered = getProgressiveCredentialDirectoryState('competitions', false, publicCredentials, 6);
+  assert.equal(compFiltered.totalInCategory, 5);
+  assert.equal(compFiltered.displayed.length, 5);
+  assert.equal(compFiltered.hasMore, false);
 });
