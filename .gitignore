@@ -1,11 +1,30 @@
+# Dependencies & local tooling
+node_modules/
 .vscode/
-# Original certificate PDFs (converted to JPG for web display)
-Colloquium_2026_certificate.pdf
-Devtown*.pdf
-# Temp scripts
+.vercel/
+.env
+.env.*
+
+# Private & local-only files (never publish in repository)
+data/internal-evidence.local.json
+assets/profile/signature.jpeg
+assets/docs/*.docx
+assets/experience/*offer-letter*.pdf
+assets/experience/*contract*.pdf
+assets/experience/recommendation-letter.pdf
+assets/experience/completion-*.pdf
+assets/experience/inamigos-internship-completion-certificate.png
+assets/experience/flyrank.png
+assets/experience/split_flyrank.py
+
+# Legacy unredacted certificate originals (public site uses redacted .webp previews)
+assets/certificates/*.pdf
+assets/certificates/*.jpg
+assets/certificates/*.png
+
+# Superseded V2 / temp files kept off production main
+v2/
+api/image.png
 inspect_resume.py
 update_resume.py
 update_resume2.py
-assets/experience/split_flyrank.py
-api/image.png
-node_modules/
