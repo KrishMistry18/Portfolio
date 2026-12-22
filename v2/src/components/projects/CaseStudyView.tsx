@@ -88,6 +88,7 @@ export function CaseStudyView({
 
           <div
             className="v2-tag-row"
+            role="group"
             aria-label={`${project.name} technology stack`}
             style={{ marginTop: '1rem' }}
           >

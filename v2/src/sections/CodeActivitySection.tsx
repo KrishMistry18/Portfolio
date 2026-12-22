@@ -263,7 +263,7 @@ export function CodeActivitySection({
                     Contribution Calendar ({ghData.calendar.dateRange.start ?? '—'} → {ghData.calendar.dateRange.end ?? '—'})
                   </span>
                   <span className="v2-heatmap-scroll-hint">Swipe calendar · Arrow keys inspect</span>
-                  <div className="v2-heatmap-legend" aria-label="Activity intensity scale">
+                  <div className="v2-heatmap-legend" role="group" aria-label="Activity intensity scale">
                     <span>Less</span>
                     {[0, 1, 2, 3, 4].map((lvl) => (
                       <span key={lvl} className={`v2-heatmap-dot is-lvl-${lvl}`} aria-hidden="true" />

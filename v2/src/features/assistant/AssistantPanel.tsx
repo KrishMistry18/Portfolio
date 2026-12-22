@@ -325,6 +325,7 @@ export function AssistantPanel({
                     {sources.length > 0 ? (
                       <div
                         className="v2-assistant-citations"
+                        role="group"
                         aria-label="Portfolio references"
                       >
                         {sources.map((src) => (

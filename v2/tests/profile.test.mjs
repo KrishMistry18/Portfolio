@@ -25,7 +25,9 @@ test('profile structure, reconciled dates, LinkedIn, and NIGHTWATCH sanitation',
   assert.equal(p.profile.name, 'Krish Hitendra Mistry');
   assert.equal(p.profile.title, 'AI/ML Developer & Full-Stack Engineer');
   assert.equal(p.profile.avatarPath, 'assets/profile/My_profile_picture.jpeg');
-  assert.equal(p.profile.publicResumePath, 'assets/docs/Krish_Mistry_Resume_Public.pdf');
+  assert.equal(p.profile.publicResumePath, undefined);
+  assert.equal(p.resume?.availabilityStatus, 'withheld');
+  assert.equal(p.resume?.publicPath, undefined);
   assert.equal(p.contact.linkedin, 'https://linkedin.com/in/krishmistry18');
   assert.equal(p.education.cgpa, 9.2);
   assert.equal(p.education.cgpaScale, 10);
@@ -127,12 +129,7 @@ test('all referenced v2 public assets exist and sensitive documents/PII are excl
   const allPublicFiles = walkFiles(publicDir);
   for (const filePath of allPublicFiles) {
     const lower = filePath.toLowerCase();
-    if (lower.endsWith('.pdf')) {
-      assert.ok(
-        lower.endsWith('krish_mistry_resume_public.pdf'),
-        `Unexpected unredacted PDF in v2/public: ${filePath}`
-      );
-    }
+    assert.equal(lower.endsWith('.pdf'), false, `Outdated or unredacted PDF leaked into v2/public: ${filePath}`);
     assert.equal(lower.endsWith('.docx'), false, `Editable DOCX leaked into v2/public: ${filePath}`);
     assert.equal(lower.includes('signature'), false, `Signature image leaked into v2/public: ${filePath}`);
     assert.equal(lower.includes('offer-letter'), false, `Offer letter leaked into v2/public: ${filePath}`);

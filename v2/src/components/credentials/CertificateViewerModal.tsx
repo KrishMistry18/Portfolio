@@ -286,6 +286,7 @@ export function CertificateViewerModal({
 
         <div
           ref={viewportRef}
+          role="region"
           tabIndex={0}
           aria-label={
             zoomScale > 1
@@ -353,6 +354,7 @@ export function CertificateViewerModal({
 
         <div
           id={descId}
+          role="region"
           tabIndex={0}
           aria-label="Certificate details and redaction notes"
           className="v2-cert-modal-meta"

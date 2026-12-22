@@ -49,7 +49,7 @@ export function ArchitectureDiagram({
           </p>
         </div>
 
-        <div className="v2-arch-legend" aria-label="Architecture status legend">
+        <div className="v2-arch-legend" role="group" aria-label="Architecture status legend">
           {architecture.layers.some((l) => l.status === 'implemented') ? (
             <Badge tone="success">Implemented</Badge>
           ) : null}

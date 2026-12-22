@@ -316,7 +316,8 @@ export interface ContactInfo {
 }
 
 export interface ResumeMetadata {
-  publicPath: string;
+  availabilityStatus?: 'withheld' | 'available';
+  publicPath?: string;
   displayFilename: string;
   downloadFilename: string;
   documentDateLabel: string;

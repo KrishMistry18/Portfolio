@@ -17,7 +17,8 @@ export function ResumePreviewModal({ resume, onClose }: ResumePreviewModalProps)
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
 
   const meta = resume ?? {
-    publicPath: profileData.profile.publicResumePath ?? 'assets/docs/Krish_Mistry_Resume_Public.pdf',
+    availabilityStatus: 'withheld' as const,
+    publicPath: profileData.profile.publicResumePath,
     displayFilename: 'Krish_Mistry_Resume_Public.pdf',
     downloadFilename: 'Krish_Mistry_Resume.pdf',
     documentDateLabel: 'October 2026',
@@ -25,18 +26,18 @@ export function ResumePreviewModal({ resume, onClose }: ResumePreviewModalProps)
     fileSizeBytes: 159261,
     privacyStatus: 'redacted-public-copy' as const,
     currencyStatus: 'provisional' as const,
-    statusLabel: 'Public résumé copy · October 2026 · Update pending',
+    statusLabel: 'PDF résumé withheld pending updated edition · Live HTML Profile Summary active',
     knownLimitations: [
-      'Provisional October 2026 document; predates December 2026 work (NIGHTWATCH).',
-      'Hyperlink annotations were removed during public redaction.',
+      'The October 2026 PDF edition is temporarily withheld pending an updated edition.',
     ],
   };
 
-  const pdfHref = resolvePublicAsset(meta.publicPath);
+  const hasPdfAvailable = meta.availabilityStatus !== 'withheld' && Boolean(meta.publicPath);
+  const pdfHref = hasPdfAvailable && meta.publicPath ? resolvePublicAsset(meta.publicPath) : '';
   const fileSizeKb = Math.round(meta.fileSizeBytes / 1024);
   const stats = getHeroStats(profileData);
   const experiences = getSortedExperience(profileData);
-  const flagshipProjects = profileData.projects.slice(0, 4);
+  const flagshipProjects = profileData.projects.filter((p) => p.featured || p.slug === 'nightwatch');
 
   useEffect(() => {
     const raf = window.requestAnimationFrame(() => closeBtnRef.current?.focus());
@@ -95,10 +96,12 @@ export function ResumePreviewModal({ resume, onClose }: ResumePreviewModalProps)
               CURRICULUM VITAE &amp; PROFILE SUMMARY
             </p>
             <h2 id={titleId} className="v2-resume-modal-title">
-              {profileData.profile.name} — Résumé &amp; Snapshot
+              {profileData.profile.name} — Profile Summary
             </h2>
             <p className="v2-resume-status-note" data-testid="resume-status-label">
-              {meta.statusLabel} · {meta.pageCount} pages · {fileSizeKb} KB (redacted)
+              {hasPdfAvailable
+                ? `${meta.statusLabel} · ${meta.pageCount} pages · ${fileSizeKb} KB (redacted)`
+                : meta.statusLabel}
             </p>
           </div>
           <button
@@ -126,26 +129,29 @@ export function ResumePreviewModal({ resume, onClose }: ResumePreviewModalProps)
           >
             Current Profile Summary
           </button>
-          <button
-            type="button"
-            role="tab"
-            id="tab-resume-pdf"
-            aria-selected={activeTab === 'pdf'}
-            aria-controls="panel-resume-pdf"
-            className={`v2-filter-pill ${activeTab === 'pdf' ? 'is-active' : ''}`}
-            data-testid="resume-tab-pdf"
-            onClick={() => setActiveTab('pdf')}
-          >
-            Provisional PDF Preview ({meta.documentDateLabel})
-          </button>
+          {hasPdfAvailable ? (
+            <button
+              type="button"
+              role="tab"
+              id="tab-resume-pdf"
+              aria-selected={activeTab === 'pdf'}
+              aria-controls="panel-resume-pdf"
+              className={`v2-filter-pill ${activeTab === 'pdf' ? 'is-active' : ''}`}
+              data-testid="resume-tab-pdf"
+              onClick={() => setActiveTab('pdf')}
+            >
+              Provisional PDF Preview ({meta.documentDateLabel})
+            </button>
+          ) : null}
         </div>
 
         <div
           className="v2-resume-modal-body"
+          role="region"
           tabIndex={0}
-          aria-label="Résumé summary and document preview"
+          aria-label="Profile summary and credentials snapshot"
         >
-          {activeTab === 'summary' ? (
+          {activeTab === 'summary' || !hasPdfAvailable ? (
             <div
               id="panel-resume-summary"
               role="tabpanel"
@@ -154,9 +160,12 @@ export function ResumePreviewModal({ resume, onClose }: ResumePreviewModalProps)
               data-testid="resume-summary-panel"
             >
               <div className="v2-resume-notice-box">
-                <strong>Portfolio Summary vs. Downloadable PDF:</strong> This structured HTML
-                summary reflects current portfolio records (including NIGHTWATCH). The downloadable{' '}
-                {meta.documentDateLabel} PDF is a provisional redacted copy awaiting its next update.
+                <strong>Live Canonical Summary:</strong> This structured HTML summary reflects
+                current portfolio records (including Symphonix, ImpactGlobe, HemiSphere,
+                HeritageGuide, and NIGHTWATCH).{' '}
+                {hasPdfAvailable
+                  ? `The downloadable ${meta.documentDateLabel} PDF is a provisional redacted copy awaiting its next update.`
+                  : 'Downloadable PDF is temporarily withheld while the October 2026 edition is being updated.'}
               </div>
 
               <div className="v2-resume-summary-grid">
@@ -258,23 +267,35 @@ export function ResumePreviewModal({ resume, onClose }: ResumePreviewModalProps)
             </a>
           </div>
           <div className="v2-resume-foot-actions">
-            <a
-              href={pdfHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="v2-btn v2-btn-secondary"
-              data-testid="resume-open-new-tab"
-            >
-              Open PDF ↗
-            </a>
-            <a
-              href={pdfHref}
-              download={meta.downloadFilename}
-              className="v2-btn v2-btn-primary"
-              data-testid="resume-download-pdf"
-            >
-              Download PDF
-            </a>
+            {hasPdfAvailable && pdfHref ? (
+              <>
+                <a
+                  href={pdfHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="v2-btn v2-btn-secondary"
+                  data-testid="resume-open-new-tab"
+                >
+                  Open PDF ↗
+                </a>
+                <a
+                  href={pdfHref}
+                  download={meta.downloadFilename}
+                  className="v2-btn v2-btn-primary"
+                  data-testid="resume-download-pdf"
+                >
+                  Download PDF
+                </a>
+              </>
+            ) : (
+              <a
+                href={`mailto:${profileData.contact.email}?subject=${encodeURIComponent('Updated Résumé Request')}`}
+                className="v2-btn v2-btn-primary"
+                data-testid="resume-request-email"
+              >
+                Request Updated Résumé ↗
+              </a>
+            )}
           </div>
         </div>
       </div>

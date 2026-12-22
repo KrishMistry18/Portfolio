@@ -60,7 +60,7 @@ export function ExperienceCard({ item, onOpenCredential }: ExperienceCardProps) 
         </p>
       ) : null}
 
-      <div className="v2-tag-row" aria-label="Primary technologies">
+      <div className="v2-tag-row" role="group" aria-label="Primary technologies">
         {item.technologies.slice(0, 4).map((tech) => (
           <Badge key={tech} tone="neutral">
             {tech}

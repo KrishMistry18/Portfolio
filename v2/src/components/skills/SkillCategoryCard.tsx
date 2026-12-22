@@ -80,7 +80,7 @@ export function SkillCategoryCard({ group }: SkillCategoryCardProps) {
         <h3 className="v2-skill-group-title">{group.title}</h3>
       </div>
 
-      <div className="v2-tag-row" aria-label={`${group.title} technologies`}>
+      <div className="v2-tag-row" role="group" aria-label={`${group.title} technologies`}>
         {group.items.map((item) => (
           <span key={item.id} className="v2-tech-pill">
             {item.name}

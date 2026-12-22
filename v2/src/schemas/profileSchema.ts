@@ -740,7 +740,18 @@ function validateResumeMetadata(
     issues.push('resume must be an object');
     return undefined;
   }
-  if (assertNonEmptyString(raw.publicPath, 'resume.publicPath', issues)) {
+  if (
+    raw.availabilityStatus !== undefined &&
+    raw.availabilityStatus !== 'withheld' &&
+    raw.availabilityStatus !== 'available'
+  ) {
+    issues.push('resume.availabilityStatus must be "withheld" or "available" when provided');
+  }
+  if (raw.availabilityStatus === 'withheld') {
+    if (raw.publicPath !== undefined || profile?.publicResumePath !== undefined) {
+      issues.push('resume.publicPath and profile.publicResumePath must be omitted while availabilityStatus is withheld');
+    }
+  } else if (assertNonEmptyString(raw.publicPath, 'resume.publicPath', issues)) {
     if (!/^assets\/docs\/[A-Za-z0-9_.-]+_Public\.pdf$/.test(raw.publicPath)) {
       issues.push('resume.publicPath must point to an approved redacted *_Public.pdf inside assets/docs/');
     }

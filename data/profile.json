@@ -8,11 +8,10 @@
     "availability": "Connect with me about AI/ML engineering, full-stack development and intelligent systems.",
     "tagline": "I turn real-world problems into usable full-stack products.",
     "avatarPath": "assets/profile/My_profile_picture.jpeg",
-    "avatarOptimizedPath": "assets/profile/My_profile_picture.webp",
-    "publicResumePath": "assets/docs/Krish_Mistry_Resume_Public.pdf"
+    "avatarOptimizedPath": "assets/profile/My_profile_picture.webp"
   },
   "resume": {
-    "publicPath": "assets/docs/Krish_Mistry_Resume_Public.pdf",
+    "availabilityStatus": "withheld",
     "displayFilename": "Krish_Mistry_Resume_Public.pdf",
     "downloadFilename": "Krish_Mistry_Resume.pdf",
     "documentDateLabel": "October 2026",
@@ -20,10 +19,10 @@
     "fileSizeBytes": 159261,
     "privacyStatus": "redacted-public-copy",
     "currencyStatus": "provisional",
-    "statusLabel": "Public résumé copy · October 2026 · Update pending",
+    "statusLabel": "PDF résumé withheld pending updated edition · Live HTML Profile Summary active",
     "knownLimitations": [
-      "Provisional October 2026 document; predates December 2026 work (NIGHTWATCH) and later portfolio updates.",
-      "Embedded clickable hyperlink annotations were stripped during public redaction; use verified portfolio links directly."
+      "The October 2026 PDF edition is temporarily withheld while a refreshed edition incorporating late-2026 projects (including NIGHTWATCH) is prepared.",
+      "Review the live HTML Profile Summary below for current canonical portfolio records, or email mistrykrish2005@gmail.com to request an updated copy."
     ]
   },
   "education": {

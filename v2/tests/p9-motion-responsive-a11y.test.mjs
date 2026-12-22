@@ -149,7 +149,7 @@ test('P9 SSR components pass semantic dl, scrollable tabIndex, and close-button 
   const resumeHtml = renderToStaticMarkup(
     React.createElement(ResumePreviewModal, { resume: rawProfile.resume, onClose: () => {} })
   );
-  assert.match(resumeHtml, /class="v2-resume-modal-body" tabindex="0"/);
+  assert.match(resumeHtml, /class="v2-resume-modal-body"[^>]*tabindex="0"/);
 
   const chessHtml = renderToStaticMarkup(
     React.createElement(ChessLabGame, {

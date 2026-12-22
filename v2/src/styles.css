@@ -129,8 +129,6 @@ section[id] {
   scroll-margin-top: 5.25rem;
 }
 
-#journey,
-#work,
 #experience,
 #skills,
 #lab,
@@ -140,10 +138,6 @@ section[id] {
 #contact {
   content-visibility: auto;
   contain-intrinsic-size: auto 560px;
-}
-
-#journey {
-  contain-intrinsic-size: auto 1050px;
 }
 
 section[id]:target {

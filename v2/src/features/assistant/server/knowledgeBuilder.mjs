@@ -259,32 +259,38 @@ export function buildAssistantKnowledgeDataset(publicProfile, publicCredentials 
   );
 
   const resumeMeta = publicProfile.resume;
-  const resumeStatusLabel = resumeMeta?.statusLabel ?? 'Public résumé copy · October 2026 · Update pending';
-  const resumePath = resumeMeta?.publicPath ?? publicProfile.profile.publicResumePath;
+  const resumeWithheld = !resumeMeta || resumeMeta.availabilityStatus === 'withheld' || !(resumeMeta.publicPath ?? publicProfile.profile.publicResumePath);
+  const resumeStatusLabel = resumeMeta?.statusLabel ?? 'PDF résumé withheld pending updated edition · Live HTML Profile Summary active';
+  const resumePath = resumeWithheld ? null : (resumeMeta?.publicPath ?? publicProfile.profile.publicResumePath);
 
   addSourceAndChunk(
     {
       id: 'profile:contact',
-      title: 'Contact & Public Résumé',
+      title: 'Contact & Profile Summary',
       entityType: 'contact',
       href: '#contact',
       supportingFacts: [
         `Email: ${publicProfile.contact.email}`,
         `GitHub: ${publicProfile.contact.github}`,
         `LinkedIn: ${publicProfile.contact.linkedin}`,
-        `Provisional redacted résumé PDF (${resumeStatusLabel}): ${resumePath}`,
+        resumePath
+          ? `Redacted résumé PDF (${resumeStatusLabel}): ${resumePath}`
+          : `PDF status: ${resumeStatusLabel} (October 2026 PDF temporarily withheld pending update; NIGHTWATCH is omitted from the older edition)`,
       ],
     },
     {
       category: 'contact',
       aliases: ['contact', 'email', 'resume', 'cv', 'github', 'linkedin', 'hire', 'reach'],
-      keywords: ['mailto', 'pdf', 'portfolio', 'download', 'provisional'],
-      text: `Contact Krish at ${publicProfile.contact.email}, GitHub ${publicProfile.contact.github}, or LinkedIn ${publicProfile.contact.linkedin}. His provisional redacted public résumé PDF (${resumeStatusLabel}) is available at ${resumePath}; note it is an October 2026 copy pending update and predates NIGHTWATCH. Private residential and personal phone details are omitted from public data.`,
+      keywords: ['mailto', 'pdf', 'portfolio', 'summary', 'withheld', 'provisional'],
+      text: resumePath
+        ? `Contact Krish at ${publicProfile.contact.email}, GitHub ${publicProfile.contact.github}, or LinkedIn ${publicProfile.contact.linkedin}. His redacted public résumé PDF (${resumeStatusLabel}) is available at ${resumePath}. Private residential and personal phone details are omitted from public data.`
+        : `Contact Krish at ${publicProfile.contact.email}, GitHub ${publicProfile.contact.github}, or LinkedIn ${publicProfile.contact.linkedin}. His downloadable October 2026 résumé PDF is temporarily withheld while being updated (it predates NIGHTWATCH); visitors can review the live HTML Profile Summary on this site (#contact) or request an updated copy via email. Private residential and personal phone details are omitted from public data.`,
       facts: {
         email: publicProfile.contact.email,
         github: publicProfile.contact.github,
         linkedin: publicProfile.contact.linkedin,
         publicResumePath: resumePath,
+        resumeWithheld,
         resumeStatusLabel,
       },
     }

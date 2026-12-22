@@ -90,7 +90,7 @@ export function ContactSection({ onOpenResume }: ContactSectionProps) {
               </a>
             </div>
 
-            <div className="v2-contact-presets" aria-label="Email subject presets">
+            <div className="v2-contact-presets" role="group" aria-label="Email subject presets">
               {INQUIRY_PRESETS.map(([id, label, subject]) => (
                 <a
                   key={id}
@@ -105,7 +105,7 @@ export function ContactSection({ onOpenResume }: ContactSectionProps) {
           </Card>
 
           <Card className="v2-contact-card" elevated>
-            <p className="v2-contact-kicker">Profile Links &amp; Public Résumé</p>
+            <p className="v2-contact-kicker">Profile Links &amp; Summary</p>
 
             <div className="v2-contact-links-list">
               {(
@@ -128,10 +128,10 @@ export function ContactSection({ onOpenResume }: ContactSectionProps) {
               ))}
             </div>
 
-            {resumeHref ? (
+            {resume?.availabilityStatus !== 'withheld' && resumeHref ? (
               <div className="v2-contact-resume-box">
                 <p className="v2-resume-box-status" data-testid="contact-resume-status">
-                  {resume?.statusLabel ?? 'Public résumé copy · October 2026 · Update pending'}
+                  {resume?.statusLabel ?? 'Public résumé copy'}
                 </p>
                 <p className="v2-muted" style={{ fontSize: '0.82rem', margin: '0.2rem 0 0.75rem' }}>
                   Redacted public PDF ({resume?.pageCount ?? 2} pages); open Summary for latest project updates.
@@ -157,7 +157,35 @@ export function ContactSection({ onOpenResume }: ContactSectionProps) {
                   </a>
                 </div>
               </div>
-            ) : null}
+            ) : (
+              <div className="v2-contact-resume-box">
+                <p className="v2-resume-box-status" data-testid="contact-resume-status">
+                  {resume?.statusLabel ?? 'Live HTML Profile Summary active · PDF résumé update pending'}
+                </p>
+                <p className="v2-muted" style={{ fontSize: '0.82rem', margin: '0.2rem 0 0.75rem' }}>
+                  Outdated October 2026 PDF download is temporarily paused; view the live HTML summary or request an updated copy by email.
+                </p>
+                <div className="v2-contact-actions-row">
+                  {onOpenResume ? (
+                    <button
+                      type="button"
+                      className="v2-btn v2-btn-primary"
+                      data-testid="contact-resume-preview-btn"
+                      onClick={(e) => onOpenResume(e.currentTarget)}
+                    >
+                      View Profile Summary
+                    </button>
+                  ) : null}
+                  <a
+                    href={buildMailtoHref(contact.email, 'Updated Résumé Request')}
+                    className="v2-btn v2-btn-secondary"
+                    data-testid="contact-resume-request-link"
+                  >
+                    Request via Email ↗
+                  </a>
+                </div>
+              </div>
+            )}
           </Card>
         </div>
       </div>

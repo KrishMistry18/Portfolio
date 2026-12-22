@@ -214,7 +214,7 @@ export function Navbar({
                 }
                 aria-expanded={moreOpen}
                 aria-haspopup="menu"
-                aria-controls="v2-more-menu"
+                aria-controls={moreOpen ? 'v2-more-menu' : undefined}
                 onClick={() => setMoreOpen((prev) => !prev)}
                 onKeyDown={handleMoreTriggerKeyDown}
               >

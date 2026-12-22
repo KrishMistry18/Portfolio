@@ -179,14 +179,18 @@ export function generateCanonicalFallback(dataset, latestQuery, retrieval, histo
     const contact = findChunk(dataset, 'profile:contact');
     const overview = findChunk(dataset, 'profile:overview');
     const cf = contact?.facts ?? {};
+    const resumeLine =
+      !cf.resumeWithheld && cf.publicResumePath
+        ? `- **Public Résumé:** [View / Download PDF](${cf.publicResumePath}) (*${cf.resumeStatusLabel ?? 'Public résumé copy'}*; predates December 2026 projects like NIGHTWATCH)`
+        : `- **Profile Summary & Résumé:** The October 2026 downloadable PDF is temporarily **withheld** while a refreshed edition (including NIGHTWATCH) is prepared. Use the live **HTML Profile Summary** in [Contact](#contact) or email [${cf.email}](mailto:${cf.email}).`;
     return {
       reply: [
-        '### Contact & Résumé',
+        '### Contact & Profile Summary',
         [
           `- **Email:** [${cf.email}](mailto:${cf.email})`,
           `- **GitHub:** [github.com/KrishMistry18](${cf.github})`,
           `- **LinkedIn:** [linkedin.com/in/krishmistry18](${cf.linkedin})`,
-          `- **Public Résumé:** [View / Download PDF](${cf.publicResumePath}) (*${cf.resumeStatusLabel ?? 'Public résumé copy · October 2026 · Update pending'}*; predates December 2026 projects like NIGHTWATCH)`,
+          resumeLine,
           overview?.facts?.availability ? `- **Focus:** ${overview.facts.availability}` : '',
         ]
           .filter(Boolean)

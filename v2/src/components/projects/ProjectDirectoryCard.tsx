@@ -50,7 +50,7 @@ export function ProjectDirectoryCard({
 
       <p className="v2-muted">{project.description}</p>
 
-      <div className="v2-tag-row" aria-label={`${project.name} stack`}>
+      <div className="v2-tag-row" role="group" aria-label={`${project.name} stack`}>
         {project.technologies.slice(0, 4).map((tech) => (
           <Badge key={tech} tone="neutral">
             {tech}

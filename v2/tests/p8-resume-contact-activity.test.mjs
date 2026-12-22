@@ -43,25 +43,30 @@ async function loadTsModule(entryRel) {
   return mod.exports;
 }
 
-test('P8 canonical resume metadata & privacy checks enforce redacted copy and provisional status', () => {
+test('P8 canonical resume metadata & privacy checks enforce withheld outdated PDF and zero public PDFs', () => {
   const validated = validateProfile(rawProfile);
   assert.ok(validated.resume);
-  assert.equal(validated.resume.publicPath, 'assets/docs/Krish_Mistry_Resume_Public.pdf');
-  assert.equal(validated.resume.publicPath, validated.profile.publicResumePath);
+  assert.equal(validated.resume.availabilityStatus, 'withheld');
+  assert.equal(validated.resume.publicPath, undefined);
+  assert.equal(validated.profile.publicResumePath, undefined);
   assert.equal(validated.resume.currencyStatus, 'provisional');
   assert.equal(validated.resume.privacyStatus, 'redacted-public-copy');
-  assert.equal(validated.resume.pageCount, 2);
-  assert.match(validated.resume.statusLabel, /October 2026/);
-  assert.match(validated.resume.statusLabel, /Update pending/);
+  assert.match(validated.resume.statusLabel, /withheld/i);
 
-  // Unredacted root resume files must never be copied into v2/public
-  const publicDocs = readdirSync(path.join(v2Root, 'public/assets/docs'));
-  assert.deepEqual(publicDocs, ['Krish_Mistry_Resume_Public.pdf']);
+  // Outdated October 2026 PDF and unredacted root resume files must NOT ship inside v2/public
+  const publicDocsDir = path.join(v2Root, 'public/assets/docs');
+  const publicDocs = existsSync(publicDocsDir) ? readdirSync(publicDocsDir) : [];
+  assert.deepEqual(publicDocs, []);
 
-  // Schema rejects unredacted paths & mismatched resume.publicPath
-  const bad = structuredClone(rawProfile);
-  bad.resume.publicPath = 'assets/docs/Krish_Mistry_Resume.pdf';
-  assert.throws(() => validateProfile(bad), /_Public\.pdf/);
+  // Schema rejects withheld resume carrying publicPath AND rejects unredacted paths if available
+  const badWithheld = structuredClone(rawProfile);
+  badWithheld.resume.publicPath = 'assets/docs/Krish_Mistry_Resume_Public.pdf';
+  assert.throws(() => validateProfile(badWithheld), /withheld/);
+
+  const badAvail = structuredClone(rawProfile);
+  badAvail.resume.availabilityStatus = 'available';
+  badAvail.resume.publicPath = 'assets/docs/Krish_Mistry_Resume.pdf';
+  assert.throws(() => validateProfile(badAvail), /_Public\.pdf/);
 
   // Neutral availability statement verified
   assert.doesNotMatch(validated.profile.availability, /Open to graduate engineering opportunities/);
@@ -83,9 +88,10 @@ test('P8 ContactSection, Footer & ResumePreviewModal SSR verify encoded mailto, 
   );
   assert.match(contactHtml, /mistrykrish2005@gmail\.com/);
   assert.match(contactHtml, /copy-email-btn/);
-  assert.match(contactHtml, /Public résumé copy · October 2026 · Update pending/);
-  assert.match(contactHtml, /Preview Résumé/);
-  assert.match(contactHtml, /Download PDF/);
+  assert.match(contactHtml, /View Profile Summary/);
+  assert.match(contactHtml, /Request via Email/);
+  assert.equal(contactHtml.includes('Download PDF'), false);
+  assert.equal(contactHtml.includes('Krish_Mistry_Resume_Public.pdf'), false);
   assert.equal(contactHtml.includes('+91'), false);
 
   const footerHtml = renderToStaticMarkup(
@@ -107,9 +113,10 @@ test('P8 ContactSection, Footer & ResumePreviewModal SSR verify encoded mailto, 
   assert.match(modalHtml, /role="dialog"/);
   assert.match(modalHtml, /aria-modal="true"/);
   assert.match(modalHtml, /Current Profile Summary/);
-  assert.match(modalHtml, /Provisional PDF Preview/);
+  assert.equal(modalHtml.includes('Provisional PDF Preview'), false);
   assert.match(modalHtml, /NIGHTWATCH/);
-  assert.match(modalHtml, /Download PDF/);
+  assert.equal(modalHtml.includes('Download PDF'), false);
+  assert.match(modalHtml, /Request Updated Résumé/);
 });
 
 test('P8 activity helpers validate external URLs, build non-inverted theme widgets, and distinguish missing vs zero days', async () => {
@@ -282,13 +289,14 @@ test('P8 server activityHandler parses GitHub HTML, filters suppressed repos, pa
   assert.equal(existsSync(path.join(repoRoot, 'api/v2-activity.js')), true);
 });
 
-test('P8 assistant preserves provisional résumé awareness & built bundle isolates Resume/Activity chunks', () => {
+test('P8 assistant preserves withheld résumé awareness & built bundle isolates Resume/Activity chunks', () => {
   const dataset = loadSanitizedAssistantKnowledge(repoRoot);
   const ret = retrieveCanonicalContext(dataset, 'Is his downloadable resume up to date?', []);
   const fb = generateCanonicalFallback(dataset, 'Is his downloadable resume up to date?', ret, []);
   assert.match(fb.reply, /October 2026/);
+  assert.match(fb.reply, /withheld/i);
   assert.match(fb.reply, /NIGHTWATCH/);
-  assert.match(fb.reply, /Update pending/);
+  assert.match(fb.reply, /Profile Summary/i);
 
   const distAssets = path.join(v2Root, 'dist/assets');
   if (existsSync(distAssets)) {

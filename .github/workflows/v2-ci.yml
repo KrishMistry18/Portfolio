@@ -4,22 +4,29 @@ on:
   push:
     branches:
       - feat/portfolio-v2
+      - main
   pull_request:
     branches:
+      - main
       - feat/portfolio-v2
+
+permissions:
+  contents: read
 
 jobs:
   verify-v2:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     defaults:
       run:
         working-directory: v2
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '24'
           cache: 'npm'
@@ -28,17 +35,23 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: TypeScript typecheck
-        run: npm run typecheck
-
       - name: Runtime schema validation
         run: npm run validate:schema
 
-      - name: Canonical data and asset tests
-        run: npm test
+      - name: TypeScript typecheck
+        run: npm run typecheck
 
-      - name: Production build
+      - name: Production build & static route prerendering
         run: npm run build
 
-      - name: Dependency vulnerability check
+      - name: Canonical data, routing, security, and privacy tests
+        run: npm test
+
+      - name: Structured AI assistant evaluations
+        run: npm run eval:assistant
+
+      - name: Release privacy and no-stale-PDF verification
+        run: node -e "const fs = require('fs'), path = require('path'); if (fs.existsSync('dist/assets/docs')) { const pdfs = fs.readdirSync('dist/assets/docs').filter(f => /\.pdf$/i.test(f)); if (pdfs.length > 0) throw new Error('Stale PDF found in dist: ' + pdfs.join(',')); } console.log('dist/assets/docs PDF count: 0');"
+
+      - name: Dependency vulnerability audit
         run: npm audit --audit-level=high
