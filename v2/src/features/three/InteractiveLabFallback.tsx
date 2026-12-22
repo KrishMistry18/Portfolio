@@ -10,6 +10,34 @@ import {
 } from 'react';
 import { Card } from '../../components/ui/Card';
 
+function LabShellCard({
+  gameTitle,
+  closeLabel,
+  onClose,
+  children,
+}: {
+  gameTitle: string;
+  closeLabel: string;
+  onClose: () => void;
+  children: ReactNode;
+}) {
+  return (
+    <Card elevated className="v2-lab-card">
+      <div className="v2-card-top">
+        <h3 className="v2-card-title">{gameTitle}</h3>
+        <button
+          type="button"
+          className="v2-btn v2-btn-secondary"
+          onClick={onClose}
+        >
+          {closeLabel}
+        </button>
+      </div>
+      {children}
+    </Card>
+  );
+}
+
 interface GameErrorBoundaryProps {
   gameTitle: string;
   retryKey: number;
@@ -52,17 +80,11 @@ export class GameErrorBoundary extends Component<
   render(): ReactNode {
     if (this.state.hasError) {
       return (
-        <Card elevated className="v2-lab-card">
-          <div className="v2-card-top">
-            <h3 className="v2-card-title">{this.props.gameTitle}</h3>
-            <button
-              type="button"
-              className="v2-btn v2-btn-secondary"
-              onClick={this.props.onClose}
-            >
-              Close
-            </button>
-          </div>
+        <LabShellCard
+          gameTitle={this.props.gameTitle}
+          closeLabel="Close"
+          onClose={this.props.onClose}
+        >
           <div className="v2-lab-fallback-box" role="alert">
             <strong>Unable to load {this.props.gameTitle}</strong>
             <p className="v2-muted" style={{ fontSize: '0.84rem' }}>
@@ -85,7 +107,7 @@ export class GameErrorBoundary extends Component<
               </button>
             </div>
           </div>
-        </Card>
+        </LabShellCard>
       );
     }
     return this.props.children;
@@ -123,17 +145,11 @@ export function LazyGameHost<P extends object>({
     >
       <Suspense
         fallback={
-          <Card elevated className="v2-lab-card">
-            <div className="v2-card-top">
-              <h3 className="v2-card-title">{gameTitle}</h3>
-              <button
-                type="button"
-                className="v2-btn v2-btn-secondary"
-                onClick={onClose}
-              >
-                Cancel
-              </button>
-            </div>
+          <LabShellCard
+            gameTitle={gameTitle}
+            closeLabel="Cancel"
+            onClose={onClose}
+          >
             <div
               className="v2-lab-viewport"
               role="status"
@@ -145,7 +161,7 @@ export function LazyGameHost<P extends object>({
                 </span>
               </div>
             </div>
-          </Card>
+          </LabShellCard>
         }
       >
         <LazyModule {...componentProps} />
@@ -153,3 +169,5 @@ export function LazyGameHost<P extends object>({
     </GameErrorBoundary>
   );
 }
+
+export default LazyGameHost;

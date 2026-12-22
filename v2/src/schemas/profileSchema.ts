@@ -136,6 +136,28 @@ function validateUrl(value: string, path: string, issues: string[]): void {
   }
 }
 
+function assertRequiredFields(
+  obj: Record<string, unknown>,
+  prefix: string,
+  keys: readonly string[],
+  issues: string[]
+): void {
+  for (const key of keys) {
+    assertNonEmptyString(obj[key], `${prefix}.${key}`, issues);
+  }
+}
+
+function assertOptionalFields(
+  obj: Record<string, unknown>,
+  prefix: string,
+  keys: readonly string[],
+  issues: string[]
+): void {
+  for (const key of keys) {
+    assertOptionalString(obj[key], `${prefix}.${key}`, issues);
+  }
+}
+
 function validateProfileIdentity(
   raw: unknown,
   issues: string[]
@@ -144,16 +166,27 @@ function validateProfileIdentity(
     issues.push('profile must be an object');
     return null;
   }
-  assertNonEmptyString(raw.name, 'profile.name', issues);
-  assertNonEmptyString(raw.title, 'profile.title', issues);
-  assertNonEmptyString(raw.supportingStatement, 'profile.supportingStatement', issues);
-  assertNonEmptyString(raw.brand, 'profile.brand', issues);
-  assertNonEmptyString(raw.location, 'profile.location', issues);
-  assertNonEmptyString(raw.availability, 'profile.availability', issues);
-  assertNonEmptyString(raw.tagline, 'profile.tagline', issues);
-  assertNonEmptyString(raw.avatarPath, 'profile.avatarPath', issues);
-  assertOptionalString(raw.avatarOptimizedPath, 'profile.avatarOptimizedPath', issues);
-  assertOptionalString(raw.publicResumePath, 'profile.publicResumePath', issues);
+  assertRequiredFields(
+    raw,
+    'profile',
+    [
+      'name',
+      'title',
+      'supportingStatement',
+      'brand',
+      'location',
+      'availability',
+      'tagline',
+      'avatarPath',
+    ],
+    issues
+  );
+  assertOptionalFields(
+    raw,
+    'profile',
+    ['avatarOptimizedPath', 'publicResumePath'],
+    issues
+  );
   return raw as unknown as ProfileIdentity;
 }
 
@@ -165,9 +198,12 @@ function validateEducation(
     issues.push('education must be an object');
     return null;
   }
-  assertNonEmptyString(raw.institution, 'education.institution', issues);
-  assertNonEmptyString(raw.shortName, 'education.shortName', issues);
-  assertNonEmptyString(raw.degree, 'education.degree', issues);
+  assertRequiredFields(
+    raw,
+    'education',
+    ['institution', 'shortName', 'degree'],
+    issues
+  );
   if (typeof raw.startYear !== 'number' || !Number.isInteger(raw.startYear)) {
     issues.push('education.startYear must be an integer');
   }
@@ -201,10 +237,7 @@ function validateAbout(raw: unknown, issues: string[]): AboutInfo | null {
       issues.push(`${p} must be an object`);
       return;
     }
-    assertNonEmptyString(pillar.id, `${p}.id`, issues);
-    assertNonEmptyString(pillar.title, `${p}.title`, issues);
-    assertNonEmptyString(pillar.eyebrow, `${p}.eyebrow`, issues);
-    assertNonEmptyString(pillar.summary, `${p}.summary`, issues);
+    assertRequiredFields(pillar, p, ['id', 'title', 'eyebrow', 'summary'], issues);
   });
   return raw as unknown as AboutInfo;
 }
@@ -227,17 +260,28 @@ function validateExperience(raw: unknown, issues: string[]): ExperienceEntry[] {
       }
       seenIds.add(entry.id);
     }
-    assertNonEmptyString(entry.company, `${p}.company`, issues);
-    assertOptionalString(entry.organizationFull, `${p}.organizationFull`, issues);
-    assertNonEmptyString(entry.role, `${p}.role`, issues);
+    assertRequiredFields(entry, p, ['company', 'role', 'summary'], issues);
+    assertOptionalFields(
+      entry,
+      p,
+      [
+        'organizationFull',
+        'durationLabel',
+        'trackGroupId',
+        'logoPath',
+        'logoOptimizedPath',
+        'capstoneTitle',
+        'completionCredentialId',
+        'documentStatusNote',
+      ],
+      issues
+    );
     if (entry.programType !== 'internship' && entry.programType !== 'training') {
       issues.push(`${p}.programType must be "internship" or "training"`);
     }
     if (entry.mode !== undefined && (typeof entry.mode !== 'string' || !WORK_MODES.has(entry.mode))) {
       issues.push(`${p}.mode must be Remote, On-site, or Hybrid`);
     }
-    assertOptionalString(entry.durationLabel, `${p}.durationLabel`, issues);
-    assertOptionalString(entry.trackGroupId, `${p}.trackGroupId`, issues);
     if (assertNonEmptyString(entry.start, `${p}.start`, issues) && !isIsoDateOrMonth(entry.start)) {
       issues.push(`${p}.start must match YYYY-MM or YYYY-MM-DD`);
     }
@@ -250,20 +294,14 @@ function validateExperience(raw: unknown, issues: string[]): ExperienceEntry[] {
     if (entry.status !== 'completed' && entry.status !== 'active') {
       issues.push(`${p}.status must be "completed" or "active"`);
     }
-    assertOptionalString(entry.logoPath, `${p}.logoPath`, issues);
-    assertOptionalString(entry.logoOptimizedPath, `${p}.logoOptimizedPath`, issues);
     if (entry.verifiedCourseCount !== undefined && (typeof entry.verifiedCourseCount !== 'number' || entry.verifiedCourseCount < 0)) {
       issues.push(`${p}.verifiedCourseCount must be a non-negative number`);
     }
-    assertOptionalString(entry.capstoneTitle, `${p}.capstoneTitle`, issues);
-    assertNonEmptyString(entry.summary, `${p}.summary`, issues);
     assertStringArray(entry.highlights, `${p}.highlights`, issues);
     if (entry.capabilities !== undefined) {
       assertStringArray(entry.capabilities, `${p}.capabilities`, issues);
     }
     assertStringArray(entry.technologies, `${p}.technologies`, issues);
-    assertOptionalString(entry.completionCredentialId, `${p}.completionCredentialId`, issues);
-    assertOptionalString(entry.documentStatusNote, `${p}.documentStatusNote`, issues);
   });
   return raw as unknown as ExperienceEntry[];
 }
@@ -289,8 +327,7 @@ function validateExperiencePrograms(
       if (seenIds.has(group.id)) issues.push(`${gp}.id ("${group.id}") is duplicated`);
       seenIds.add(group.id);
     }
-    assertNonEmptyString(group.organization, `${gp}.organization`, issues);
-    assertNonEmptyString(group.title, `${gp}.title`, issues);
+    assertRequiredFields(group, gp, ['organization', 'title'], issues);
     if (assertNonEmptyString(group.periodStart, `${gp}.periodStart`, issues) && !isIsoDateOrMonth(group.periodStart)) {
       issues.push(`${gp}.periodStart must match YYYY-MM or YYYY-MM-DD`);
     }
@@ -313,9 +350,7 @@ function validateExperiencePrograms(
           issues.push(`${mp} must be an object`);
           return;
         }
-        assertNonEmptyString(m.value, `${mp}.value`, issues);
-        assertNonEmptyString(m.label, `${mp}.label`, issues);
-        assertNonEmptyString(m.detail, `${mp}.detail`, issues);
+        assertRequiredFields(m, mp, ['value', 'label', 'detail'], issues);
       });
     }
     if (!Array.isArray(group.trackAttributions)) {
@@ -330,8 +365,7 @@ function validateExperiencePrograms(
         if (assertNonEmptyString(attr.experienceId, `${ap}.experienceId`, issues) && !validExperienceIds.has(attr.experienceId)) {
           issues.push(`${ap}.experienceId references unknown experience id "${attr.experienceId}"`);
         }
-        assertNonEmptyString(attr.label, `${ap}.label`, issues);
-        assertNonEmptyString(attr.value, `${ap}.value`, issues);
+        assertRequiredFields(attr, ap, ['label', 'value'], issues);
       });
     }
   });
@@ -343,9 +377,7 @@ function validateCaseStudy(raw: unknown, path: string, issues: string[]): void {
     issues.push(`${path} must be an object`);
     return;
   }
-  assertNonEmptyString(raw.overview, `${path}.overview`, issues);
-  assertNonEmptyString(raw.problemStatement, `${path}.problemStatement`, issues);
-  assertNonEmptyString(raw.solution, `${path}.solution`, issues);
+  assertRequiredFields(raw, path, ['overview', 'problemStatement', 'solution'], issues);
   assertStringArray(raw.engineeringChallenges, `${path}.engineeringChallenges`, issues);
   assertStringArray(raw.technicalDecisions, `${path}.technicalDecisions`, issues);
   assertStringArray(raw.futureImprovements, `${path}.futureImprovements`, issues);
@@ -360,9 +392,7 @@ function validateCaseStudy(raw: unknown, path: string, issues: string[]): void {
           issues.push(`${mp} must be an object`);
           return;
         }
-        assertNonEmptyString(m.value, `${mp}.value`, issues);
-        assertNonEmptyString(m.label, `${mp}.label`, issues);
-        assertNonEmptyString(m.context, `${mp}.context`, issues);
+        assertRequiredFields(m, mp, ['value', 'label', 'context'], issues);
       });
     }
   }
@@ -385,8 +415,7 @@ function validateCaseStudy(raw: unknown, path: string, issues: string[]): void {
         if (assertNonEmptyString(layer.id, `${lp}.id`, issues)) {
           layerIds.add(layer.id);
         }
-        assertNonEmptyString(layer.label, `${lp}.label`, issues);
-        assertNonEmptyString(layer.detail, `${lp}.detail`, issues);
+        assertRequiredFields(layer, lp, ['label', 'detail'], issues);
         if (typeof layer.status !== 'string' || !ARCHITECTURE_STATUSES.has(layer.status)) {
           issues.push(`${lp}.status must be implemented, in-development, or planned`);
         }
@@ -442,8 +471,20 @@ function validateProjects(raw: unknown, issues: string[]): ProjectEntry[] {
       }
       seenSlugs.add(proj.slug);
     }
-    assertOptionalString(proj.fullTitle, `${p}.fullTitle`, issues);
-    assertOptionalString(proj.subtitle, `${p}.subtitle`, issues);
+    assertOptionalFields(
+      proj,
+      p,
+      [
+        'fullTitle',
+        'subtitle',
+        'periodLabel',
+        'demoStatusNote',
+        'hardestDecision',
+        'imagePath',
+        'optimizedImagePath',
+      ],
+      issues
+    );
     if (typeof proj.category !== 'string' || !PROJECT_CATEGORIES.has(proj.category)) {
       issues.push(`${p}.category is invalid`);
     }
@@ -458,26 +499,19 @@ function validateProjects(raw: unknown, issues: string[]): ProjectEntry[] {
         issues.push(`${p}.period must match YYYY-MM or YYYY-MM-DD`);
       }
     }
-    assertOptionalString(proj.periodLabel, `${p}.periodLabel`, issues);
     if (typeof proj.demoStatus !== 'string' || !DEMO_STATUSES.has(proj.demoStatus)) {
       issues.push(`${p}.demoStatus is invalid`);
     }
-    assertOptionalString(proj.demoStatusNote, `${p}.demoStatusNote`, issues);
     assertNonEmptyString(proj.description, `${p}.description`, issues);
     assertStringArray(proj.highlights, `${p}.highlights`, issues);
-    if (proj.prototypeCapabilities !== undefined) {
-      assertStringArray(proj.prototypeCapabilities, `${p}.prototypeCapabilities`, issues);
+    for (const k of [
+      'prototypeCapabilities',
+      'ownerReportedCapabilities',
+      'inDevelopmentCapabilities',
+      'plannedCapabilities',
+    ]) {
+      if (proj[k] !== undefined) assertStringArray(proj[k], `${p}.${k}`, issues);
     }
-    if (proj.ownerReportedCapabilities !== undefined) {
-      assertStringArray(proj.ownerReportedCapabilities, `${p}.ownerReportedCapabilities`, issues);
-    }
-    if (proj.inDevelopmentCapabilities !== undefined) {
-      assertStringArray(proj.inDevelopmentCapabilities, `${p}.inDevelopmentCapabilities`, issues);
-    }
-    if (proj.plannedCapabilities !== undefined) {
-      assertStringArray(proj.plannedCapabilities, `${p}.plannedCapabilities`, issues);
-    }
-    assertOptionalString(proj.hardestDecision, `${p}.hardestDecision`, issues);
     if (proj.caseStudy !== undefined) {
       validateCaseStudy(proj.caseStudy, `${p}.caseStudy`, issues);
     }
@@ -488,8 +522,6 @@ function validateProjects(raw: unknown, issues: string[]): ProjectEntry[] {
     if (assertOptionalString(proj.repoUrl, `${p}.repoUrl`, issues) && proj.repoUrl) {
       validateUrl(proj.repoUrl, `${p}.repoUrl`, issues);
     }
-    assertOptionalString(proj.imagePath, `${p}.imagePath`, issues);
-    assertOptionalString(proj.optimizedImagePath, `${p}.optimizedImagePath`, issues);
   });
   return raw as unknown as ProjectEntry[];
 }
@@ -541,8 +573,7 @@ function validateSkillCatalog(
       if (seenCatIds.has(cat.id)) issues.push(`${cp}.id ("${cat.id}") is duplicated`);
       seenCatIds.add(cat.id);
     }
-    assertNonEmptyString(cat.title, `${cp}.title`, issues);
-    assertNonEmptyString(cat.capabilitySummary, `${cp}.capabilitySummary`, issues);
+    assertRequiredFields(cat, cp, ['title', 'capabilitySummary'], issues);
     if (!Array.isArray(cat.items) || cat.items.length === 0) {
       issues.push(`${cp}.items must be a non-empty array`);
       return;
@@ -624,8 +655,7 @@ function validateLeadership(
       if (seenIds.has(entry.id)) issues.push(`${p}.id ("${entry.id}") is duplicated`);
       seenIds.add(entry.id);
     }
-    assertNonEmptyString(entry.role, `${p}.role`, issues);
-    assertNonEmptyString(entry.organization, `${p}.organization`, issues);
+    assertRequiredFields(entry, p, ['role', 'organization'], issues);
     assertOptionalString(entry.organizationGroupId, `${p}.organizationGroupId`, issues);
     if (assertNonEmptyString(entry.start, `${p}.start`, issues) && !isIsoDateOrMonth(entry.start)) {
       issues.push(`${p}.start must match YYYY-MM or YYYY-MM-DD`);
@@ -640,14 +670,10 @@ function validateLeadership(
     if (entry.status !== 'completed' && entry.status !== 'active') {
       issues.push(`${p}.status must be "completed" or "active"`);
     }
-    assertOptionalString(entry.logoPath, `${p}.logoPath`, issues);
-    assertOptionalString(entry.logoOptimizedPath, `${p}.logoOptimizedPath`, issues);
-    assertOptionalString(entry.tenureLabel, `${p}.tenureLabel`, issues);
-    assertOptionalString(entry.credentialNote, `${p}.credentialNote`, issues);
-    assertOptionalString(entry.summary, `${p}.summary`, issues);
-    if (entry.highlights !== undefined) assertStringArray(entry.highlights, `${p}.highlights`, issues);
-    if (entry.supportedEvents !== undefined) assertStringArray(entry.supportedEvents, `${p}.supportedEvents`, issues);
-    if (entry.relatedCredentialIds !== undefined) assertStringArray(entry.relatedCredentialIds, `${p}.relatedCredentialIds`, issues);
+    assertOptionalFields(entry, p, ['logoPath', 'logoOptimizedPath', 'tenureLabel', 'credentialNote', 'summary'], issues);
+    for (const k of ['highlights', 'supportedEvents', 'relatedCredentialIds']) {
+      if (entry[k] !== undefined) assertStringArray(entry[k], `${p}.${k}`, issues);
+    }
   });
   return raw as unknown as LeadershipEntry[];
 }
@@ -670,16 +696,13 @@ function validateJourney(raw: unknown, issues: string[]): JourneyMilestone[] {
       }
       seenIds.add(entry.id);
     }
-    assertNonEmptyString(entry.title, `${p}.title`, issues);
-    assertNonEmptyString(entry.dateLabel, `${p}.dateLabel`, issues);
-    assertNonEmptyString(entry.organization, `${p}.organization`, issues);
+    assertRequiredFields(entry, p, ['title', 'dateLabel', 'organization', 'summary'], issues);
     if (typeof entry.category !== 'string' || !JOURNEY_CATEGORIES.has(entry.category)) {
       issues.push(`${p}.category is invalid`);
     }
     if (typeof entry.status !== 'string' || !JOURNEY_STATUSES.has(entry.status)) {
       issues.push(`${p}.status is invalid`);
     }
-    assertNonEmptyString(entry.summary, `${p}.summary`, issues);
     assertStringArray(entry.highlights, `${p}.highlights`, issues);
     if (entry.tags !== undefined) {
       assertStringArray(entry.tags, `${p}.tags`, issues);
@@ -699,14 +722,10 @@ function validateContact(raw: unknown, issues: string[]): ContactInfo | null {
   ) {
     issues.push('contact.email must be a valid email address');
   }
-  if (assertNonEmptyString(raw.github, 'contact.github', issues)) {
-    validateUrl(raw.github, 'contact.github', issues);
-  }
-  if (assertNonEmptyString(raw.linkedin, 'contact.linkedin', issues)) {
-    validateUrl(raw.linkedin, 'contact.linkedin', issues);
-  }
-  if (assertNonEmptyString(raw.portfolio, 'contact.portfolio', issues)) {
-    validateUrl(raw.portfolio, 'contact.portfolio', issues);
+  for (const k of ['github', 'linkedin', 'portfolio']) {
+    if (assertNonEmptyString(raw[k], `contact.${k}`, issues)) {
+      validateUrl(raw[k], `contact.${k}`, issues);
+    }
   }
   return raw as unknown as ContactInfo;
 }
@@ -729,10 +748,7 @@ function validateResumeMetadata(
       issues.push('resume.publicPath must match profile.publicResumePath');
     }
   }
-  assertNonEmptyString(raw.displayFilename, 'resume.displayFilename', issues);
-  assertNonEmptyString(raw.downloadFilename, 'resume.downloadFilename', issues);
-  assertNonEmptyString(raw.documentDateLabel, 'resume.documentDateLabel', issues);
-  assertNonEmptyString(raw.statusLabel, 'resume.statusLabel', issues);
+  assertRequiredFields(raw, 'resume', ['displayFilename', 'downloadFilename', 'documentDateLabel', 'statusLabel'], issues);
   if (typeof raw.pageCount !== 'number' || !Number.isInteger(raw.pageCount) || raw.pageCount <= 0) {
     issues.push('resume.pageCount must be a positive integer');
   }

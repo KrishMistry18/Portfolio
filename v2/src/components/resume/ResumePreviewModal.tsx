@@ -139,7 +139,11 @@ export function ResumePreviewModal({ resume, onClose }: ResumePreviewModalProps)
           </button>
         </div>
 
-        <div className="v2-resume-modal-body">
+        <div
+          className="v2-resume-modal-body"
+          tabIndex={0}
+          aria-label="Résumé summary and document preview"
+        >
           {activeTab === 'summary' ? (
             <div
               id="panel-resume-summary"

@@ -347,7 +347,7 @@ export function ChessLabGame({
             type="button"
             className="v2-btn v2-btn-secondary v2-lab-close-btn"
             onClick={handleCloseGame}
-            aria-label="Close Chess game"
+            aria-label="Close Game — 3D Chess"
           >
             Close Game
           </button>
@@ -357,6 +357,7 @@ export function ChessLabGame({
       {webglStatus.ready ? (
         <div
           ref={containerRef}
+          role="region"
           className="v2-lab-canvas-wrap"
           aria-label="Interactive 3D Chess board. Click a White piece, then a highlighted legal destination square, or drag to orbit the camera."
         >

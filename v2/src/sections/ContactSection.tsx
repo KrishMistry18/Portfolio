@@ -108,31 +108,24 @@ export function ContactSection({ onOpenResume }: ContactSectionProps) {
             <p className="v2-contact-kicker">Profile Links &amp; Public Résumé</p>
 
             <div className="v2-contact-links-list">
-              <a
-                href={contact.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="v2-contact-row-link"
-              >
-                <span>GitHub</span>
-                <code>github.com/KrishMistry18 ↗</code>
-              </a>
-              <a
-                href={contact.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="v2-contact-row-link"
-              >
-                <span>LinkedIn</span>
-                <code>linkedin.com/in/krishmistry18 ↗</code>
-              </a>
-              <a
-                href="#activity"
-                className="v2-contact-row-link"
-              >
-                <span>Developer Activity</span>
-                <code>GitHub &amp; LeetCode metrics ↓</code>
-              </a>
+              {(
+                [
+                  ['GitHub', contact.github, 'github.com/KrishMistry18 ↗', true],
+                  ['LinkedIn', contact.linkedin, 'linkedin.com/in/krishmistry18 ↗', true],
+                  ['Developer Activity', '#activity', 'GitHub & LeetCode metrics ↓', false],
+                ] as const
+              ).map(([label, href, code, external]) => (
+                <a
+                  key={label}
+                  href={href}
+                  target={external ? '_blank' : undefined}
+                  rel={external ? 'noopener noreferrer' : undefined}
+                  className="v2-contact-row-link"
+                >
+                  <span>{label}</span>
+                  <code>{code}</code>
+                </a>
+              ))}
             </div>
 
             {resumeHref ? (

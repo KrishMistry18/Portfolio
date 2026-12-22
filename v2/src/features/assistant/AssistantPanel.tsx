@@ -24,6 +24,7 @@ export function AssistantPanel({
     pending,
     activeMode,
     statusNotice,
+    privacyNotice,
     resolveSources,
     sendMessage,
     stopRequest,
@@ -43,7 +44,10 @@ export function AssistantPanel({
   const wasOpenRef = useRef(open);
 
   const hasConversation = messages.some((m) => m.role === 'user');
-  const showSuggestionGrid = !hasConversation || suggestionsExpanded;
+  const isCompactViewport = viewportHeight !== null && viewportHeight <= 560;
+  const showSuggestionGrid = isCompactViewport
+    ? suggestionsExpanded
+    : !hasConversation || suggestionsExpanded;
 
   // Cancel any in-flight generation cleanly when the drawer closes while keeping completed messages
   useEffect(() => {
@@ -255,15 +259,16 @@ export function AssistantPanel({
         </div>
 
         <p className="v2-assistant-privacy" data-testid="assistant-privacy-notice">
-          {statusNotice} Live AI sends prompts to Google Gemini; do not share sensitive info.
+          {privacyNotice}
         </p>
 
         <div
           className="v2-assistant-log"
+          tabIndex={0}
           role="log"
           aria-live="polite"
           aria-relevant="additions"
-          aria-label="Conversation history"
+          aria-label={`${statusNotice} Conversation history`}
           data-testid="assistant-log"
         >
           {messages.map((msg) => {
@@ -358,7 +363,7 @@ export function AssistantPanel({
         </div>
 
         <div className="v2-assistant-prompts-wrap">
-          {hasConversation ? (
+          {hasConversation || isCompactViewport ? (
             <div className="v2-assistant-prompts-bar">
               <button
                 type="button"

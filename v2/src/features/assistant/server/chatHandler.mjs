@@ -163,6 +163,10 @@ export async function processChatRequest(input) {
   const latestQuery = messages[messages.length - 1].content;
   const retrieval = retrieveCanonicalContext(dataset, latestQuery, messages);
 
+  const liveEnabled = env.ASSISTANT_LIVE_ENABLED === 'true';
+  const apiKey = typeof env.GEMINI_API_KEY === 'string' ? env.GEMINI_API_KEY.trim() : '';
+  const liveAiConfigured = Boolean(liveEnabled && apiKey && typeof fetcher === 'function');
+
   // Never send intentional security/privacy refusals to live or fallback bypasses
   if (retrieval.intent === 'prompt-injection' || retrieval.intent === 'privacy-refusal') {
     const ref = generateCanonicalFallback(dataset, latestQuery, retrieval, messages);
@@ -171,6 +175,8 @@ export async function processChatRequest(input) {
         reply: ref.reply,
         source: 'fallback',
         sourceIds: ref.sourceIds,
+        liveAiConfigured,
+        geminiAttempted: false,
         notice:
           retrieval.intent === 'prompt-injection'
             ? 'Security guardrail refusal'
@@ -188,19 +194,19 @@ export async function processChatRequest(input) {
     };
   }
 
-  const liveEnabled = env.ASSISTANT_LIVE_ENABLED === 'true';
-  const apiKey = typeof env.GEMINI_API_KEY === 'string' ? env.GEMINI_API_KEY.trim() : '';
   const model = (typeof env.GEMINI_MODEL === 'string' && env.GEMINI_MODEL.trim())
     ? env.GEMINI_MODEL.trim()
     : 'gemini-3.5-flash-lite';
 
-  const makeFallbackResult = (notice) => {
+  const makeFallbackResult = (notice, geminiAttempted = false) => {
     const fb = generateCanonicalFallback(dataset, latestQuery, retrieval, messages);
     return {
       ...jsonResponse(200, cors.allowOrigin, {
         reply: fb.reply,
         source: 'fallback',
         sourceIds: fb.sourceIds,
+        liveAiConfigured,
+        geminiAttempted,
         notice,
         requestId,
       }),
@@ -215,11 +221,11 @@ export async function processChatRequest(input) {
     };
   };
 
-  if (!liveEnabled || !apiKey || typeof fetcher !== 'function') {
+  if (!liveAiConfigured) {
     const reason = !liveEnabled
       ? 'Currently answering from portfolio knowledge.'
       : 'Currently answering from portfolio knowledge (AI service unconfigured).';
-    return makeFallbackResult(reason);
+    return makeFallbackResult(reason, false);
   }
 
   // Live Gemini REST API call with bounded 10s timeout & zero automatic retries
@@ -260,31 +266,31 @@ export async function processChatRequest(input) {
         res.status === 429
           ? 'Live AI quota reached; answering from portfolio knowledge.'
           : 'Live AI temporarily unavailable; answering from portfolio knowledge.';
-      return makeFallbackResult(notice);
+      return makeFallbackResult(notice, true);
     }
 
     const rawJson = await res.json();
     const candidate = rawJson?.candidates?.[0];
     const finishReason = candidate?.finishReason;
     if (finishReason === 'SAFETY' || rawJson?.promptFeedback?.blockReason) {
-      return makeFallbackResult('Response filtered by provider safety; answering from portfolio knowledge.');
+      return makeFallbackResult('Response filtered by provider safety; answering from portfolio knowledge.', true);
     }
 
     const rawTextCandidate = candidate?.content?.parts?.[0]?.text;
     if (typeof rawTextCandidate !== 'string') {
-      return makeFallbackResult('Provider returned an empty response; answering from portfolio knowledge.');
+      return makeFallbackResult('Provider returned an empty response; answering from portfolio knowledge.', true);
     }
 
     let parsedModelJson;
     try {
       parsedModelJson = JSON.parse(rawTextCandidate);
     } catch {
-      return makeFallbackResult('Provider returned malformed output; answering from portfolio knowledge.');
+      return makeFallbackResult('Provider returned malformed output; answering from portfolio knowledge.', true);
     }
 
     const checked = validateAndFilterModelResponse(parsedModelJson, retrieval.sourceIds, dataset);
     if (!checked.ok) {
-      return makeFallbackResult('Provider output fell back to portfolio knowledge for consistency.');
+      return makeFallbackResult('Provider output fell back to portfolio knowledge for consistency.', true);
     }
 
     return {
@@ -292,6 +298,8 @@ export async function processChatRequest(input) {
         reply: checked.reply,
         source: 'gemini',
         sourceIds: checked.sourceIds,
+        liveAiConfigured: true,
+        geminiAttempted: true,
         model,
         requestId,
       }),

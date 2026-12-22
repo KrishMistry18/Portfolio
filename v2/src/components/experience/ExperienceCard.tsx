@@ -2,7 +2,7 @@ import { useId, useState } from 'react';
 import type { ExperienceEntry } from '../../types/profile';
 import { formatDateRange } from '../../utils/format';
 import { Badge } from '../ui/Badge';
-import { Card } from '../ui/Card';
+import { Card, ExpandToggleButton } from '../ui/Card';
 import { SmartImage } from '../ui/SmartImage';
 
 interface ExperienceCardProps {
@@ -77,17 +77,13 @@ export function ExperienceCard({ item, onOpenCredential }: ExperienceCardProps) 
       </div>
 
       <div className="v2-dir-expand-row">
-        <button
-          type="button"
-          className="v2-btn v2-btn-secondary v2-dir-details-btn"
-          aria-expanded={expanded}
-          aria-controls={detailsId}
-          data-testid={`exp-expand-${item.id}`}
-          onClick={() => setExpanded((prev) => !prev)}
-        >
-          <span>{expanded ? 'Hide Engineering Details' : 'View Engineering Details'}</span>
-          <span aria-hidden="true">{expanded ? '▴' : '↻'}</span>
-        </button>
+        <ExpandToggleButton
+          expanded={expanded}
+          controlsId={detailsId}
+          label={expanded ? 'Hide Engineering Details' : 'View Engineering Details'}
+          testId={`exp-expand-${item.id}`}
+          onToggle={() => setExpanded((prev) => !prev)}
+        />
 
         {item.completionCredentialId && onOpenCredential ? (
           <button

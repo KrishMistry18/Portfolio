@@ -29,7 +29,7 @@ export function CurrentFocusSection() {
     >
       <div
         ref={ref}
-        className={`v2-container v2-reveal ${revealed ? 'v2-revealed' : ''}`.trim()}
+        className={revealed ? 'v2-container v2-reveal v2-revealed' : 'v2-container v2-reveal'}
       >
         <SectionHeader
           headingId="engineering-focus-heading"
@@ -58,49 +58,37 @@ export function CurrentFocusSection() {
           </div>
 
           <div className="v2-symphonix-columns">
-            {prototypeItems.length ? (
-              <div className="v2-symphonix-col">
-                <h3 className="v2-symphonix-col-title">Prototype Architecture</h3>
-                <p className="v2-symphonix-col-note">
-                  Core workflow components and local guardrails built during initial prototyping.
-                </p>
-                <ul className="v2-plain-list">
-                  {prototypeItems.map((item) => (
-                    <li key={item}>
-                      {item.replace(/\s*\(reported in owner résumé[^)]*\)/i, '')}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
-
-            {symphonix.inDevelopmentCapabilities?.length ? (
-              <div className="v2-symphonix-col">
-                <h3 className="v2-symphonix-col-title">Current Development Focus</h3>
-                <p className="v2-symphonix-col-note">
-                  Active orchestration refinement and verification work in progress.
-                </p>
-                <ul className="v2-plain-list">
-                  {symphonix.inDevelopmentCapabilities.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
-
-            {symphonix.plannedCapabilities?.length ? (
-              <div className="v2-symphonix-col">
-                <h3 className="v2-symphonix-col-title">Planned Capabilities</h3>
-                <p className="v2-symphonix-col-note">
-                  Roadmap architecture designed for multi-node scale and production telemetry.
-                </p>
-                <ul className="v2-plain-list">
-                  {symphonix.plannedCapabilities.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
+            {(
+              [
+                [
+                  'Prototype Architecture',
+                  'Core workflow components and local guardrails built during initial prototyping.',
+                  prototypeItems.map((item) => item.replace(/\s*\(reported in owner résumé[^)]*\)/i, '')),
+                ],
+                [
+                  'Current Development Focus',
+                  'Active orchestration refinement and verification work in progress.',
+                  symphonix.inDevelopmentCapabilities,
+                ],
+                [
+                  'Planned Capabilities',
+                  'Roadmap architecture designed for multi-node scale and production telemetry.',
+                  symphonix.plannedCapabilities,
+                ],
+              ] as const
+            ).map(([heading, note, items]) =>
+              items?.length ? (
+                <div key={heading} className="v2-symphonix-col">
+                  <h3 className="v2-symphonix-col-title">{heading}</h3>
+                  <p className="v2-symphonix-col-note">{note}</p>
+                  <ul className="v2-plain-list">
+                    {items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null
+            )}
           </div>
 
           <div className="v2-symphonix-foot">

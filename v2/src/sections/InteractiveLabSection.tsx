@@ -1,12 +1,13 @@
-import { useEffect, useState, type ComponentType } from 'react';
+import { lazy, Suspense, useEffect, useState, type ComponentType } from 'react';
 import { Badge } from '../components/ui/Badge';
 import { Card } from '../components/ui/Card';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { AssistantBoundary } from '../features/assistant/AssistantBoundary';
-import { LazyGameHost } from '../features/three/InteractiveLabFallback';
 import type { ChessGameState } from '../features/three/chess/chessEngine';
 import type { CubeLogicalState } from '../features/three/cube/cubeState';
+
+const LazyGameHost = lazy(() => import('../features/three/InteractiveLabFallback'));
 
 const defaultChessLoader = () =>
   import('../features/three/chess/ChessLabGame');
@@ -30,6 +31,70 @@ interface InteractiveLabSectionProps {
       reducedMotion: boolean;
     }>;
   }>;
+}
+
+interface InactiveGamePreviewProps {
+  eyebrow: string;
+  title: string;
+  summary: string;
+  imgSrc: string;
+  imgAlt: string;
+  hasProgress: boolean;
+  ctaLabel: string;
+  resumeLabel: string;
+  testId: string;
+  tags: readonly string[];
+  onActivate: () => void;
+}
+
+function InactiveGameCard(p: InactiveGamePreviewProps) {
+  return (
+    <Card elevated className="v2-lab-card">
+      <div className="v2-card-top">
+        <div>
+          <p className="v2-eyebrow" style={{ marginBottom: '0.35rem' }}>
+            {p.eyebrow}
+          </p>
+          <h3 className="v2-card-title">{p.title}</h3>
+        </div>
+        <Badge tone={p.hasProgress ? 'primary' : 'neutral'}>
+          {p.hasProgress ? 'Paused Session' : 'On Demand'}
+        </Badge>
+      </div>
+
+      <p className="v2-muted">{p.summary}</p>
+
+      <div className="v2-lab-preview-frame">
+        <img
+          src={p.imgSrc}
+          alt={p.imgAlt}
+          width={640}
+          height={360}
+          loading="lazy"
+          decoding="async"
+          className="v2-lab-preview-img"
+        />
+        <div className="v2-lab-preview-cta">
+          <button
+            type="button"
+            className="v2-btn v2-btn-primary"
+            onClick={p.onActivate}
+            data-testid={p.testId}
+          >
+            {p.hasProgress ? p.resumeLabel : p.ctaLabel}
+          </button>
+        </div>
+      </div>
+
+      <div className="v2-tag-row">
+        {p.tags.map((tag, idx) => (
+          <Badge key={tag} tone={idx === 0 ? 'primary' : 'neutral'}>
+            {tag}
+          </Badge>
+        ))}
+      </div>
+    </Card>
+  );
 }
 
 export function InteractiveLabSection({
@@ -120,129 +185,63 @@ export function InteractiveLabSection({
 
         <div className="v2-lab-grid">
           {chessActive ? (
-            <LazyGameHost
-              gameTitle="Playable 3D Chess + Minimax AI"
-              loader={chessLoader}
-              onClose={() => setChessActive(false)}
-              componentProps={{
-                gameState: savedChessState,
-                onGameStateChange: setSavedChessState,
-                onDeactivate: () => setChessActive(false),
-                reducedMotion,
-              }}
-            />
+            <Suspense fallback={<div className="v2-card v2-lab-card" role="status">Loading interactive lab host…</div>}>
+              <LazyGameHost
+                gameTitle="Playable 3D Chess + Minimax AI"
+                loader={chessLoader as () => Promise<{ default: ComponentType<object> }>}
+                onClose={() => setChessActive(false)}
+                componentProps={{
+                  gameState: savedChessState,
+                  onGameStateChange: setSavedChessState,
+                  onDeactivate: () => setChessActive(false),
+                  reducedMotion,
+                }}
+              />
+            </Suspense>
           ) : (
-            <Card elevated className="v2-lab-card">
-              <div className="v2-card-top">
-                <div>
-                  <p className="v2-eyebrow" style={{ marginBottom: '0.35rem' }}>
-                    INTERACTIVE 3D · WORKER AI
-                  </p>
-                  <h3 className="v2-card-title">
-                    Playable 3D Chess + Minimax AI
-                  </h3>
-                </div>
-                <Badge tone={chessHasProgress ? 'primary' : 'neutral'}>
-                  {chessHasProgress ? 'Paused Session' : 'On Demand'}
-                </Badge>
-              </div>
-
-              <p className="v2-muted">
-                Challenge a minimax-powered opponent on a fully interactive 3D
-                chessboard.
-              </p>
-
-              <div className="v2-lab-preview-frame">
-                <img
-                  src="/assets/lab/chess-preview.webp"
-                  alt="Interactive 3D chessboard featuring procedural White and Black pieces ready for play"
-                  width={640}
-                  height={360}
-                  loading="lazy"
-                  decoding="async"
-                  className="v2-lab-preview-img"
-                />
-                <div className="v2-lab-preview-cta">
-                  <button
-                    type="button"
-                    className="v2-btn v2-btn-primary"
-                    onClick={activateChess}
-                    data-testid="activate-chess-btn"
-                  >
-                    {chessHasProgress ? 'Resume Chess' : 'Play Chess'}
-                  </button>
-                </div>
-              </div>
-
-              <div className="v2-tag-row">
-                <Badge tone="primary">Three.js</Badge>
-                <Badge tone="neutral">chess.js</Badge>
-                <Badge tone="neutral">Web Worker Minimax</Badge>
-                <Badge tone="neutral">Keyboard &amp; 2D Fallback</Badge>
-              </div>
-            </Card>
+            <InactiveGameCard
+              eyebrow="INTERACTIVE 3D · WORKER AI"
+              title="Playable 3D Chess + Minimax AI"
+              summary="Challenge a minimax-powered opponent on a fully interactive 3D chessboard."
+              imgSrc="/assets/lab/chess-preview.webp"
+              imgAlt="Interactive 3D chessboard featuring procedural White and Black pieces ready for play"
+              hasProgress={chessHasProgress}
+              ctaLabel="Play Chess"
+              resumeLabel="Resume Chess"
+              testId="activate-chess-btn"
+              tags={['Three.js', 'chess.js', 'Web Worker Minimax', 'Keyboard & 2D Fallback']}
+              onActivate={activateChess}
+            />
           )}
 
           {cubeActive ? (
-            <LazyGameHost
-              gameTitle="Interactive 3D Rubik's Cube"
-              loader={cubeLoader}
-              onClose={() => setCubeActive(false)}
-              componentProps={{
-                cubeState: savedCubeState,
-                onCubeStateChange: setSavedCubeState,
-                onDeactivate: () => setCubeActive(false),
-                reducedMotion,
-              }}
-            />
+            <Suspense fallback={<div className="v2-card v2-lab-card" role="status">Loading interactive lab host…</div>}>
+              <LazyGameHost
+                gameTitle="Interactive 3D Rubik's Cube"
+                loader={cubeLoader as () => Promise<{ default: ComponentType<object> }>}
+                onClose={() => setCubeActive(false)}
+                componentProps={{
+                  cubeState: savedCubeState,
+                  onCubeStateChange: setSavedCubeState,
+                  onDeactivate: () => setCubeActive(false),
+                  reducedMotion,
+                }}
+              />
+            </Suspense>
           ) : (
-            <Card elevated className="v2-lab-card">
-              <div className="v2-card-top">
-                <div>
-                  <p className="v2-eyebrow" style={{ marginBottom: '0.35rem' }}>
-                    INTERACTIVE 3D · DISCRETE STATE
-                  </p>
-                  <h3 className="v2-card-title">Interactive 3D Rubik&apos;s Cube</h3>
-                </div>
-                <Badge tone={cubeHasProgress ? 'primary' : 'neutral'}>
-                  {cubeHasProgress ? 'Paused Session' : 'On Demand'}
-                </Badge>
-              </div>
-
-              <p className="v2-muted">
-                Explore three-dimensional rotation mathematics through an
-                interactive Rubik&apos;s Cube.
-              </p>
-
-              <div className="v2-lab-preview-frame">
-                <img
-                  src="/assets/lab/cube-preview.webp"
-                  alt="Interactive 3D Rubik's Cube showing three colored glossy cube faces"
-                  width={640}
-                  height={360}
-                  loading="lazy"
-                  decoding="async"
-                  className="v2-lab-preview-img"
-                />
-                <div className="v2-lab-preview-cta">
-                  <button
-                    type="button"
-                    className="v2-btn v2-btn-primary"
-                    onClick={activateCube}
-                    data-testid="activate-cube-btn"
-                  >
-                    {cubeHasProgress ? 'Resume Cube' : 'Explore Cube'}
-                  </button>
-                </div>
-              </div>
-
-              <div className="v2-tag-row">
-                <Badge tone="primary">Three.js</Badge>
-                <Badge tone="neutral">Discrete Matrix Math</Badge>
-                <Badge tone="neutral">9 Layer &amp; Slice Controls</Badge>
-                <Badge tone="neutral">Swipe &amp; Orbit</Badge>
-              </div>
-            </Card>
+            <InactiveGameCard
+              eyebrow="INTERACTIVE 3D · DISCRETE STATE"
+              title="Interactive 3D Rubik's Cube"
+              summary="Explore three-dimensional rotation mathematics through an interactive Rubik's Cube."
+              imgSrc="/assets/lab/cube-preview.webp"
+              imgAlt="Interactive 3D Rubik's Cube showing three colored glossy cube faces"
+              hasProgress={cubeHasProgress}
+              ctaLabel="Explore Cube"
+              resumeLabel="Resume Cube"
+              testId="activate-cube-btn"
+              tags={['Three.js', 'Discrete Matrix Math', '9 Layer & Slice Controls', 'Swipe & Orbit']}
+              onActivate={activateCube}
+            />
           )}
         </div>
 

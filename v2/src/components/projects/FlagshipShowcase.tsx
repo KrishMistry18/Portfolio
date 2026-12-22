@@ -9,19 +9,23 @@ interface FlagshipShowcaseProps {
   projects: ProjectEntry[];
 }
 
+export function ProjectActionLink({ href, label }: { href: string; label: string }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="v2-btn v2-btn-secondary"
+    >
+      <span>{label}</span>
+      <span aria-hidden="true">↗</span>
+    </a>
+  );
+}
+
 function DemoAvailabilityNotice({ project }: { project: ProjectEntry }) {
   if (project.demoStatus === 'live' && project.liveUrl) {
-    return (
-      <a
-        href={project.liveUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="v2-btn v2-btn-secondary"
-      >
-        <span>Live Demo</span>
-        <span aria-hidden="true">↗</span>
-      </a>
-    );
+    return <ProjectActionLink href={project.liveUrl} label="Live Demo" />;
   }
   if (project.demoStatusNote) {
     return <span className="v2-demo-status-pill">{project.demoStatusNote}</span>;
@@ -191,15 +195,7 @@ export function FlagshipShowcase({ projects }: FlagshipShowcaseProps) {
                   <span aria-hidden="true">→</span>
                 </a>
                 {project.repoAccess === 'public' && project.repoUrl ? (
-                  <a
-                    href={project.repoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="v2-btn v2-btn-secondary"
-                  >
-                    <span>GitHub</span>
-                    <span aria-hidden="true">↗</span>
-                  </a>
+                  <ProjectActionLink href={project.repoUrl} label="GitHub" />
                 ) : null}
                 <DemoAvailabilityNotice project={project} />
               </div>

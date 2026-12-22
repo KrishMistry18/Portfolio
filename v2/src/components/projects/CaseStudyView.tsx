@@ -136,19 +136,21 @@ export function CaseStudyView({ project, onBackToWork }: CaseStudyViewProps) {
             <h2 id="case-metrics-heading" className="v2-subsection-title">
               Verified Engineering Metrics
             </h2>
-            <dl className="v2-case-metrics-grid">
+            <div className="v2-case-metrics-grid">
               {caseStudy.metrics.map((metric) => (
                 <Card key={metric.label} elevated>
-                  <dt className="v2-meta-label">{metric.label}</dt>
-                  <dd className="v2-stat-val" style={{ margin: '0.2rem 0' }}>
-                    {metric.value}
-                  </dd>
-                  <dd className="v2-muted" style={{ margin: 0, fontSize: '0.82rem' }}>
-                    <FormattedText text={metric.context} />
-                  </dd>
+                  <dl className="v2-stat-dl">
+                    <dt className="v2-meta-label">{metric.label}</dt>
+                    <dd className="v2-stat-val" style={{ margin: '0.2rem 0' }}>
+                      {metric.value}
+                    </dd>
+                    <dd className="v2-muted" style={{ margin: 0, fontSize: '0.82rem' }}>
+                      <FormattedText text={metric.context} />
+                    </dd>
+                  </dl>
                 </Card>
               ))}
-            </dl>
+            </div>
           </section>
         ) : null}
 

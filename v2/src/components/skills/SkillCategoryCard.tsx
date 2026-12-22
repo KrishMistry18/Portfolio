@@ -2,7 +2,7 @@ import { useId, useState } from 'react';
 import { profileData, resolveCategoryEvidenceSummary, resolveSkillItemEvidence } from '../../data/profile';
 import type { SkillCategoryCatalog, SkillClassification } from '../../types/profile';
 import { Badge } from '../ui/Badge';
-import { Card } from '../ui/Card';
+import { Card, ExpandToggleButton } from '../ui/Card';
 
 interface SkillCategoryCardProps {
   category: SkillCategoryCatalog;
@@ -15,6 +15,43 @@ const EVIDENCE_BADGE_LABELS: Record<string, string> = {
   internship: 'Internship',
   'coursework-foundational': 'Coursework / Résumé',
 };
+
+function EvidenceLinks({
+  ev,
+  inDevSuffix,
+  labLabel,
+  withExpRole,
+}: {
+  ev: ReturnType<typeof resolveSkillItemEvidence>;
+  inDevSuffix: string;
+  labLabel: string;
+  withExpRole?: boolean;
+}) {
+  return (
+    <>
+      {ev.projects.map((proj) => (
+        <a
+          key={proj.slug}
+          href={`#/work/${proj.slug}`}
+          className={`v2-evidence-link ${proj.status === 'in-development' ? 'is-indev' : ''}`}
+        >
+          {proj.name}
+          {proj.status === 'in-development' ? inDevSuffix : ''}
+        </a>
+      ))}
+      {ev.hasLab ? (
+        <a href="#lab" className="v2-evidence-link">
+          {labLabel}
+        </a>
+      ) : null}
+      {ev.experiences.map((exp) => (
+        <a key={exp.id} href="#experience" className="v2-evidence-link is-exp">
+          {withExpRole ? `${exp.company} (${exp.role})` : exp.company}
+        </a>
+      ))}
+    </>
+  );
+}
 
 export function SkillCategoryCard({
   category,
@@ -92,42 +129,26 @@ export function SkillCategoryCard({
             Related Project &amp; Track Context (varies by skill):
           </span>
           <div className="v2-skill-evidence-links">
-            {evidence.projects.slice(0, 4).map((proj) => (
-              <a
-                key={proj.slug}
-                href={`#/work/${proj.slug}`}
-                className={`v2-evidence-link ${proj.status === 'in-development' ? 'is-indev' : ''}`}
-              >
-                {proj.name}
-                {proj.status === 'in-development' ? ' (In Dev)' : ''}
-              </a>
-            ))}
-            {evidence.hasLab ? (
-              <a href="#lab" className="v2-evidence-link">
-                Interactive Lab
-              </a>
-            ) : null}
-            {evidence.experiences.map((exp) => (
-              <a key={exp.id} href="#experience" className="v2-evidence-link is-exp">
-                {exp.company}
-              </a>
-            ))}
+            <EvidenceLinks
+              ev={{
+                ...evidence,
+                projects: evidence.projects.slice(0, 4),
+              }}
+              inDevSuffix=" (In Dev)"
+              labLabel="Interactive Lab"
+            />
           </div>
         </div>
       ) : null}
 
       <div className="v2-dir-expand-row">
-        <button
-          type="button"
-          className="v2-btn v2-btn-secondary v2-dir-details-btn"
-          aria-expanded={expanded}
-          aria-controls={detailsId}
-          data-testid={`skill-expand-${category.id}`}
-          onClick={() => setExpanded((prev) => !prev)}
-        >
-          <span>{expanded ? 'Hide Evidence Mapping' : 'Show Evidence Mapping'}</span>
-          <span aria-hidden="true">{expanded ? '▴' : '▾'}</span>
-        </button>
+        <ExpandToggleButton
+          expanded={expanded}
+          controlsId={detailsId}
+          label={expanded ? 'Hide Evidence Mapping' : 'Show Evidence Mapping'}
+          testId={`skill-expand-${category.id}`}
+          onToggle={() => setExpanded((prev) => !prev)}
+        />
       </div>
 
       {expanded ? (
@@ -150,26 +171,12 @@ export function SkillCategoryCard({
                     </span>
                   </div>
                   <div className="v2-skill-evidence-item-refs">
-                    {itemEv.projects.map((proj) => (
-                      <a
-                        key={proj.slug}
-                        href={`#/work/${proj.slug}`}
-                        className={`v2-evidence-link ${proj.status === 'in-development' ? 'is-indev' : ''}`}
-                      >
-                        {proj.name}
-                        {proj.status === 'in-development' ? ' (In Development)' : ''}
-                      </a>
-                    ))}
-                    {itemEv.hasLab ? (
-                      <a href="#lab" className="v2-evidence-link">
-                        Interactive Lab (#lab)
-                      </a>
-                    ) : null}
-                    {itemEv.experiences.map((exp) => (
-                      <a key={exp.id} href="#experience" className="v2-evidence-link is-exp">
-                        {exp.company} ({exp.role})
-                      </a>
-                    ))}
+                    <EvidenceLinks
+                      ev={itemEv}
+                      inDevSuffix=" (In Development)"
+                      labLabel="Interactive Lab (#lab)"
+                      withExpRole
+                    />
                     {item.evidenceNote ? (
                       <span className="v2-muted" style={{ fontSize: '0.82rem' }}>
                         {item.evidenceNote}

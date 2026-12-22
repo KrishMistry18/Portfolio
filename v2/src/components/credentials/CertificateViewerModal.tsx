@@ -350,7 +350,12 @@ export function CertificateViewerModal({
           )}
         </div>
 
-        <div id={descId} className="v2-cert-modal-meta">
+        <div
+          id={descId}
+          tabIndex={0}
+          aria-label="Certificate details and redaction notes"
+          className="v2-cert-modal-meta"
+        >
           <p className="v2-cert-summary" style={{ margin: 0 }}>
             {activeItem.summary}
           </p>

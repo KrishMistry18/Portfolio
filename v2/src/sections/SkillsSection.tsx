@@ -30,33 +30,24 @@ export function SkillsSection() {
             role="group"
             aria-label="Filter toolkit by evidence tier"
           >
-            <button
-              type="button"
-              className={`v2-filter-btn ${filter === 'all' ? 'is-active' : ''}`}
-              aria-pressed={filter === 'all'}
-              onClick={() => setFilter('all')}
-            >
-              <span>All Domains</span>
-              <span className="v2-filter-count">{categories.length}</span>
-            </button>
-            <button
-              type="button"
-              className={`v2-filter-btn ${filter === 'verified' ? 'is-active' : ''}`}
-              aria-pressed={filter === 'verified'}
-              onClick={() => setFilter('verified')}
-            >
-              <span>Project &amp; Internship Verified</span>
-              <span className="v2-filter-count">{verifiedCount}</span>
-            </button>
-            <button
-              type="button"
-              className={`v2-filter-btn ${filter === 'foundational' ? 'is-active' : ''}`}
-              aria-pressed={filter === 'foundational'}
-              onClick={() => setFilter('foundational')}
-            >
-              <span>Coursework &amp; Foundational</span>
-              <span className="v2-filter-count">{foundationalCount}</span>
-            </button>
+            {(
+              [
+                ['all', 'All Domains', categories.length],
+                ['verified', 'Project & Internship Verified', verifiedCount],
+                ['foundational', 'Coursework & Foundational', foundationalCount],
+              ] as const
+            ).map(([key, label, count]) => (
+              <button
+                key={key}
+                type="button"
+                className={`v2-filter-btn ${filter === key ? 'is-active' : ''}`}
+                aria-pressed={filter === key}
+                onClick={() => setFilter(key)}
+              >
+                <span>{label}</span>
+                <span className="v2-filter-count">{count}</span>
+              </button>
+            ))}
           </div>
 
           <p className="v2-skills-legend">

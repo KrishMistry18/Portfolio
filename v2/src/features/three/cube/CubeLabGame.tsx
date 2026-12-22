@@ -198,7 +198,7 @@ export function CubeLabGame({
             type="button"
             className="v2-btn v2-btn-secondary v2-lab-close-btn"
             onClick={onDeactivate}
-            aria-label="Close Rubik's Cube game"
+            aria-label="Close Game — 3D Rubik's Cube"
           >
             Close Game
           </button>
@@ -208,6 +208,7 @@ export function CubeLabGame({
       {webglStatus.ready ? (
         <div
           ref={containerRef}
+          role="region"
           className="v2-lab-canvas-wrap"
           aria-label="Interactive 3D Rubik's Cube. Drag background to orbit, swipe a cube face to rotate that layer, or use the layer buttons below."
         >

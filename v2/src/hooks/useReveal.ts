@@ -18,25 +18,70 @@ export function useReveal<T extends HTMLElement>() {
       return;
     }
 
-    // Safety fallback ensures content never stays hidden even if observer skips
-    const fallbackTimer = window.setTimeout(() => setRevealed(true), 700);
+    if (node.getBoundingClientRect().top <= innerHeight + 80) {
+      setRevealed(true);
+      return;
+    }
+
+    const done = () => {
+      setRevealed(true);
+      clearTimeout(t);
+      observer.disconnect();
+    };
+    const t = setTimeout(done, 220);
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setRevealed(true);
-          window.clearTimeout(fallbackTimer);
-          observer.disconnect();
-        }
+        if (entries.some((e) => e.isIntersecting)) done();
       },
-      { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+      { threshold: 0.02, rootMargin: '80px 0px' }
     );
-
     observer.observe(node);
     return () => {
-      window.clearTimeout(fallbackTimer);
+      clearTimeout(t);
       observer.disconnect();
     };
   }, [reducedMotion]);
 
   return { ref, revealed };
+}
+
+export function useLazyMount<T extends HTMLElement>(
+  targetHash: string,
+  rootMargin = '900px 0px',
+  fallbackIfUnsupported = true
+) {
+  const [loaded, setLoaded] = useState(
+    () => typeof window !== 'undefined' && location.hash === targetHash
+  );
+  const ref = useRef<T | null>(null);
+
+  useEffect(() => {
+    if (loaded) return;
+    const target = ref.current;
+    if (!target || typeof IntersectionObserver === 'undefined') {
+      if (fallbackIfUnsupported) setLoaded(true);
+      return;
+    }
+    const mount = () => {
+      setLoaded(true);
+      observer.disconnect();
+    };
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) mount();
+      },
+      { rootMargin }
+    );
+    const onHash = () => {
+      if (location.hash === targetHash) mount();
+    };
+    addEventListener('hashchange', onHash, { passive: true });
+    observer.observe(target);
+    return () => {
+      removeEventListener('hashchange', onHash);
+      observer.disconnect();
+    };
+  }, [fallbackIfUnsupported, loaded, rootMargin, targetHash]);
+
+  return { ref, loaded, activate: () => setLoaded(true) };
 }

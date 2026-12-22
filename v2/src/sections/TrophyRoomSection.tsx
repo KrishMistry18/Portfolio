@@ -1,6 +1,7 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense } from 'react';
 import type { CredentialEntry } from '../types/profile';
 import { SectionHeader } from '../components/ui/SectionHeader';
+import { useLazyMount } from '../hooks/useReveal';
 
 const LazyTrophyRoomGallery = lazy(async () => {
   const [{ TrophyRoomGallery }, credsModule] = await Promise.all([
@@ -32,32 +33,7 @@ interface TrophyRoomSectionProps {
 }
 
 export function TrophyRoomSection({ onOpenViewer }: TrophyRoomSectionProps) {
-  const [galleryEnabled, setGalleryEnabled] = useState(false);
-  const sectionRef = useRef<HTMLElement | null>(null);
-
-  useEffect(() => {
-    if (galleryEnabled) return;
-    if (typeof window !== 'undefined' && window.location.hash === '#trophy-room') {
-      setGalleryEnabled(true);
-      return;
-    }
-    const target = sectionRef.current;
-    if (!target || typeof IntersectionObserver === 'undefined') {
-      setGalleryEnabled(true);
-      return;
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setGalleryEnabled(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: '900px 0px' }
-    );
-    observer.observe(target);
-    return () => observer.disconnect();
-  }, [galleryEnabled]);
+  const { ref: sectionRef, loaded: galleryEnabled, activate } = useLazyMount<HTMLElement>('#trophy-room');
 
   return (
     <section
@@ -90,7 +66,7 @@ export function TrophyRoomSection({ onOpenViewer }: TrophyRoomSectionProps) {
               <button
                 type="button"
                 className="v2-btn v2-btn-secondary"
-                onClick={() => setGalleryEnabled(true)}
+                onClick={activate}
                 data-testid="load-credential-directory"
               >
                 Explore Verified Credentials

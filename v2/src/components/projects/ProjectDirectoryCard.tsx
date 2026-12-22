@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Badge } from '../ui/Badge';
-import { Card } from '../ui/Card';
+import { Card, ExpandToggleButton } from '../ui/Card';
 import { SmartImage } from '../ui/SmartImage';
+import { ProjectActionLink } from './FlagshipShowcase';
 import type { ProjectEntry } from '../../types/profile';
 
 interface ProjectDirectoryCardProps {
@@ -52,7 +53,7 @@ export function ProjectDirectoryCard({
           <Badge
             tone={project.status === 'in-development' ? 'secondary' : 'success'}
           >
-            {project.status}
+            {project.status === 'in-development' ? 'In Development' : 'Completed'}
           </Badge>
         </div>
       </div>
@@ -68,16 +69,12 @@ export function ProjectDirectoryCard({
       </div>
 
       <div className="v2-dir-expand-row">
-        <button
-          type="button"
-          className="v2-btn v2-btn-secondary v2-dir-details-btn"
-          aria-expanded={expanded}
-          aria-controls={detailsId}
-          onClick={() => setExpanded((prev) => !prev)}
-        >
-          <span>{expanded ? 'Hide Engineering Details' : 'Engineering Details'}</span>
-          <span aria-hidden="true">{expanded ? '▴' : '▾'}</span>
-        </button>
+        <ExpandToggleButton
+          expanded={expanded}
+          controlsId={detailsId}
+          label={expanded ? 'Hide Engineering Details' : 'Engineering Details'}
+          onToggle={() => setExpanded((prev) => !prev)}
+        />
       </div>
 
       {expanded ? (
@@ -106,27 +103,11 @@ export function ProjectDirectoryCard({
         </a>
 
         {project.repoAccess === 'public' && project.repoUrl ? (
-          <a
-            href={project.repoUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="v2-btn v2-btn-secondary"
-          >
-            <span>GitHub</span>
-            <span aria-hidden="true">↗</span>
-          </a>
+          <ProjectActionLink href={project.repoUrl} label="GitHub" />
         ) : null}
 
         {project.demoStatus === 'live' && project.liveUrl ? (
-          <a
-            href={project.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="v2-btn v2-btn-secondary"
-          >
-            <span>Live Demo</span>
-            <span aria-hidden="true">↗</span>
-          </a>
+          <ProjectActionLink href={project.liveUrl} label="Live Demo" />
         ) : null}
       </div>
 

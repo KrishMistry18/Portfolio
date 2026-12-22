@@ -1,7 +1,8 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense } from 'react';
 import type { ThemeMode } from '../hooks/useTheme';
 import { Card } from '../components/ui/Card';
 import { SectionHeader } from '../components/ui/SectionHeader';
+import { useLazyMount } from '../hooks/useReveal';
 
 const LazyCodeActivitySection = lazy(
   () => import('./CodeActivitySection')
@@ -16,31 +17,11 @@ export function ActivityBoundary({
   theme = 'dark',
   githubProfileUrl = 'https://github.com/KrishMistry18',
 }: ActivityBoundaryProps) {
-  const [activated, setActivated] = useState(false);
-  const sectionRef = useRef<HTMLElement | null>(null);
-
-  useEffect(() => {
-    if (activated) return;
-    if (typeof window !== 'undefined' && window.location.hash === '#activity') {
-      setActivated(true);
-      return;
-    }
-    const target = sectionRef.current;
-    if (!target || typeof IntersectionObserver === 'undefined') {
-      return;
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setActivated(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: '550px 0px' }
-    );
-    observer.observe(target);
-    return () => observer.disconnect();
-  }, [activated]);
+  const { ref: sectionRef, loaded: activated, activate } = useLazyMount<HTMLElement>(
+    '#activity',
+    '550px 0px',
+    false
+  );
 
   return (
     <section
@@ -84,7 +65,7 @@ export function ActivityBoundary({
               type="button"
               className="v2-btn v2-btn-secondary"
               data-testid="load-activity-btn"
-              onClick={() => setActivated(true)}
+              onClick={activate}
             >
               Load Developer Activity Dashboard
             </button>

@@ -100,6 +100,22 @@ export function App() {
     };
   }, []);
 
+  const [routeDismissTick, setRouteDismissTick] = useState(0);
+
+  // Dismiss incompatible overlays when route/hash changes
+  useEffect(() => {
+    const dismissOnRouteChange = () => {
+      setViewerState(null);
+      setResumeOpen(false);
+      setRouteDismissTick((t) => t + 1);
+      if (isMobileSheet) {
+        setAssistantOpen(false);
+      }
+    };
+    window.addEventListener('hashchange', dismissOnRouteChange);
+    return () => window.removeEventListener('hashchange', dismissOnRouteChange);
+  }, [isMobileSheet]);
+
   const openCredentialViewer = useCallback(
     (
       credentialId: string,
@@ -119,23 +135,21 @@ export function App() {
     setResumeOpen(true);
   }, []);
 
-  const closeResumeModal = useCallback(() => {
-    setResumeOpen(false);
+  const restoreModalFocus = useCallback(() => {
     const el = returnFocusElRef.current;
     returnFocusElRef.current = null;
-    if (el) {
-      window.requestAnimationFrame(() => el.focus());
-    }
+    if (el) window.requestAnimationFrame(() => el.focus());
   }, []);
+
+  const closeResumeModal = useCallback(() => {
+    setResumeOpen(false);
+    restoreModalFocus();
+  }, [restoreModalFocus]);
 
   const closeCredentialViewer = useCallback(() => {
     setViewerState(null);
-    const el = returnFocusElRef.current;
-    returnFocusElRef.current = null;
-    if (el) {
-      window.requestAnimationFrame(() => el.focus());
-    }
-  }, []);
+    restoreModalFocus();
+  }, [restoreModalFocus]);
 
   useEffect(() => {
     const wasInCaseStudy = prevInCaseStudyRef.current;
@@ -156,16 +170,14 @@ export function App() {
     }
   }, [activeProject, isInvalidSlug]);
 
+  const modalFallback = (label: string) => (
+    <div className="v2-cert-modal-backdrop" role="status">
+      <div className="v2-cert-modal v2-cert-modal-loading">Loading {label}…</div>
+    </div>
+  );
+
   const modalOverlay = viewerState ? (
-    <Suspense
-      fallback={
-        <div className="v2-cert-modal-backdrop" role="status">
-          <div className="v2-cert-modal v2-cert-modal-loading">
-            Loading redacted certificate preview…
-          </div>
-        </div>
-      }
-    >
+    <Suspense fallback={modalFallback('redacted certificate preview')}>
       <LazyViewerWithData
         activeId={viewerState.credentialId}
         collectionIds={viewerState.collectionIds}
@@ -176,15 +188,7 @@ export function App() {
       />
     </Suspense>
   ) : resumeOpen ? (
-    <Suspense
-      fallback={
-        <div className="v2-cert-modal-backdrop" role="status">
-          <div className="v2-cert-modal v2-cert-modal-loading">
-            Loading résumé preview…
-          </div>
-        </div>
-      }
-    >
+    <Suspense fallback={modalFallback('résumé preview')}>
       <LazyResumePreviewModal
         resume={profileData.resume}
         onClose={closeResumeModal}
@@ -199,6 +203,7 @@ export function App() {
       theme={theme}
       onToggleTheme={toggleTheme}
       forceActiveId={activeProject ? 'work' : undefined}
+      routeDismissKey={routeDismissTick}
       modalOpen={Boolean(viewerState) || resumeOpen || (assistantOpen && isMobileSheet)}
       floatingOverlay={
         <AssistantLauncher

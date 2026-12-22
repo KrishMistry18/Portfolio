@@ -29,7 +29,10 @@ export function evaluateCorsOrigin(headers = {}, env = {}) {
   let parsedOrigin;
   try {
     parsedOrigin = new URL(origin);
-    if (parsedOrigin.protocol !== 'http:' && parsedOrigin.protocol !== 'https:') {
+    if (
+      (parsedOrigin.protocol !== 'http:' && parsedOrigin.protocol !== 'https:') ||
+      parsedOrigin.origin !== origin
+    ) {
       return { allowed: false, allowOrigin: null };
     }
   } catch {
@@ -51,9 +54,14 @@ export function evaluateCorsOrigin(headers = {}, env = {}) {
   const hostname = parsedOrigin.hostname.toLowerCase();
   const isVercelDeployment =
     parsedOrigin.protocol === 'https:' &&
+    !parsedOrigin.port &&
+    !parsedOrigin.username &&
+    !parsedOrigin.password &&
     (hostname === 'portfolio-eta-pied-17.vercel.app' ||
       hostname === 'portfolio-krishmistry18.vercel.app' ||
-      /^portfolio-(?:git-[a-z0-9-]+-)?krishmistry18s?-projects\.vercel\.app$/.test(hostname));
+      /^portfolio-(?:[a-z0-9-]+-)*(?:krishmistry18s?|mistrykrish2005-1876s)-projects\.vercel\.app$/.test(
+        hostname
+      ));
 
   const allowed =
     normalizedOrigin === sameOriginHttp ||

@@ -11,6 +11,7 @@ interface AppShellProps {
   theme: ThemeMode;
   onToggleTheme: () => void;
   forceActiveId?: string;
+  routeDismissKey?: number;
   modalOpen?: boolean;
   modalOverlay?: React.ReactNode;
   floatingOverlay?: React.ReactNode;
@@ -23,21 +24,26 @@ export function AppShell({
   theme,
   onToggleTheme,
   forceActiveId,
+  routeDismissKey = 0,
   modalOpen = false,
   modalOverlay,
   floatingOverlay,
   children,
 }: AppShellProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    if (routeDismissKey > 0) setMobileOpen(false);
+  }, [routeDismissKey]);
   const headerWrapRef = useRef<HTMLDivElement | null>(null);
   const mainRef = useRef<HTMLElement | null>(null);
   const footerWrapperRef = useRef<HTMLDivElement | null>(null);
 
-  // Prevent background interaction when mobile drawer OR certificate modal is open
+  // Prevent background interaction and body scroll when mobile drawer or modal overlay is open
   useEffect(() => {
-    const headerEl = headerWrapRef.current;
     const mainEl = mainRef.current;
     const footerEl = footerWrapperRef.current;
+    const headerEl = headerWrapRef.current;
     if (!mainEl || !footerEl) return;
 
     const locked = mobileOpen || modalOpen;
@@ -58,16 +64,13 @@ export function AppShell({
       headerEl?.removeAttribute('inert');
       headerEl?.removeAttribute('aria-hidden');
     }
-  }, [mobileOpen, modalOpen]);
-
-  useEffect(() => {
-    if (!modalOpen) return;
+    if (!locked) return;
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     return () => {
       document.body.style.overflow = prev;
     };
-  }, [modalOpen]);
+  }, [mobileOpen, modalOpen]);
 
   return (
     <div className="v2-app" data-theme={theme}>

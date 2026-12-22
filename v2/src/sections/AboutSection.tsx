@@ -12,7 +12,7 @@ export function AboutSection() {
     <section id="about" aria-labelledby="about-heading" className="v2-section">
       <div
         ref={ref}
-        className={`v2-container v2-reveal ${revealed ? 'v2-revealed' : ''}`.trim()}
+        className={revealed ? 'v2-container v2-reveal v2-revealed' : 'v2-container v2-reveal'}
       >
         <SectionHeader
           headingId="about-heading"

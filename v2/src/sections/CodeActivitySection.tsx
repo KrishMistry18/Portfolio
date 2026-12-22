@@ -41,6 +41,7 @@ export function CodeActivitySection({
   const mountedRef = useRef(true);
   const fetchedOnceRef = useRef(false);
   const lcTimerRef = useRef<number | null>(null);
+  const cellRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   useEffect(() => {
     mountedRef.current = true;
@@ -131,7 +132,19 @@ export function CodeActivitySection({
   const ghFallbackUrls = buildGitHubThirdPartyUrls(theme);
   const lcWidgetUrl = buildLeetCodeWidgetUrl(theme);
 
-  const handleHeatmapKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+  const moveSelectedDay = (nextIdx: number) => {
+    const clamped = Math.max(0, Math.min(calendarDays.length - 1, nextIdx));
+    setSelectedDayIdx(clamped);
+    window.requestAnimationFrame(() => {
+      const target = cellRefs.current[clamped];
+      if (target) {
+        target.focus();
+        target.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      }
+    });
+  };
+
+  const handleHeatmapKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
     if (calendarDays.length === 0) return;
     let delta = 0;
     if (event.key === 'ArrowRight') delta = 7;
@@ -140,18 +153,16 @@ export function CodeActivitySection({
     else if (event.key === 'ArrowUp') delta = -1;
     else if (event.key === 'Home') {
       event.preventDefault();
-      setSelectedDayIdx(0);
+      moveSelectedDay(0);
       return;
     } else if (event.key === 'End') {
       event.preventDefault();
-      setSelectedDayIdx(calendarDays.length - 1);
+      moveSelectedDay(calendarDays.length - 1);
       return;
     }
     if (delta !== 0) {
       event.preventDefault();
-      setSelectedDayIdx((prev) =>
-        Math.max(0, Math.min(calendarDays.length - 1, prev + delta))
-      );
+      moveSelectedDay(selectedDayIdx + delta);
     }
   };
 
@@ -250,6 +261,7 @@ export function CodeActivitySection({
                   <span className="v2-heatmap-title">
                     Contribution Calendar ({ghData.calendar.dateRange.start ?? '—'} → {ghData.calendar.dateRange.end ?? '—'})
                   </span>
+                  <span className="v2-heatmap-scroll-hint">Swipe calendar · Arrow keys inspect</span>
                   <div className="v2-heatmap-legend" aria-label="Activity intensity scale">
                     <span>Less</span>
                     {[0, 1, 2, 3, 4].map((lvl) => (
@@ -259,38 +271,46 @@ export function CodeActivitySection({
                   </div>
                 </div>
 
-                {/* Single focusable container with arrow-key inspection (avoids 366 separate tab stops) */}
+                {/* Single roving-tabindex group (avoids 366 tab stops while giving direct keyboard focus per day) */}
                 <div
-                  tabIndex={0}
-                  role="region"
-                  aria-label="Interactive GitHub contribution heatmap. Use Left, Right, Up, or Down arrows to inspect daily counts."
+                  role="group"
+                  aria-label="Interactive GitHub contribution heatmap. Arrow keys inspect daily counts."
                   className="v2-heatmap-grid"
                   data-testid="github-heatmap-grid"
-                  onKeyDown={handleHeatmapKeyDown}
                 >
-                  {weeks.map((week) => (
-                    <div key={week.weekIndex} className="v2-heatmap-col">
-                      {week.cells.map((cell, dayIdx) => {
-                        if (!cell) {
-                          return <span key={`pad-${week.weekIndex}-${dayIdx}`} className="v2-heatmap-cell is-empty" aria-hidden="true" />;
-                        }
-                        const isSelected = selectedDay?.date === cell.date;
-                        return (
-                          <button
-                            key={cell.date}
-                            type="button"
-                            tabIndex={-1}
-                            title={formatContributionDayDescription(cell)}
-                            className={`v2-heatmap-cell is-lvl-${cell.level} ${isSelected ? 'is-selected' : ''}`}
-                            onClick={() => {
-                              const idx = calendarDays.findIndex((d) => d.date === cell.date);
-                              if (idx >= 0) setSelectedDayIdx(idx);
-                            }}
-                          />
-                        );
-                      })}
-                    </div>
-                  ))}
+                  {(() => {
+                    let runningIdx = -1;
+                    return weeks.map((week) => (
+                      <div key={week.weekIndex} className="v2-heatmap-col">
+                        {week.cells.map((cell, dayIdx) => {
+                          if (!cell) {
+                            return <span key={`pad-${week.weekIndex}-${dayIdx}`} className="v2-heatmap-cell is-empty" aria-hidden="true" />;
+                          }
+                          runningIdx += 1;
+                          const cellIdx = runningIdx;
+                          const isSelected = selectedDay?.date === cell.date;
+                          return (
+                            <button
+                              key={cell.date}
+                              ref={(el) => {
+                                cellRefs.current[cellIdx] = el;
+                              }}
+                              type="button"
+                              tabIndex={isSelected ? 0 : -1}
+                              data-level={cell.level}
+                              aria-pressed={isSelected}
+                              aria-label={formatContributionDayDescription(cell)}
+                              title={formatContributionDayDescription(cell)}
+                              className={`v2-heatmap-cell is-lvl-${cell.level} ${isSelected ? 'is-selected' : ''}`}
+                              onKeyDown={handleHeatmapKeyDown}
+                              onFocus={() => setSelectedDayIdx(cellIdx)}
+                              onClick={() => setSelectedDayIdx(cellIdx)}
+                            />
+                          );
+                        })}
+                      </div>
+                    ));
+                  })()}
                 </div>
 
                 <div className="v2-heatmap-inspector" aria-live="polite" data-testid="github-heatmap-inspector">

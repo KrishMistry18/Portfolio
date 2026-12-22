@@ -96,12 +96,10 @@ export function Navbar({
     };
   }, [moreOpen]);
 
-  // Manage mobile modal drawer focus trap, Escape dismissal, and scroll lock
+  // Manage mobile modal drawer focus trap and Escape dismissal (body scroll lock coordinated in AppShell)
   useEffect(() => {
     if (!mobileOpen) return;
 
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
     drawerCloseBtnRef.current?.focus();
 
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -132,7 +130,6 @@ export function Navbar({
 
     document.addEventListener('keydown', handleKeyDown);
     return () => {
-      document.body.style.overflow = prevOverflow;
       document.removeEventListener('keydown', handleKeyDown);
     };
   }, [mobileOpen, onMobileOpenChange]);
@@ -220,8 +217,11 @@ export function Navbar({
                 onKeyDown={handleMoreTriggerKeyDown}
               >
                 <span>More</span>
-                <span aria-hidden="true" className="v2-caret">
-                  {moreOpen ? '▴' : '▾'}
+                <span
+                  aria-hidden="true"
+                  className={moreOpen ? 'v2-caret v2-exp-chevron is-expanded' : 'v2-caret v2-exp-chevron'}
+                >
+                  ▾
                 </span>
               </button>
 
@@ -313,59 +313,43 @@ export function Navbar({
             </div>
 
             <nav aria-label="Mobile section navigation">
-              <p className="v2-drawer-group-label">Primary</p>
-              <ul className="v2-mobile-nav-list">
-                {PRIMARY_NAV_ITEMS.map((item) => (
-                  <li key={item.id}>
-                    <a
-                      href={`#${item.id}`}
-                      aria-current={checkNavActive(item.id) ? 'location' : undefined}
-                      className={
-                        checkNavActive(item.id)
-                          ? 'v2-mobile-nav-link is-active'
-                          : 'v2-mobile-nav-link'
-                      }
-                      onClick={() => onMobileOpenChange(false)}
-                    >
-                      {item.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-
-              <p className="v2-drawer-group-label">More</p>
-              <ul className="v2-mobile-nav-list">
-                {MORE_NAV_ITEMS.map((item) => (
-                  <li key={item.id}>
-                    <a
-                      href={`#${item.id}`}
-                      aria-current={activeId === item.id ? 'location' : undefined}
-                      className={
-                        activeId === item.id
-                          ? 'v2-mobile-nav-link is-active'
-                          : 'v2-mobile-nav-link'
-                      }
-                      onClick={() => onMobileOpenChange(false)}
-                    >
-                      {item.label}
-                    </a>
-                  </li>
-                ))}
-                <li>
-                  <a
-                    href="#contact"
-                    aria-current={activeId === 'contact' ? 'location' : undefined}
-                    className={
-                      activeId === 'contact'
-                        ? 'v2-mobile-nav-link is-active'
-                        : 'v2-mobile-nav-link'
-                    }
-                    onClick={() => onMobileOpenChange(false)}
-                  >
-                    Contact
-                  </a>
-                </li>
-              </ul>
+              {(
+                [
+                  { label: 'Primary', items: PRIMARY_NAV_ITEMS, useFamily: true },
+                  {
+                    label: 'More',
+                    items: [...MORE_NAV_ITEMS, { id: 'contact', label: 'Contact' }],
+                    useFamily: false,
+                  },
+                ] as const
+              ).map((group) => (
+                <div key={group.label}>
+                  <p className="v2-drawer-group-label">{group.label}</p>
+                  <ul className="v2-mobile-nav-list">
+                    {group.items.map((item) => {
+                      const active = group.useFamily
+                        ? checkNavActive(item.id)
+                        : activeId === item.id;
+                      return (
+                        <li key={item.id}>
+                          <a
+                            href={`#${item.id}`}
+                            aria-current={active ? 'location' : undefined}
+                            className={
+                              active
+                                ? 'v2-mobile-nav-link is-active'
+                                : 'v2-mobile-nav-link'
+                            }
+                            onClick={() => onMobileOpenChange(false)}
+                          >
+                            {item.label}
+                          </a>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              ))}
             </nav>
           </div>
         </div>
