@@ -174,11 +174,13 @@ export function Navbar({
     return activeId === id;
   };
 
+  const sectionHref = (id: string) => (forceActiveId ? `/#${id}` : `#${id}`);
+
   return (
     <>
       <header className="v2-header">
         <div className="v2-container v2-nav-inner">
-        <a href="#home" className="v2-brand">
+        <a href={sectionHref('home')} className="v2-brand">
           <span className="v2-brand-mark" aria-hidden="true">
             &gt;_
           </span>
@@ -192,7 +194,7 @@ export function Navbar({
               return (
                 <li key={item.id}>
                   <a
-                    href={`#${item.id}`}
+                    href={sectionHref(item.id)}
                     aria-current={isActive ? 'location' : undefined}
                     className={isActive ? 'v2-nav-link is-active' : 'v2-nav-link'}
                   >
@@ -239,7 +241,7 @@ export function Navbar({
                         moreItemRefs.current[idx] = el;
                       }}
                       role="menuitem"
-                      href={`#${item.id}`}
+                      href={sectionHref(item.id)}
                       aria-current={activeId === item.id ? 'location' : undefined}
                       className={
                         activeId === item.id
@@ -260,7 +262,7 @@ export function Navbar({
 
         <div className="v2-nav-actions">
           <ThemeToggle theme={theme} onToggle={onToggleTheme} />
-          <a href="#contact" className="v2-btn v2-btn-primary v2-hire-cta">
+          <a href={sectionHref('contact')} className="v2-btn v2-btn-primary v2-hire-cta">
             Contact
           </a>
           <button
@@ -333,7 +335,7 @@ export function Navbar({
                       return (
                         <li key={item.id}>
                           <a
-                            href={`#${item.id}`}
+                            href={sectionHref(item.id)}
                             aria-current={active ? 'location' : undefined}
                             className={
                               active

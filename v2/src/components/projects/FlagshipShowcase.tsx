@@ -102,7 +102,7 @@ export function FlagshipShowcase({ projects }: FlagshipShowcaseProps) {
 
               <div className="v2-flagship-actions">
                 <a
-                  href={`#/work/${nightwatch.slug}`}
+                  href={`/work/${nightwatch.slug}`}
                   data-case-study-trigger={nightwatch.slug}
                   className="v2-btn v2-btn-primary"
                 >
@@ -187,7 +187,7 @@ export function FlagshipShowcase({ projects }: FlagshipShowcaseProps) {
 
               <div className="v2-flagship-actions" style={{ marginTop: 'auto' }}>
                 <a
-                  href={`#/work/${project.slug}`}
+                  href={`/work/${project.slug}`}
                   data-case-study-trigger={project.slug}
                   className="v2-btn v2-btn-primary"
                 >
@@ -248,7 +248,7 @@ export function FlagshipShowcase({ projects }: FlagshipShowcaseProps) {
 
           <div className="v2-flagship-strip-actions">
             <a
-              href={`#/work/${symphonix.slug}`}
+              href={`/work/${symphonix.slug}`}
               data-case-study-trigger={symphonix.slug}
               className="v2-btn v2-btn-primary"
             >

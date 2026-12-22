@@ -86,9 +86,17 @@ export function disposeObject3D(root: THREE.Object3D): void {
     }
   });
 
+  let disposedSummary = { geometries: geometries.size, materials: materials.size, textures: textures.size };
   for (const tex of textures) tex.dispose();
   for (const mat of materials) mat.dispose();
   for (const geo of geometries) geo.dispose();
+  if (typeof window !== 'undefined') {
+    const win = window as unknown as {
+      __v2LabDisposeEvents?: Array<{ geometries: number; materials: number; textures: number }>;
+    };
+    win.__v2LabDisposeEvents = win.__v2LabDisposeEvents ?? [];
+    win.__v2LabDisposeEvents.push(disposedSummary);
+  }
 }
 
 export interface ThreeSceneHostOptions {

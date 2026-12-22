@@ -1,5 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { AppShell } from '../components/layout/AppShell';
+import { ChunkErrorBoundary } from '../components/ui/ChunkErrorBoundary';
 import { profileData } from '../data/profile';
 import { AssistantLauncher } from '../features/assistant/AssistantLauncher';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
@@ -113,7 +114,11 @@ export function App() {
       }
     };
     window.addEventListener('hashchange', dismissOnRouteChange);
-    return () => window.removeEventListener('hashchange', dismissOnRouteChange);
+    window.addEventListener('popstate', dismissOnRouteChange);
+    return () => {
+      window.removeEventListener('hashchange', dismissOnRouteChange);
+      window.removeEventListener('popstate', dismissOnRouteChange);
+    };
   }, [isMobileSheet]);
 
   const openCredentialViewer = useCallback(
@@ -177,23 +182,27 @@ export function App() {
   );
 
   const modalOverlay = viewerState ? (
-    <Suspense fallback={modalFallback('redacted certificate preview')}>
-      <LazyViewerWithData
-        activeId={viewerState.credentialId}
-        collectionIds={viewerState.collectionIds}
-        onSelectId={(id) =>
-          setViewerState((prev) => (prev ? { ...prev, credentialId: id } : null))
-        }
-        onClose={closeCredentialViewer}
-      />
-    </Suspense>
+    <ChunkErrorBoundary label="redacted certificate preview">
+      <Suspense fallback={modalFallback('redacted certificate preview')}>
+        <LazyViewerWithData
+          activeId={viewerState.credentialId}
+          collectionIds={viewerState.collectionIds}
+          onSelectId={(id) =>
+            setViewerState((prev) => (prev ? { ...prev, credentialId: id } : null))
+          }
+          onClose={closeCredentialViewer}
+        />
+      </Suspense>
+    </ChunkErrorBoundary>
   ) : resumeOpen ? (
-    <Suspense fallback={modalFallback('résumé preview')}>
-      <LazyResumePreviewModal
-        resume={profileData.resume}
-        onClose={closeResumeModal}
-      />
-    </Suspense>
+    <ChunkErrorBoundary label="résumé preview">
+      <Suspense fallback={modalFallback('résumé preview')}>
+        <LazyResumePreviewModal
+          resume={profileData.resume}
+          onClose={closeResumeModal}
+        />
+      </Suspense>
+    </ChunkErrorBoundary>
   ) : null;
 
   return (
@@ -221,20 +230,22 @@ export function App() {
       modalOverlay={modalOverlay}
     >
       {activeProject ? (
-        <Suspense
-          fallback={
-            <section className="v2-section">
-              <div className="v2-container">
-                <p className="v2-muted">Loading case study…</p>
-              </div>
-            </section>
-          }
-        >
-          <CaseStudyView
-            project={activeProject}
-            onBackToWork={closeCaseStudy}
-          />
-        </Suspense>
+        <ChunkErrorBoundary label="project case study">
+          <Suspense
+            fallback={
+              <section className="v2-section">
+                <div className="v2-container">
+                  <p className="v2-muted">Loading case study…</p>
+                </div>
+              </section>
+            }
+          >
+            <CaseStudyView
+              project={activeProject}
+              onBackToWork={closeCaseStudy}
+            />
+          </Suspense>
+        </ChunkErrorBoundary>
       ) : (
         <>
           <HeroSection onOpenResume={openResumeModal} />

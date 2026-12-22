@@ -3,9 +3,10 @@ import type { ContactInfo, ProfileIdentity } from '../../types/profile';
 interface FooterProps {
   profile: ProfileIdentity;
   contact: ContactInfo;
+  homeHref?: string;
 }
 
-export function Footer({ profile, contact }: FooterProps) {
+export function Footer({ profile, contact, homeHref = '#home' }: FooterProps) {
   return (
     <footer className="v2-footer">
       <div className="v2-container v2-footer-inner">
@@ -16,7 +17,7 @@ export function Footer({ profile, contact }: FooterProps) {
           </p>
         </div>
         <nav className="v2-footer-links" aria-label="Footer navigation">
-          <a href="#home">Back to top ↑</a>
+          <a href={homeHref}>Back to top ↑</a>
           <a href={`mailto:${contact.email}`}>Email</a>
           <a href={contact.github} target="_blank" rel="noopener noreferrer">
             GitHub

@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useRef } from 'react';
+import { ChunkErrorBoundary } from '../../components/ui/ChunkErrorBoundary';
 import type { AssistantKnowledgeDataset } from './server/knowledgeBuilder.mjs';
 
 const LazyAssistantPanelWithData = lazy(async () => {
@@ -48,23 +49,25 @@ export function AssistantLauncher({
   return (
     <>
       {hasActivated ? (
-        <Suspense
-          fallback={
-            open ? (
-              <div className="v2-assistant-shell is-desktop-drawer" role="status">
-                <div className="v2-assistant-panel v2-assistant-loading-panel">
-                  Loading Ask Krish AI…
+        <ChunkErrorBoundary label="Ask Krish AI assistant">
+          <Suspense
+            fallback={
+              open ? (
+                <div className="v2-assistant-shell is-desktop-drawer" role="status">
+                  <div className="v2-assistant-panel v2-assistant-loading-panel">
+                    Loading Ask Krish AI…
+                  </div>
                 </div>
-              </div>
-            ) : null
-          }
-        >
-          <LazyAssistantPanelWithData
-            open={open}
-            isMobileSheet={isMobileSheet}
-            onClose={onClose}
-          />
-        </Suspense>
+              ) : null
+            }
+          >
+            <LazyAssistantPanelWithData
+              open={open}
+              isMobileSheet={isMobileSheet}
+              onClose={onClose}
+            />
+          </Suspense>
+        </ChunkErrorBoundary>
       ) : null}
 
       {!hiddenBehindModal ? (

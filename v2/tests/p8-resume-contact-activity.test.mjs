@@ -31,6 +31,7 @@ async function loadTsModule(entryRel) {
     platform: 'node',
     format: 'cjs',
     jsx: 'automatic',
+    loader: { '.css': 'empty' },
     external: ['react', 'react-dom', 'react-dom/server'],
   });
   const mod = { exports: {} };

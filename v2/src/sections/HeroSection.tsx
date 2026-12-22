@@ -47,6 +47,8 @@ export function HeroSection({ onOpenResume }: HeroSectionProps) {
               <SmartImage
                 src={profile.avatarPath}
                 optimizedSrc={profile.avatarOptimizedPath}
+                srcSet="/assets/profile/My_profile_picture-280w.webp 280w, /assets/profile/My_profile_picture-440w.webp 440w, /assets/profile/My_profile_picture-640w.webp 640w, /assets/profile/My_profile_picture.webp 896w"
+                sizes="(max-width: 539px) 160px, (max-width: 899px) 250px, 390px"
                 alt={`Portrait photograph of ${profile.name}, ${profile.title}`}
                 width={896}
                 height={1196}

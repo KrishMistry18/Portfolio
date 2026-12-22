@@ -1,3 +1,4 @@
+import '../shared/labActive.css';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Badge } from '../../../components/ui/Badge';
 import { Card } from '../../../components/ui/Card';

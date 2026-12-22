@@ -4,6 +4,8 @@ import { resolvePublicAsset } from '../../utils/format';
 interface SmartImageProps {
   src: string;
   optimizedSrc?: string;
+  srcSet?: string;
+  sizes?: string;
   alt: string;
   className?: string;
   width?: number;
@@ -15,6 +17,8 @@ interface SmartImageProps {
 export function SmartImage({
   src,
   optimizedSrc,
+  srcSet,
+  sizes,
   alt,
   className = '',
   width,
@@ -32,10 +36,12 @@ export function SmartImage({
     );
   }
 
+  const webpSource = srcSet || (optimizedSrc ? resolvePublicAsset(optimizedSrc) : undefined);
+
   return (
     <picture>
-      {optimizedSrc ? (
-        <source srcSet={resolvePublicAsset(optimizedSrc)} type="image/webp" />
+      {webpSource ? (
+        <source srcSet={webpSource} sizes={sizes} type="image/webp" />
       ) : null}
       <img
         src={resolvePublicAsset(src)}

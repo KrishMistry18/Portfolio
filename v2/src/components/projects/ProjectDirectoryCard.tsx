@@ -94,7 +94,7 @@ export function ProjectDirectoryCard({
 
       <div className="v2-dir-actions">
         <a
-          href={`#/work/${project.slug}`}
+          href={`/work/${project.slug}`}
           data-case-study-trigger={project.slug}
           className="v2-btn v2-btn-primary"
         >

@@ -1,3 +1,4 @@
+import './AssistantPanel.css';
 import { useEffect, useId, useRef, useState } from 'react';
 import { SUGGESTED_RECRUITER_PROMPTS } from './prompts';
 import { renderSafeAssistantMarkdown } from './responseRenderer';

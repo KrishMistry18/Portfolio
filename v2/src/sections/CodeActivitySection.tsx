@@ -1,3 +1,4 @@
+import './CodeActivitySection.css';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Badge } from '../components/ui/Badge';
 import { Card } from '../components/ui/Card';

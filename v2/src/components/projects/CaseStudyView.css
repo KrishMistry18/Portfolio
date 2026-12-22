@@ -1,0 +1,110 @@
+.v2-case-study {
+  padding-block: clamp(2.25rem, 5vw, 4rem);
+}
+
+.v2-case-nav-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.75rem;
+}
+
+.v2-case-header {
+  margin-bottom: 1.75rem;
+}
+
+.v2-case-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.8vw, 2.8rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin: 0 0 0.65rem;
+}
+
+.v2-case-subtitle {
+  color: var(--muted);
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  max-width: 68ch;
+  margin: 0;
+}
+
+.v2-case-notice {
+  margin: 1rem 0 0;
+  padding: 0.7rem 0.95rem;
+  border-radius: 0.65rem;
+  border: 1px solid var(--border-strong);
+  background: var(--elevated);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text);
+  max-width: 72ch;
+}
+
+.v2-case-hero-media {
+  width: 100%;
+  max-width: 960px;
+  aspect-ratio: 16 / 9;
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--elevated);
+  margin-bottom: 2rem;
+}
+
+.v2-case-block {
+  margin-top: 1.5rem;
+}
+
+.v2-case-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 1rem;
+  margin: 0;
+}
+
+.v2-case-two-col {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 820px) {
+  .v2-case-two-col {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.v2-case-pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.25rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 639px) {
+  .v2-case-study {
+    padding-block: 1.5rem 2.75rem;
+  }
+  .v2-case-nav-top {
+    margin-bottom: 1rem;
+  }
+  .v2-case-header {
+    margin-bottom: 1.15rem;
+  }
+  .v2-case-title {
+    font-size: clamp(1.36rem, 5.2vw, 1.72rem);
+    line-height: 1.22;
+    overflow-wrap: break-word;
+    hyphens: none;
+  }
+  .v2-case-notice {
+    margin-top: 0.6rem;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.76rem;
+  }
+}

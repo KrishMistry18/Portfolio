@@ -32,7 +32,7 @@ function EvidenceLinks({
       {ev.projects.map((proj) => (
         <a
           key={proj.slug}
-          href={`#/work/${proj.slug}`}
+          href={`/work/${proj.slug}`}
           className={`v2-evidence-link ${proj.status === 'in-development' ? 'is-indev' : ''}`}
         >
           {proj.name}

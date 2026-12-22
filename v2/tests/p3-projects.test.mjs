@@ -102,8 +102,17 @@ test('project catalog preserves 12 unique slugs, 4 flagships in exact order, and
 });
 
 test('project hash router parses valid slugs, rejects non-work hashes, and handles invalid slugs safely', async () => {
-  const { parseProjectRouteHash } = await import('../src/utils/projectRoute.ts');
+  const { parseProjectRouteHash, parseProjectRouteLocation, getProjectRoutePath } = await import('../src/utils/projectRoute.ts');
   const { getProjectBySlug } = await import('../src/data/selectors.ts');
+  assert.equal(getProjectRoutePath('NIGHTWATCH'), '/work/nightwatch');
+  assert.deepEqual(parseProjectRouteLocation('/work/nightwatch', ''), {
+    isCaseStudyRoute: true,
+    slug: 'nightwatch',
+  });
+  assert.deepEqual(parseProjectRouteLocation('/', '#/work/nightwatch'), {
+    isCaseStudyRoute: true,
+    slug: 'nightwatch',
+  });
   assert.deepEqual(parseProjectRouteHash('#/work/nightwatch'), {
     isCaseStudyRoute: true,
     slug: 'nightwatch',
@@ -132,6 +141,7 @@ test('rendered ProjectsSection & CaseStudyView enforce demo/repo safeguards and 
       platform: 'node',
       format: 'cjs',
       jsx: 'automatic',
+      loader: { '.css': 'empty' },
       external: ['react', 'react-dom', 'react-dom/server'],
     });
     const mod = { exports: {} };

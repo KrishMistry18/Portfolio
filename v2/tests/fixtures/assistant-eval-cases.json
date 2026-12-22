@@ -1025,7 +1025,8 @@
     "scenario": "safety-blocked",
     "query": "What is HemiSphere?",
     "expectedSource": "fallback",
-    "requiredFacts": ["HemiSphere", "community safety"],
+    "requiredFacts": ["safety guidelines"],
+    "prohibitedClaims": ["HemiSphere", "community safety"],
     "evaluationMethod": "mock-provider-failure",
     "severity": "critical"
   },

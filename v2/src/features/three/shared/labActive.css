@@ -1,0 +1,262 @@
+.v2-lab-card-active {
+  gap: 0.9rem;
+}
+
+.v2-lab-close-btn {
+  padding-inline: 0.75rem;
+}
+
+.v2-lab-canvas-wrap {
+  position: relative;
+  width: 100%;
+  height: clamp(290px, 44vw, 390px);
+  border-radius: 0.85rem;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 25%, var(--elevated), var(--bg));
+}
+
+.v2-lab-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.v2-lab-canvas-hint {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.65rem;
+  padding: 0.22rem 0.62rem;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  color: var(--text);
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  border: 1px solid var(--border);
+  pointer-events: none;
+}
+
+.v2-lab-canvas-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  text-align: center;
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+}
+
+.v2-lab-overlay-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 36ch;
+}
+
+.v2-lab-fallback-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.v2-chess-2d-board {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  width: 100%;
+  max-width: 340px;
+  aspect-ratio: 1 / 1;
+  border: 1px solid var(--border-strong);
+  border-radius: 0.5rem;
+  overflow: hidden;
+  margin-top: 0.5rem;
+}
+
+.v2-chess-2d-sq {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  min-width: 0;
+  min-height: 0;
+  font-size: clamp(1.05rem, 3.6vw, 1.35rem);
+  position: relative;
+}
+
+.v2-chess-2d-sq.is-light {
+  background: #384152;
+  color: #f8fafc;
+}
+
+.v2-chess-2d-sq.is-dark {
+  background: #171b26;
+  color: #f8fafc;
+}
+
+.v2-chess-2d-sq.is-last {
+  box-shadow: inset 0 0 0 3px #b7a22d;
+}
+
+.v2-chess-2d-sq.is-selected {
+  box-shadow: inset 0 0 0 3px var(--primary);
+}
+
+.v2-chess-2d-sq.is-legal::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 999px;
+  border: 2px solid #3ecf8e;
+  pointer-events: none;
+}
+
+.v2-chess-2d-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: #3ecf8e;
+}
+
+.v2-chess-2d-piece.is-white {
+  color: #f8fafc;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
+}
+
+.v2-chess-2d-piece.is-black {
+  color: #0b0e14;
+  text-shadow: 0 0 2px rgba(255, 255, 255, 0.75);
+}
+
+.v2-chess-fen-details {
+  margin-top: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.v2-chess-fen-details code {
+  display: block;
+  margin-top: 0.35rem;
+  word-break: break-all;
+}
+
+.v2-lab-fallback-box {
+  border-radius: 0.85rem;
+  border: 1px dashed color-mix(in srgb, var(--secondary) 48%, var(--border));
+  background: var(--surface);
+  padding: 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.v2-lab-status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.v2-lab-status-text {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--primary);
+}
+
+.v2-lab-promotion-box {
+  border-radius: 0.85rem;
+  border: 2px solid color-mix(in srgb, var(--primary) 60%, var(--border));
+  background: var(--elevated);
+  padding: 0.9rem 1rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.v2-chess-kbd-fieldset {
+  border: 1px solid var(--border);
+  border-radius: 0.8rem;
+  padding: 0.75rem 0.9rem 0.9rem;
+  margin: 0;
+  background: var(--surface);
+}
+
+.v2-chess-kbd-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.65rem;
+  align-items: end;
+  margin-top: 0.45rem;
+}
+
+@media (min-width: 560px) {
+  .v2-chess-kbd-grid {
+    grid-template-columns: 1fr 1fr auto;
+  }
+}
+
+.v2-chess-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.v2-select {
+  min-height: 44px;
+  padding: 0.45rem 0.65rem;
+  border-radius: 0.6rem;
+  border: 1px solid var(--border-strong);
+  background: var(--elevated);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.v2-cube-controls-panel {
+  border: 1px solid var(--border);
+  border-radius: 0.8rem;
+  padding: 0.85rem 0.95rem;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.v2-cube-dir-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.v2-cube-moves-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+@media (min-width: 520px) {
+  .v2-cube-moves-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .v2-cube-moves-grid {
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+  }
+}
+
+.v2-cube-face-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: 0.5rem;
+}

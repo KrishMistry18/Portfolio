@@ -27,6 +27,7 @@ async function renderAppToHtml() {
     platform: 'node',
     format: 'cjs',
     jsx: 'automatic',
+    loader: { '.css': 'empty' },
     external: ['react', 'react-dom', 'react-dom/server'],
   });
   const code = result.outputFiles[0].text;

@@ -41,7 +41,8 @@ export function evaluateCorsOrigin(headers = {}, env = {}) {
 
   const normalizedOrigin = parsedOrigin.origin;
   const host = (headers.host ?? headers.Host ?? '').trim();
-  const sameOriginHttp = host ? `http://${host}` : '';
+  const isLocalHostHeader = /^(localhost|127\.0\.0\.1)(:\d+)?$/i.test(host);
+  const sameOriginHttp = isLocalHostHeader ? `http://${host}` : '';
   const sameOriginHttps = host ? `https://${host}` : '';
 
   const extraAllowed = String(env.ALLOWED_ORIGINS ?? '')
@@ -50,7 +51,16 @@ export function evaluateCorsOrigin(headers = {}, env = {}) {
     .filter(Boolean);
 
   const isLocalVite = /^http:\/\/(localhost|127\.0\.0\.1):(4173|5173)$/.test(normalizedOrigin);
-  // Scope Vercel preview origin strictly to Krish's known production/team preview naming rather than any *.vercel.app subdomain
+  // Support exact deployment origins supplied by Vercel runtime metadata and configured production hosts.
+  // The project-scoped pattern remains documented as a constrained fallback for temporary preview aliases
+  // when requests arrive via branch aliases rather than VERCEL_URL/VERCEL_BRANCH_URL directly.
+  const deploymentMetaHosts = [
+    env.VERCEL_URL,
+    env.VERCEL_BRANCH_URL,
+    env.VERCEL_PROJECT_PRODUCTION_URL,
+  ]
+    .map((h) => String(h ?? '').trim().toLowerCase())
+    .filter(Boolean);
   const hostname = parsedOrigin.hostname.toLowerCase();
   const isVercelDeployment =
     parsedOrigin.protocol === 'https:' &&
@@ -59,7 +69,8 @@ export function evaluateCorsOrigin(headers = {}, env = {}) {
     !parsedOrigin.password &&
     (hostname === 'portfolio-eta-pied-17.vercel.app' ||
       hostname === 'portfolio-krishmistry18.vercel.app' ||
-      /^portfolio-(?:[a-z0-9-]+-)*(?:krishmistry18s?|mistrykrish2005-1876s)-projects\.vercel\.app$/.test(
+      deploymentMetaHosts.includes(hostname) ||
+      /^portfolio-(?:[a-z0-9-]+-)*(?:krishmistry18s?|mistrykrish2005-1876s?)-projects\.vercel\.app$/.test(
         hostname
       ));
 

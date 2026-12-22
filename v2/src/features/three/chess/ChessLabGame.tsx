@@ -1,3 +1,4 @@
+import '../shared/labActive.css';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Color, PieceSymbol, Square } from 'chess.js';
 import { Badge } from '../../../components/ui/Badge';

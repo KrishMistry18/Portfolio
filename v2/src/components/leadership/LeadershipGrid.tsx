@@ -1,4 +1,6 @@
+import './LeadershipGrid.css';
 import { useId, useState } from 'react';
+import defaultLeadership from '../../data/public-leadership.generated.json' with { type: 'json' };
 import { getSortedLeadership, profileData } from '../../data/profile';
 import type { LeadershipEntry } from '../../types/profile';
 import { formatDateRange } from '../../utils/format';
@@ -7,6 +9,7 @@ import { Card } from '../ui/Card';
 import { SmartImage } from '../ui/SmartImage';
 
 interface LeadershipGridProps {
+  leadership?: readonly LeadershipEntry[];
   onOpenCredential: (credentialId: string, triggerEl: HTMLElement) => void;
 }
 
@@ -18,8 +21,13 @@ const CREDENTIAL_BUTTON_LABELS: Record<string, string> = {
   'colloquium-2025-volunteering': 'View Colloquium Volunteering Cert',
 };
 
-export function LeadershipGrid({ onOpenCredential }: LeadershipGridProps) {
-  const roles = getSortedLeadership(profileData);
+export function LeadershipGrid({ leadership, onOpenCredential }: LeadershipGridProps) {
+  const effectiveLeadership =
+    leadership ?? (defaultLeadership as unknown as LeadershipEntry[]);
+  const roles = getSortedLeadership({
+    ...profileData,
+    leadership: [...effectiveLeadership],
+  });
   const cipherMonks = roles.find(
     (r) => r.id === 'cipher-monks-lead' || r.organization === 'Cipher Monks'
   );

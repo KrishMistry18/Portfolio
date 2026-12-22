@@ -73,7 +73,7 @@ export function AppShell({
   }, [mobileOpen, modalOpen]);
 
   return (
-    <div className="v2-app" data-theme={theme}>
+    <div className="v2-app" data-theme={theme} suppressHydrationWarning>
       <div ref={headerWrapRef}>
         <SkipLink />
         <Navbar
@@ -89,7 +89,11 @@ export function AppShell({
         {children}
       </main>
       <div ref={footerWrapperRef}>
-        <Footer profile={profile} contact={contact} />
+        <Footer
+          profile={profile}
+          contact={contact}
+          homeHref={forceActiveId ? '/#home' : '#home'}
+        />
       </div>
       {floatingOverlay}
       {modalOverlay}

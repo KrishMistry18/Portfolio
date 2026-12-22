@@ -1,3 +1,4 @@
+import './CertificateViewerModal.css';
 import { useEffect, useId, useRef, useState } from 'react';
 import type { CredentialEntry } from '../../types/profile';
 import { resolvePublicAsset } from '../../utils/format';

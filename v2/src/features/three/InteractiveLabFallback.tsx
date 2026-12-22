@@ -1,3 +1,4 @@
+import './shared/labActive.css';
 import {
   Component,
   lazy,

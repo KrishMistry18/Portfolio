@@ -18,26 +18,17 @@ export function useReveal<T extends HTMLElement>() {
       return;
     }
 
-    if (node.getBoundingClientRect().top <= innerHeight + 80) {
-      setRevealed(true);
-      return;
-    }
-
-    const done = () => {
-      setRevealed(true);
-      clearTimeout(t);
-      observer.disconnect();
-    };
-    const t = setTimeout(done, 220);
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries.some((e) => e.isIntersecting)) done();
+        if (entries.some((e) => e.isIntersecting)) {
+          setRevealed(true);
+          observer.disconnect();
+        }
       },
-      { threshold: 0.02, rootMargin: '80px 0px' }
+      { threshold: 0.01, rootMargin: '120px 0px' }
     );
     observer.observe(node);
     return () => {
-      clearTimeout(t);
       observer.disconnect();
     };
   }, [reducedMotion]);

@@ -195,21 +195,31 @@ export function getHeroStats(data: ProfileData) {
   };
 }
 
+export const CANONICAL_ORIGIN = 'https://portfolio-eta-pied-17.vercel.app';
+
 export function buildSeoMetadata(
   data: ProfileData,
   activeProject?: ProjectEntry
 ) {
+  const defaultImage = `${CANONICAL_ORIGIN}/assets/profile/My_profile_picture-640w.webp`;
   if (activeProject) {
     const label = activeProject.fullTitle ?? activeProject.name;
+    const imageRel = activeProject.optimizedImagePath ?? activeProject.imagePath;
     return {
       title: `${activeProject.name} Case Study — ${data.profile.name}`,
       description: `${label}: ${activeProject.description} (${activeProject.technologies.slice(0, 5).join(', ')}).`,
+      canonicalUrl: `${CANONICAL_ORIGIN}/work/${activeProject.slug}`,
+      ogType: 'article' as const,
+      ogImage: imageRel ? `${CANONICAL_ORIGIN}/${imageRel.replace(/^\/+/, '')}` : defaultImage,
     };
   }
   const stats = getHeroStats(data);
   return {
     title: `${data.profile.name} — ${data.profile.title}`,
     description: `${data.profile.title} · ${data.profile.location}. ${stats.completedProjects} completed projects (+${stats.inDevelopmentProjects} in development), ${stats.completedInternships} completed internships (+${stats.completedTrainings} training), ${stats.cgpaLabel} CGPA (${stats.graduationYear}).`,
+    canonicalUrl: `${CANONICAL_ORIGIN}/`,
+    ogType: 'profile' as const,
+    ogImage: defaultImage,
   };
 }
 

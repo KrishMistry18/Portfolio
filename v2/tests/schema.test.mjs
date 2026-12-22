@@ -1,8 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { validateProfile, ProfileValidationError } from '../src/schemas/profileSchema.ts';
 import { validateFullProfile } from '../src/schemas/credentialSchema.ts';
+import { generateValidatedPublicArtifacts, verifyGeneratedPublicArtifacts } from '../scripts/generate-public-data.mjs';
 import { getHeroStats, getProjectByName } from '../src/data/selectors.ts';
 import {
   buildAssistantSystemContext,
@@ -78,4 +81,24 @@ test('AI assistant adapter derives context and fallback strictly from canonical 
 
   const privateReply = generateCanonicalFallbackReply('What is his phone number?', validated);
   assert.equal(privateReply, "I don't have that information in Krish's public profile.");
+});
+
+test('fail-closed build generator rejects malformed canonical data and validates generated artifacts', () => {
+  const v2Root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+  const verified = verifyGeneratedPublicArtifacts(v2Root);
+  assert.equal(verified.pubProfile.projects.length, 12);
+  assert.equal(verified.pubCreds.length, 35);
+  const fullArtifacts = generateValidatedPublicArtifacts(rawProfile);
+  assert.equal(Object.keys(fullArtifacts.publicCaseStudies).length, verified.pubProfile.projects.filter((p) => p.caseStudy).length);
+  assert.equal(fullArtifacts.publicLeadership.length, verified.pubProfile.leadership.length);
+  assert.equal(fullArtifacts.publicProfileShell.leadership.length, 0);
+  assert.equal(fullArtifacts.publicProfileShell.projects.length, 12);
+
+  const missingField = structuredClone(rawProfile);
+  delete missingField.profile.name;
+  assert.throws(() => generateValidatedPublicArtifacts(missingField), ProfileValidationError);
+
+  const badCred = structuredClone(rawProfile);
+  badCred.credentials[0].previewImagePath = '../secret.pdf';
+  assert.throws(() => generateValidatedPublicArtifacts(badCred), /Credential schema validation failed/);
 });

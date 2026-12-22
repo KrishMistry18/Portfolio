@@ -1,5 +1,4 @@
-import rawPublicProfile from './public-profile.generated.json' with { type: 'json' };
-import { validateProfile } from '../schemas/profileSchema';
+import rawPublicProfile from './public-profile.shell.generated.json' with { type: 'json' };
 import type {
   ProfileData,
   ProjectCategory,
@@ -9,7 +8,8 @@ import type {
 } from '../types/profile';
 import * as selectors from './selectors';
 
-export const profileData: ProfileData = validateProfile(rawPublicProfile);
+// Generated JSON is strictly validated fail-closed during npm run generate:data & build
+export const profileData: ProfileData = rawPublicProfile as unknown as ProfileData;
 
 export { PROJECT_CATEGORY_OPTIONS } from './selectors';
 export { normalizeSkillToken, skillMatchesToken } from './selectors';

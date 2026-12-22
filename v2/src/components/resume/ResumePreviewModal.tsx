@@ -1,3 +1,4 @@
+import './ResumePreviewModal.css';
 import { useEffect, useId, useRef, useState } from 'react';
 import { profileData } from '../../data/profile';
 import { getSortedExperience, getHeroStats } from '../../data/selectors';

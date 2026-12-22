@@ -1,27 +1,110 @@
 import { useCallback, useEffect, useState } from 'react';
 import { getProjectBySlug } from '../data/profile';
 import type { ProjectEntry } from '../types/profile';
-import { parseProjectRouteHash, type ParsedProjectRoute } from '../utils/projectRoute';
+import {
+  getProjectRoutePath,
+  parseProjectRouteHash,
+  parseProjectRouteLocation,
+  type ParsedProjectRoute,
+} from '../utils/projectRoute';
 
-export { parseProjectRouteHash, type ParsedProjectRoute };
+export {
+  getProjectRoutePath,
+  parseProjectRouteHash,
+  parseProjectRouteLocation,
+  type ParsedProjectRoute,
+};
+
+const HOME_SCROLL_ANCHOR_DELAY_MS = 30;
 
 export function useProjectRouter() {
   const [route, setRoute] = useState<ParsedProjectRoute>(() => {
     if (typeof window === 'undefined') {
       return { isCaseStudyRoute: false, slug: null };
     }
-    return parseProjectRouteHash(window.location.hash);
+    return parseProjectRouteLocation(window.location.pathname, window.location.hash);
   });
 
   useEffect(() => {
     const syncRoute = () => {
-      setRoute(parseProjectRouteHash(window.location.hash));
+      const parsed = parseProjectRouteLocation(
+        window.location.pathname,
+        window.location.hash
+      );
+      setRoute(parsed);
+
+      // Normalize valid legacy #/work/<slug> bookmarks to canonical clean /work/<slug> path
+      if (
+        parsed.isCaseStudyRoute &&
+        parsed.slug &&
+        window.location.hash.startsWith('#/work/') &&
+        getProjectBySlug(parsed.slug)
+      ) {
+        const cleanPath = getProjectRoutePath(parsed.slug);
+        if (window.location.pathname !== cleanPath) {
+          window.history.replaceState(null, '', cleanPath);
+        }
+      }
     };
+
+    const onDocumentClick = (event: MouseEvent) => {
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      ) {
+        return;
+      }
+      const target = event.target as HTMLElement | null;
+      const anchor = target?.closest('a[href]') as HTMLAnchorElement | null;
+      if (!anchor || anchor.target === '_blank' || anchor.hasAttribute('download')) {
+        return;
+      }
+      const rawHref = anchor.getAttribute('href') ?? '';
+      if (rawHref.startsWith('/work/') || rawHref.startsWith('#/work/')) {
+        const parsed = parseProjectRouteLocation(
+          rawHref.startsWith('/work/') ? rawHref : '/',
+          rawHref.startsWith('#') ? rawHref : ''
+        );
+        if (parsed.isCaseStudyRoute && parsed.slug) {
+          event.preventDefault();
+          const cleanPath = getProjectRoutePath(parsed.slug);
+          if (window.location.pathname !== cleanPath || window.location.hash) {
+            window.history.pushState(null, '', cleanPath);
+          }
+          setRoute({ isCaseStudyRoute: true, slug: parsed.slug });
+          window.dispatchEvent(new PopStateEvent('popstate'));
+        }
+        return;
+      }
+
+      if (rawHref.startsWith('/#') || rawHref === '/') {
+        event.preventDefault();
+        const sectionId = rawHref.startsWith('/#') ? rawHref.slice(2) : '';
+        window.history.pushState(null, '', rawHref);
+        setRoute({ isCaseStudyRoute: false, slug: null });
+        window.dispatchEvent(new PopStateEvent('popstate'));
+        if (sectionId) {
+          window.setTimeout(() => {
+            document.getElementById(sectionId)?.scrollIntoView({ behavior: 'auto' });
+          }, HOME_SCROLL_ANCHOR_DELAY_MS);
+        } else {
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+      }
+    };
+
+    syncRoute();
     window.addEventListener('hashchange', syncRoute);
     window.addEventListener('popstate', syncRoute);
+    document.addEventListener('click', onDocumentClick);
     return () => {
       window.removeEventListener('hashchange', syncRoute);
       window.removeEventListener('popstate', syncRoute);
+      document.removeEventListener('click', onDocumentClick);
     };
   }, []);
 
@@ -36,12 +119,17 @@ export function useProjectRouter() {
 
   const openCaseStudy = useCallback((slug: string) => {
     if (typeof window === 'undefined') return;
-    window.location.hash = `#/work/${slug}`;
+    const cleanPath = getProjectRoutePath(slug);
+    window.history.pushState(null, '', cleanPath);
+    setRoute({ isCaseStudyRoute: true, slug: slug.toLowerCase() });
+    window.dispatchEvent(new PopStateEvent('popstate'));
   }, []);
 
   const closeCaseStudy = useCallback((returnToSlug?: string) => {
     if (typeof window === 'undefined') return;
-    window.location.hash = '#work';
+    window.history.pushState(null, '', '/#work');
+    setRoute({ isCaseStudyRoute: false, slug: null });
+    window.dispatchEvent(new PopStateEvent('popstate'));
 
     let attempts = 0;
     const maxAttempts = 15;

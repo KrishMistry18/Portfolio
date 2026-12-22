@@ -1,0 +1,258 @@
+.v2-activity-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.v2-activity-source-meta {
+  margin: 0.25rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.v2-activity-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.v2-activity-refresh-btn {
+  min-height: 44px;
+  padding-inline: 0.75rem;
+  font-size: 0.82rem;
+}
+
+.v2-activity-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin: 0;
+}
+
+.v2-activity-metric {
+  padding: 0.6rem 0.65rem;
+  border-radius: 0.6rem;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.v2-activity-metric dt {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.v2-activity-metric dd {
+  margin: 0.2rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.v2-heatmap-panel {
+  margin-top: 0.85rem;
+  padding: 0.75rem;
+  border-radius: 0.7rem;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.v2-heatmap-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.55rem;
+}
+
+.v2-heatmap-title,
+.v2-heatmap-legend {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.v2-heatmap-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.v2-heatmap-grid {
+  display: flex;
+  gap: 2px;
+  overflow-x: auto;
+  padding: 0.35rem;
+}
+
+.v2-heatmap-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.v2-heatmap-cell {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: none;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.v2-heatmap-cell.is-empty {
+  background: transparent;
+  cursor: default;
+}
+
+.v2-heatmap-cell.is-selected {
+  outline: 2px solid var(--text);
+  outline-offset: 1px;
+}
+
+.v2-heatmap-cell.is-lvl-0,
+.v2-heatmap-dot.is-lvl-0 {
+  background: var(--elevated);
+}
+.v2-heatmap-cell.is-lvl-1,
+.v2-heatmap-dot.is-lvl-1 {
+  background: rgba(79, 142, 247, 0.35);
+}
+.v2-heatmap-cell.is-lvl-2,
+.v2-heatmap-dot.is-lvl-2 {
+  background: rgba(79, 142, 247, 0.58);
+}
+.v2-heatmap-cell.is-lvl-3,
+.v2-heatmap-dot.is-lvl-3 {
+  background: rgba(79, 142, 247, 0.8);
+}
+.v2-heatmap-cell.is-lvl-4,
+.v2-heatmap-dot.is-lvl-4 {
+  background: var(--primary);
+}
+
+.v2-heatmap-scroll-hint {
+  display: none;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+@media (max-width: 767px) {
+  .v2-heatmap-scroll-hint {
+    display: inline-block;
+  }
+}
+
+.v2-heatmap-inspector {
+  margin-top: 0.45rem;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.v2-activity-subhead {
+  margin: 0.85rem 0 0.4rem;
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+}
+
+.v2-activity-repo-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.v2-activity-repo-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.42rem 0.6rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  font-size: 0.83rem;
+}
+
+.v2-activity-repo-item a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.v2-activity-repo-item a:hover {
+  text-decoration: underline;
+}
+
+.v2-activity-status-box,
+.v2-activity-error-box,
+.v2-activity-optin-box {
+  padding: 0.85rem;
+  border-radius: 0.7rem;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  font-size: 0.88rem;
+}
+
+.v2-activity-stale-note {
+  margin: 0 0 0.65rem;
+  font-size: 0.8rem;
+  color: var(--secondary);
+}
+
+.v2-activity-error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.65rem;
+}
+
+.v2-external-widget-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.v2-external-svg {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.55rem;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.v2-activity-footnote {
+  margin: 0.65rem 0 0;
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.v2-activity-card-foot {
+  margin-top: auto;
+  padding-top: 0.4rem;
+}
+
+@media (max-width: 879px) {
+  .v2-activity-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

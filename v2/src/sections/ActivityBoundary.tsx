@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react';
 import type { ThemeMode } from '../hooks/useTheme';
 import { Card } from '../components/ui/Card';
+import { ChunkErrorBoundary } from '../components/ui/ChunkErrorBoundary';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { useLazyMount } from '../hooks/useReveal';
 
@@ -31,27 +32,29 @@ export function ActivityBoundary({
       className="v2-section v2-activity-section"
     >
       {activated ? (
-        <Suspense
-          fallback={
-            <div className="v2-container">
-              <SectionHeader
-                headingId="activity-heading"
-                eyebrow="/ DEVELOPER ACTIVITY"
-                title="GitHub & LeetCode Activity"
-              />
-              <Card elevated>
-                <p className="v2-muted" role="status">
-                  Loading Developer Activity dashboard…
-                </p>
-              </Card>
-            </div>
-          }
-        >
-          <LazyCodeActivitySection
-            theme={theme}
-            githubProfileUrl={githubProfileUrl}
-          />
-        </Suspense>
+        <ChunkErrorBoundary label="Developer Activity dashboard">
+          <Suspense
+            fallback={
+              <div className="v2-container">
+                <SectionHeader
+                  headingId="activity-heading"
+                  eyebrow="/ DEVELOPER ACTIVITY"
+                  title="GitHub & LeetCode Activity"
+                />
+                <Card elevated>
+                  <p className="v2-muted" role="status">
+                    Loading Developer Activity dashboard…
+                  </p>
+                </Card>
+              </div>
+            }
+          >
+            <LazyCodeActivitySection
+              theme={theme}
+              githubProfileUrl={githubProfileUrl}
+            />
+          </Suspense>
+        </ChunkErrorBoundary>
       ) : (
         <div className="v2-container">
           <SectionHeader

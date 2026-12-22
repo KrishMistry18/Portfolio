@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://portfolio-eta-pied-17.vercel.app/sitemap.xml

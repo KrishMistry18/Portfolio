@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react';
 import type { CredentialEntry } from '../types/profile';
+import { ChunkErrorBoundary } from '../components/ui/ChunkErrorBoundary';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { useLazyMount } from '../hooks/useReveal';
 
@@ -52,15 +53,17 @@ export function TrophyRoomSection({ onOpenViewer }: TrophyRoomSectionProps) {
 
         <div className="v2-trophy-tier">
           {galleryEnabled ? (
-            <Suspense
-              fallback={
-                <div className="v2-cred-directory-loading" role="status">
-                  Loading Trophy Room &amp; certificate gallery…
-                </div>
-              }
-            >
-              <LazyTrophyRoomGallery onOpenViewer={onOpenViewer} />
-            </Suspense>
+            <ChunkErrorBoundary label="Trophy Room & certificate gallery">
+              <Suspense
+                fallback={
+                  <div className="v2-cred-directory-loading" role="status">
+                    Loading Trophy Room &amp; certificate gallery…
+                  </div>
+                }
+              >
+                <LazyTrophyRoomGallery onOpenViewer={onOpenViewer} />
+              </Suspense>
+            </ChunkErrorBoundary>
           ) : (
             <div className="v2-cred-directory-loading">
               <button

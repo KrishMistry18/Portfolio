@@ -1,6 +1,7 @@
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwind from '@tailwindcss/vite';
+import { applyPreviewSecurityHeaders, handlePreviewFallback } from './scripts/previewRouter.mjs';
 import { handleNodeActivity } from './src/features/activity/server/vercelActivityBridge.mjs';
 import { handleNodeChat } from './src/features/assistant/server/vercelNodeBridge.mjs';
 
@@ -41,14 +42,32 @@ function assistantApiMiddlewarePlugin(): Plugin {
     name: 'v2-assistant-api-middleware',
     configureServer(server) {
       mount(server.middlewares);
+      // Rewrite clean /work/<slug> routes during dev HMR
+      server.middlewares.use((req: { url?: string }, _res: unknown, next: () => void) => {
+        if (req.url && /^\/work\/[^/?#]+\/?(\?.*)?$/.test(req.url)) {
+          req.url = '/';
+        }
+        next();
+      });
     },
     configurePreviewServer(server) {
+      server.middlewares.use((req, res, next) => {
+        applyPreviewSecurityHeaders(req, res);
+        next();
+      });
       mount(server.middlewares);
+      // Post-static middleware for cleanUrls on /work/<slug> and genuine HTTP 404 on unknown paths
+      return () => {
+        server.middlewares.use((req, res) => {
+          handlePreviewFallback(req, res);
+        });
+      };
     },
   };
 }
 
 export default defineConfig({
+  appType: 'mpa',
   plugins: [react(), tailwind(), assistantApiMiddlewarePlugin()],
   server: { fs: { allow: ['..'] } },
   worker: {

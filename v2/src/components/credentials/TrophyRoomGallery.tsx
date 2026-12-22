@@ -1,3 +1,4 @@
+import './TrophyRoomGallery.css';
 import { useId, useRef, useState } from 'react';
 import {
   CREDENTIAL_CATEGORY_OPTIONS,

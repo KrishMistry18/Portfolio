@@ -271,9 +271,36 @@ export async function processChatRequest(input) {
 
     const rawJson = await res.json();
     const candidate = rawJson?.candidates?.[0];
-    const finishReason = candidate?.finishReason;
-    if (finishReason === 'SAFETY' || rawJson?.promptFeedback?.blockReason) {
-      return makeFallbackResult('Response filtered by provider safety; answering from portfolio knowledge.', true);
+    const finishReason = String(candidate?.finishReason ?? '').toUpperCase();
+    const safetyBlockReasons = new Set([
+      'SAFETY',
+      'RECITATION',
+      'PROHIBITED_CONTENT',
+      'BLOCKLIST',
+      'SPII',
+    ]);
+    if (safetyBlockReasons.has(finishReason) || rawJson?.promptFeedback?.blockReason) {
+      return {
+        ...jsonResponse(200, cors.allowOrigin, {
+          reply:
+            "I can't answer that request under safety guidelines. Please ask a concise question about Krish Hitendra Mistry's public engineering projects, skills, experience, or credentials.",
+          source: 'fallback',
+          sourceIds: [],
+          liveAiConfigured: true,
+          geminiAttempted: true,
+          safetyFiltered: true,
+          notice: 'Response withheld due to provider safety policy.',
+          requestId,
+        }),
+        telemetry: {
+          requestId,
+          mode: 'safety-refusal',
+          status: 200,
+          intent: retrieval.intent,
+          durationMs: Date.now() - startedAt,
+          fallbackReason: 'Provider safety policy refusal preserved.',
+        },
+      };
     }
 
     const rawTextCandidate = candidate?.content?.parts?.[0]?.text;
@@ -318,7 +345,8 @@ export async function processChatRequest(input) {
     return makeFallbackResult(
       isTimeout
         ? 'Live AI request timed out; answering from portfolio knowledge.'
-        : 'Network error reaching live AI; answering from portfolio knowledge.'
+        : 'Network error reaching live AI; answering from portfolio knowledge.',
+      true
     );
   } finally {
     clearTimeout(timeoutHandle);

@@ -1,4 +1,5 @@
 import { lazy, Suspense } from 'react';
+import { ChunkErrorBoundary } from '../components/ui/ChunkErrorBoundary';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { useLazyMount } from '../hooks/useReveal';
 
@@ -29,15 +30,17 @@ export function LeadershipSection({ onOpenCredential }: LeadershipSectionProps) 
         />
 
         {loaded ? (
-          <Suspense
-            fallback={
-              <div className="v2-cred-directory-loading" role="status">
-                Loading leadership records…
-              </div>
-            }
-          >
-            <LazyLeadershipGrid onOpenCredential={onOpenCredential} />
-          </Suspense>
+          <ChunkErrorBoundary label="leadership records">
+            <Suspense
+              fallback={
+                <div className="v2-cred-directory-loading" role="status">
+                  Loading leadership records…
+                </div>
+              }
+            >
+              <LazyLeadershipGrid onOpenCredential={onOpenCredential} />
+            </Suspense>
+          </ChunkErrorBoundary>
         ) : (
           <div className="v2-cred-directory-loading">
             <button

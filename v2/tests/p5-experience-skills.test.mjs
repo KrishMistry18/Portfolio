@@ -232,8 +232,8 @@ test('P5 excludes unverified FlyRank 79M/DuckDB claims, Angular/AWS/Spring Boot,
   assert.match(expHtml, /1<\/strong> Completed AI Training Program/);
   assert.match(expHtml, /Structured AI Training/);
   assert.match(skillsHtml, /aria-expanded="false"/);
-  assert.match(skillsHtml, /#\/work\/nightwatch/);
-  assert.match(skillsHtml, /#\/work\/symphonix/);
+  assert.match(skillsHtml, /href="\/work\/nightwatch"/);
+  assert.match(skillsHtml, /href="\/work\/symphonix"/);
   assert.match(skillsHtml, /href="#lab"/);
   assert.match(skillsHtml, /In Dev/);
 });
@@ -274,7 +274,8 @@ test('P5 foundational skill filter suppresses project-verified evidence links an
       assert.equal(html, '');
       continue;
     }
-    assert.equal(html.includes('#/work/'), false, `${cat.title} leaked project link under foundational filter`);
+    assert.equal(html.includes('#/work/'), false, `${cat.title} leaked hash project link under foundational filter`);
+    assert.equal(html.includes('href="/work/'), false, `${cat.title} leaked clean project link under foundational filter`);
     assert.equal(html.includes('Related Project &amp; Track Context'), false);
     assert.equal(html.includes('Verified Evidence'), false);
     assert.match(html, new RegExp(`${fItems.length} Foundational`));

@@ -1,6 +1,8 @@
+import './CaseStudyView.css';
 import { useEffect, useRef } from 'react';
+import defaultCaseStudies from '../../data/public-case-studies.generated.json' with { type: 'json' };
 import { profileData } from '../../data/profile';
-import type { ProjectEntry } from '../../types/profile';
+import type { ProjectCaseStudy, ProjectEntry } from '../../types/profile';
 import { Badge } from '../ui/Badge';
 import { Card } from '../ui/Card';
 import { FormattedText } from '../ui/FormattedText';
@@ -9,10 +11,15 @@ import { ArchitectureDiagram } from './ArchitectureDiagram';
 
 interface CaseStudyViewProps {
   project: ProjectEntry;
+  caseStudies?: Record<string, ProjectCaseStudy>;
   onBackToWork: (returnToSlug?: string) => void;
 }
 
-export function CaseStudyView({ project, onBackToWork }: CaseStudyViewProps) {
+export function CaseStudyView({
+  project,
+  caseStudies,
+  onBackToWork,
+}: CaseStudyViewProps) {
   const headingRef = useRef<HTMLHeadingElement | null>(null);
   const allProjects = profileData.projects;
   const idx = allProjects.findIndex((p) => p.slug === project.slug);
@@ -25,7 +32,9 @@ export function CaseStudyView({ project, onBackToWork }: CaseStudyViewProps) {
     headingRef.current?.focus();
   }, [project.slug]);
 
-  const caseStudy = project.caseStudy;
+  const allStudies =
+    caseStudies ?? (defaultCaseStudies as unknown as Record<string, ProjectCaseStudy>);
+  const caseStudy = allStudies[project.slug] ?? project.caseStudy;
   const isInDev = project.status === 'in-development';
   const headingTitle =
     project.fullTitle && project.fullTitle.startsWith(project.name)
@@ -259,14 +268,14 @@ export function CaseStudyView({ project, onBackToWork }: CaseStudyViewProps) {
 
         <nav className="v2-case-pager" aria-label="Case study pagination">
           {prevProject ? (
-            <a href={`#/work/${prevProject.slug}`} className="v2-btn v2-btn-secondary">
+            <a href={`/work/${prevProject.slug}`} className="v2-btn v2-btn-secondary">
               <span>← {prevProject.name}</span>
             </a>
           ) : (
             <span />
           )}
           {nextProject ? (
-            <a href={`#/work/${nextProject.slug}`} className="v2-btn v2-btn-secondary">
+            <a href={`/work/${nextProject.slug}`} className="v2-btn v2-btn-secondary">
               <span>{nextProject.name} →</span>
             </a>
           ) : null}

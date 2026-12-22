@@ -29,6 +29,12 @@ export function sanitizePortfolioHref(rawHref: string): string | null {
     return /^#[A-Za-z0-9/_-]+$/.test(cleaned) ? cleaned : null;
   }
 
+  if (cleaned.startsWith('/work/')) {
+    return /^\/work\/[A-Za-z0-9-]+\/?$/.test(cleaned)
+      ? cleaned.replace(/\/+$/, '')
+      : null;
+  }
+
   if (cleaned.startsWith('/assets/docs/')) {
     return cleaned === '/assets/docs/Krish_Mistry_Resume_Public.pdf' ||
       cleaned === 'assets/docs/Krish_Mistry_Resume_Public.pdf'
