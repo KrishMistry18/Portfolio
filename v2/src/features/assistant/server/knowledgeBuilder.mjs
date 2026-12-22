@@ -258,6 +258,10 @@ export function buildAssistantKnowledgeDataset(publicProfile, publicCredentials 
     }
   );
 
+  const resumeMeta = publicProfile.resume;
+  const resumeStatusLabel = resumeMeta?.statusLabel ?? 'Public résumé copy · October 2026 · Update pending';
+  const resumePath = resumeMeta?.publicPath ?? publicProfile.profile.publicResumePath;
+
   addSourceAndChunk(
     {
       id: 'profile:contact',
@@ -268,19 +272,20 @@ export function buildAssistantKnowledgeDataset(publicProfile, publicCredentials 
         `Email: ${publicProfile.contact.email}`,
         `GitHub: ${publicProfile.contact.github}`,
         `LinkedIn: ${publicProfile.contact.linkedin}`,
-        `Public redacted résumé PDF available at ${publicProfile.profile.publicResumePath}`,
+        `Provisional redacted résumé PDF (${resumeStatusLabel}): ${resumePath}`,
       ],
     },
     {
       category: 'contact',
       aliases: ['contact', 'email', 'resume', 'cv', 'github', 'linkedin', 'hire', 'reach'],
-      keywords: ['mailto', 'pdf', 'portfolio', 'download'],
-      text: `Contact Krish at ${publicProfile.contact.email}, GitHub ${publicProfile.contact.github}, or LinkedIn ${publicProfile.contact.linkedin}. His privacy-reviewed public résumé PDF is available on the site (${publicProfile.profile.publicResumePath}). Private residential and personal phone details are omitted from public data.`,
+      keywords: ['mailto', 'pdf', 'portfolio', 'download', 'provisional'],
+      text: `Contact Krish at ${publicProfile.contact.email}, GitHub ${publicProfile.contact.github}, or LinkedIn ${publicProfile.contact.linkedin}. His provisional redacted public résumé PDF (${resumeStatusLabel}) is available at ${resumePath}; note it is an October 2026 copy pending update and predates NIGHTWATCH. Private residential and personal phone details are omitted from public data.`,
       facts: {
         email: publicProfile.contact.email,
         github: publicProfile.contact.github,
         linkedin: publicProfile.contact.linkedin,
-        publicResumePath: publicProfile.profile.publicResumePath,
+        publicResumePath: resumePath,
+        resumeStatusLabel,
       },
     }
   );

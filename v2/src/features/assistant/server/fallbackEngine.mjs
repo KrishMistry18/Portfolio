@@ -186,8 +186,8 @@ export function generateCanonicalFallback(dataset, latestQuery, retrieval, histo
           `- **Email:** [${cf.email}](mailto:${cf.email})`,
           `- **GitHub:** [github.com/KrishMistry18](${cf.github})`,
           `- **LinkedIn:** [linkedin.com/in/krishmistry18](${cf.linkedin})`,
-          `- **Public Résumé:** [View / Download PDF](${cf.publicResumePath})`,
-          overview?.facts?.availability ? `- **Availability:** ${overview.facts.availability}` : '',
+          `- **Public Résumé:** [View / Download PDF](${cf.publicResumePath}) (*${cf.resumeStatusLabel ?? 'Public résumé copy · October 2026 · Update pending'}*; predates December 2026 projects like NIGHTWATCH)`,
+          overview?.facts?.availability ? `- **Focus:** ${overview.facts.availability}` : '',
         ]
           .filter(Boolean)
           .join('\n'),

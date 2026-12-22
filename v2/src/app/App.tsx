@@ -23,6 +23,10 @@ const CaseStudyView = lazy(
   () => import('../components/projects/CaseStudyView')
 );
 
+const LazyResumePreviewModal = lazy(
+  () => import('../components/resume/ResumePreviewModal')
+);
+
 const LazyViewerWithData = lazy(async () => {
   const [{ CertificateViewerModal }, credsModule] = await Promise.all([
     import('../components/credentials/CertificateViewerModal'),
@@ -69,6 +73,7 @@ export function App() {
     credentialId: string;
     collectionIds?: readonly string[];
   } | null>(null);
+  const [resumeOpen, setResumeOpen] = useState(false);
   const returnFocusElRef = useRef<HTMLElement | null>(null);
   const [assistantOpen, setAssistantOpen] = useState(false);
   const [assistantActivated, setAssistantActivated] = useState(false);
@@ -102,10 +107,26 @@ export function App() {
       collectionIds?: readonly string[]
     ) => {
       returnFocusElRef.current = triggerEl;
+      setResumeOpen(false);
       setViewerState({ credentialId, collectionIds });
     },
     []
   );
+
+  const openResumeModal = useCallback((triggerEl: HTMLElement) => {
+    returnFocusElRef.current = triggerEl;
+    setViewerState(null);
+    setResumeOpen(true);
+  }, []);
+
+  const closeResumeModal = useCallback(() => {
+    setResumeOpen(false);
+    const el = returnFocusElRef.current;
+    returnFocusElRef.current = null;
+    if (el) {
+      window.requestAnimationFrame(() => el.focus());
+    }
+  }, []);
 
   const closeCredentialViewer = useCallback(() => {
     setViewerState(null);
@@ -154,6 +175,21 @@ export function App() {
         onClose={closeCredentialViewer}
       />
     </Suspense>
+  ) : resumeOpen ? (
+    <Suspense
+      fallback={
+        <div className="v2-cert-modal-backdrop" role="status">
+          <div className="v2-cert-modal v2-cert-modal-loading">
+            Loading résumé preview…
+          </div>
+        </div>
+      }
+    >
+      <LazyResumePreviewModal
+        resume={profileData.resume}
+        onClose={closeResumeModal}
+      />
+    </Suspense>
   ) : null;
 
   return (
@@ -163,13 +199,13 @@ export function App() {
       theme={theme}
       onToggleTheme={toggleTheme}
       forceActiveId={activeProject ? 'work' : undefined}
-      modalOpen={Boolean(viewerState) || (assistantOpen && isMobileSheet)}
+      modalOpen={Boolean(viewerState) || resumeOpen || (assistantOpen && isMobileSheet)}
       floatingOverlay={
         <AssistantLauncher
-          open={assistantOpen && !viewerState}
+          open={assistantOpen && !viewerState && !resumeOpen}
           hasActivated={assistantActivated}
           isMobileSheet={isMobileSheet}
-          hiddenBehindModal={Boolean(viewerState)}
+          hiddenBehindModal={Boolean(viewerState) || resumeOpen}
           onOpen={() => {
             setAssistantActivated(true);
             setAssistantOpen(true);
@@ -196,7 +232,7 @@ export function App() {
         </Suspense>
       ) : (
         <>
-          <HeroSection />
+          <HeroSection onOpenResume={openResumeModal} />
           <AboutSection />
           <CurrentFocusSection />
           <JourneyTimeline />
@@ -209,8 +245,11 @@ export function App() {
           <InteractiveLabSection />
           <LeadershipSection onOpenCredential={openCredentialViewer} />
           <TrophyRoomSection onOpenViewer={openCredentialViewer} />
-          <ActivityBoundary />
-          <ContactSection />
+          <ActivityBoundary
+            theme={theme}
+            githubProfileUrl={profileData.contact.github}
+          />
+          <ContactSection onOpenResume={openResumeModal} />
         </>
       )}
     </AppShell>

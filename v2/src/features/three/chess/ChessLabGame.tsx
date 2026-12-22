@@ -318,7 +318,20 @@ export function ChessLabGame({
     thinking || gameState.isGameOver || gameState.turn !== 'w' || Boolean(pendingPromotion);
 
   return (
-    <Card elevated className="v2-lab-card v2-lab-card-active">
+    <Card
+      elevated
+      className="v2-lab-card v2-lab-card-active"
+      data-testid="chess-lab-active"
+      data-fen={gameState.fen}
+      data-turn={gameState.turn}
+      data-san-history={gameState.moveHistorySan.join(',')}
+      data-last-move={
+        gameState.lastMove
+          ? `${gameState.lastMove.from}-${gameState.lastMove.to}`
+          : ''
+      }
+      data-gameover={String(gameState.isGameOver)}
+    >
       <div className="v2-card-top">
         <div>
           <p className="v2-eyebrow" style={{ marginBottom: '0.25rem' }}>

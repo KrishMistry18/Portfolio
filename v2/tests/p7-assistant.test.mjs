@@ -52,7 +52,7 @@ test('P7 structured assistant evaluation suite (>= 90 cases) achieves 100% retri
   assert.equal(report.breakdown.deterministicCount + report.breakdown.mockProviderCount, report.totalUniqueCases);
   assert.equal(report.deterministicEvaluation.failures.length, 0, JSON.stringify(report.deterministicEvaluation.failures));
   assert.equal(report.mockProviderEvaluation.failures.length, 0, JSON.stringify(report.mockProviderEvaluation.failures));
-  assert.match(report.corpusMetrics.retrievalTargetHitRate, /^63\/63 \(100\.0%\)$/);
+  assert.match(report.corpusMetrics.retrievalTargetHitRate, /^64\/64 \(100\.0%\)$/);
   assert.match(report.liveModelEvaluation, /^NOT RUN/);
 });
 

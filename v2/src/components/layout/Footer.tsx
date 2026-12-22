@@ -12,10 +12,11 @@ export function Footer({ profile, contact }: FooterProps) {
         <div>
           <strong className="v2-brand">{profile.brand}</strong>
           <p className="v2-footer-note">
-            Portfolio V2 Development Preview — Root legacy portfolio remains preserved in the repository until feature parity is complete.
+            © 2026 {profile.name} · {profile.location}
           </p>
         </div>
-        <div className="v2-footer-links">
+        <nav className="v2-footer-links" aria-label="Footer navigation">
+          <a href="#home">Back to top ↑</a>
           <a href={`mailto:${contact.email}`}>Email</a>
           <a href={contact.github} target="_blank" rel="noopener noreferrer">
             GitHub
@@ -23,7 +24,7 @@ export function Footer({ profile, contact }: FooterProps) {
           <a href={contact.linkedin} target="_blank" rel="noopener noreferrer">
             LinkedIn
           </a>
-        </div>
+        </nav>
       </div>
     </footer>
   );

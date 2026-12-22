@@ -9,6 +9,7 @@ import type {
   ProfileData,
   ProfileIdentity,
   ProjectEntry,
+  ResumeMetadata,
   SkillCategoryCatalog,
   SkillsTaxonomy,
 } from '../types/profile';
@@ -710,13 +711,52 @@ function validateContact(raw: unknown, issues: string[]): ContactInfo | null {
   return raw as unknown as ContactInfo;
 }
 
+function validateResumeMetadata(
+  raw: unknown,
+  profile: ProfileIdentity | null,
+  issues: string[]
+): ResumeMetadata | undefined {
+  if (raw === undefined) return undefined;
+  if (!isRecord(raw)) {
+    issues.push('resume must be an object');
+    return undefined;
+  }
+  if (assertNonEmptyString(raw.publicPath, 'resume.publicPath', issues)) {
+    if (!/^assets\/docs\/[A-Za-z0-9_.-]+_Public\.pdf$/.test(raw.publicPath)) {
+      issues.push('resume.publicPath must point to an approved redacted *_Public.pdf inside assets/docs/');
+    }
+    if (profile?.publicResumePath && raw.publicPath !== profile.publicResumePath) {
+      issues.push('resume.publicPath must match profile.publicResumePath');
+    }
+  }
+  assertNonEmptyString(raw.displayFilename, 'resume.displayFilename', issues);
+  assertNonEmptyString(raw.downloadFilename, 'resume.downloadFilename', issues);
+  assertNonEmptyString(raw.documentDateLabel, 'resume.documentDateLabel', issues);
+  assertNonEmptyString(raw.statusLabel, 'resume.statusLabel', issues);
+  if (typeof raw.pageCount !== 'number' || !Number.isInteger(raw.pageCount) || raw.pageCount <= 0) {
+    issues.push('resume.pageCount must be a positive integer');
+  }
+  if (typeof raw.fileSizeBytes !== 'number' || !Number.isInteger(raw.fileSizeBytes) || raw.fileSizeBytes <= 0) {
+    issues.push('resume.fileSizeBytes must be a positive integer');
+  }
+  if (raw.privacyStatus !== 'redacted-public-copy') {
+    issues.push('resume.privacyStatus must be redacted-public-copy');
+  }
+  if (raw.currencyStatus !== 'provisional' && raw.currencyStatus !== 'current') {
+    issues.push('resume.currencyStatus must be provisional or current');
+  }
+  assertStringArray(raw.knownLimitations, 'resume.knownLimitations', issues);
+  return raw as unknown as ResumeMetadata;
+}
+
 export function validateProfile(raw: unknown): ProfileData {
   const issues: string[] = [];
   if (!isRecord(raw)) {
     throw new ProfileValidationError(['Root profile payload must be an object']);
   }
 
-  validateProfileIdentity(raw.profile, issues);
+  const profile = validateProfileIdentity(raw.profile, issues);
+  validateResumeMetadata(raw.resume, profile, issues);
   validateEducation(raw.education, issues);
   validateAbout(raw.about, issues);
   const experience = validateExperience(raw.experience, issues);

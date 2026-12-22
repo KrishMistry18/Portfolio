@@ -3,7 +3,11 @@ import { SmartImage } from '../components/ui/SmartImage';
 import { getHeroStats, profileData } from '../data/profile';
 import { resolvePublicAsset } from '../utils/format';
 
-export function HeroSection() {
+interface HeroSectionProps {
+  onOpenResume?: (triggerEl: HTMLElement) => void;
+}
+
+export function HeroSection({ onOpenResume }: HeroSectionProps) {
   const { profile, education, contact } = profileData;
   const stats = getHeroStats();
 
@@ -40,15 +44,27 @@ export function HeroSection() {
                 <span aria-hidden="true">→</span>
               </a>
               {profile.publicResumePath ? (
-                <a
-                  href={resolvePublicAsset(profile.publicResumePath)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="v2-btn v2-btn-secondary"
-                >
-                  <span>Download Résumé</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
+                onOpenResume ? (
+                  <button
+                    type="button"
+                    className="v2-btn v2-btn-secondary"
+                    data-testid="hero-resume-btn"
+                    onClick={(e) => onOpenResume(e.currentTarget)}
+                  >
+                    <span>Résumé</span>
+                    <span aria-hidden="true">↗</span>
+                  </button>
+                ) : (
+                  <a
+                    href={resolvePublicAsset(profile.publicResumePath)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="v2-btn v2-btn-secondary"
+                  >
+                    <span>Download Résumé</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                )
               ) : null}
             </div>
 

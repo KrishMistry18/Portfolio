@@ -171,8 +171,18 @@ export function CubeLabGame({
 
   const solved = isCubeSolved(cubeState);
 
+  const cubeSignature = cubeState.cubelets
+    .map((c) => `${c.id}@${c.pos.join(',')}#${c.orient.join(',')}`)
+    .join('|');
+
   return (
-    <Card elevated className="v2-lab-card v2-lab-card-active">
+    <Card
+      elevated
+      className="v2-lab-card v2-lab-card-active"
+      data-testid="cube-lab-active"
+      data-cube-signature={cubeSignature}
+      data-cube-moves={String(cubeState.moveCount)}
+    >
       <div className="v2-card-top">
         <div>
           <p className="v2-eyebrow" style={{ marginBottom: '0.25rem' }}>

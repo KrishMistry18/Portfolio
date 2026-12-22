@@ -315,8 +315,22 @@ export interface ContactInfo {
   portfolio: string;
 }
 
+export interface ResumeMetadata {
+  publicPath: string;
+  displayFilename: string;
+  downloadFilename: string;
+  documentDateLabel: string;
+  pageCount: number;
+  fileSizeBytes: number;
+  privacyStatus: 'redacted-public-copy';
+  currencyStatus: 'provisional' | 'current';
+  statusLabel: string;
+  knownLimitations: string[];
+}
+
 export interface ProfileData {
   profile: ProfileIdentity;
+  resume?: ResumeMetadata;
   education: EducationInfo;
   about: AboutInfo;
   experience: ExperienceEntry[];

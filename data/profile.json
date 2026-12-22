@@ -5,11 +5,26 @@
     "supportingStatement": "Building intelligent systems, scalable software and human-centered digital experiences.",
     "brand": "krish.dev",
     "location": "Mumbai, India",
-    "availability": "Open to graduate engineering opportunities",
+    "availability": "Connect with me about AI/ML engineering, full-stack development and intelligent systems.",
     "tagline": "I turn real-world problems into usable full-stack products.",
     "avatarPath": "assets/profile/My_profile_picture.jpeg",
     "avatarOptimizedPath": "assets/profile/My_profile_picture.webp",
     "publicResumePath": "assets/docs/Krish_Mistry_Resume_Public.pdf"
+  },
+  "resume": {
+    "publicPath": "assets/docs/Krish_Mistry_Resume_Public.pdf",
+    "displayFilename": "Krish_Mistry_Resume_Public.pdf",
+    "downloadFilename": "Krish_Mistry_Resume.pdf",
+    "documentDateLabel": "October 2026",
+    "pageCount": 2,
+    "fileSizeBytes": 159261,
+    "privacyStatus": "redacted-public-copy",
+    "currencyStatus": "provisional",
+    "statusLabel": "Public résumé copy · October 2026 · Update pending",
+    "knownLimitations": [
+      "Provisional October 2026 document; predates December 2026 work (NIGHTWATCH) and later portfolio updates.",
+      "Embedded clickable hyperlink annotations were stripped during public redaction; use verified portfolio links directly."
+    ]
   },
   "education": {
     "institution": "St. Francis Institute of Technology",

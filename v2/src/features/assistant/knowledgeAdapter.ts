@@ -99,6 +99,7 @@ export function buildAssistantSystemContext(
       summary: cred.summary,
     })),
     contact: data.contact,
+    resume: data.resume,
     achievements: data.achievements,
   };
 
@@ -165,6 +166,11 @@ export function generateCanonicalFallbackReply(
     if (q.includes(project.name.toLowerCase())) {
       return `**${project.name}** (${project.status}) — ${project.description} Stack: ${project.technologies.map((t) => `\`${t}\``).join(', ')}.`;
     }
+  }
+
+  if (q.includes('resume') || q.includes('résumé') || q.includes('cv')) {
+    const label = data.resume?.statusLabel ?? 'Public résumé copy · October 2026 · Update pending';
+    return `Krish's downloadable public PDF (${label}) is available via [${data.resume?.publicPath ?? data.profile.publicResumePath}](${data.resume?.publicPath ?? data.profile.publicResumePath}). Note that this provisional copy predates NIGHTWATCH (Dec 2026); see the current portfolio summary for up-to-date details.`;
   }
 
   if (q.includes('contact') || q.includes('email') || q.includes('github') || q.includes('linkedin')) {
