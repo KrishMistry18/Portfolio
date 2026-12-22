@@ -1,13 +1,11 @@
 const express = require('express');
+const path = require('path');
+
 const app = express();
-const chatHandler = require('./api/chat.js');
+const PORT = process.env.PORT || 3000;
 
-app.use(express.json());
-app.use(express.static('.'));
-app.post('/api/chat', (req, res) => {
-    chatHandler(req, res);
-});
+app.use(express.static(path.resolve(__dirname)));
 
-app.listen(3000, () => {
-    console.log("Test server running on port 3000");
+app.listen(PORT, () => {
+  console.log(`Portfolio V1.5 running at http://localhost:${PORT}`);
 });
