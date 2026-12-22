@@ -51,7 +51,30 @@ jobs:
         run: npm run eval:assistant
 
       - name: Release privacy and no-stale-PDF verification
-        run: node -e "const fs = require('fs'), path = require('path'); if (fs.existsSync('dist/assets/docs')) { const pdfs = fs.readdirSync('dist/assets/docs').filter(f => /\.pdf$/i.test(f)); if (pdfs.length > 0) throw new Error('Stale PDF found in dist: ' + pdfs.join(',')); } console.log('dist/assets/docs PDF count: 0');"
+        run: |
+          node - <<'EOF'
+          const fs = require('fs');
+          const path = require('path');
+          const requiredFiles = ['dist/index.html', 'dist/404.html', 'dist/sitemap.xml', 'dist/robots.txt'];
+          for (const rel of requiredFiles) {
+            if (!fs.existsSync(rel)) throw new Error('Missing dist artifact: ' + rel);
+          }
+          const profile = JSON.parse(fs.readFileSync('../data/profile.json', 'utf8'));
+          for (const project of profile.projects) {
+            const slug = project.slug || project.id;
+            const routeHtml = path.join('dist', 'work', slug, 'index.html');
+            if (!fs.existsSync(routeHtml)) throw new Error('Missing static project route: ' + routeHtml);
+          }
+          function walk(dir) {
+            for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+              const full = path.join(dir, entry.name);
+              if (entry.isDirectory()) walk(full);
+              else if (/\.pdf$/i.test(entry.name)) throw new Error('Stale PDF found in dist: ' + full);
+            }
+          }
+          walk('dist');
+          console.log('Verified static routes (' + profile.projects.length + ') and zero PDFs in dist.');
+          EOF
 
       - name: Dependency vulnerability audit
         run: npm audit --audit-level=high
