@@ -224,21 +224,45 @@ test('P5 excludes unverified FlyRank 79M/DuckDB claims, Angular/AWS/Spring Boot,
   assert.match(publicJsonText, /Hugging Face Spaces/);
   assert.match(assistantCtx, /Hugging Face Spaces/);
 
-  // Accessible expansion semantics & route links present
+  // Accessible expansion semantics & simplified 7-category Technical Skills UI
   assert.match(expHtml, /aria-expanded="false"/);
   assert.match(expHtml, /aria-controls=/);
   assert.match(expHtml, /FlyRank AI — Combined Program Outcomes/);
-  assert.match(expHtml, /3<\/strong> Completed Internships/);
-  assert.match(expHtml, /1<\/strong> Completed AI Training Program/);
-  assert.match(expHtml, /Structured AI Training/);
-  assert.match(skillsHtml, /aria-expanded="false"/);
-  assert.match(skillsHtml, /href="\/work\/nightwatch"/);
-  assert.match(skillsHtml, /href="\/work\/symphonix"/);
-  assert.match(skillsHtml, /href="#lab"/);
-  assert.match(skillsHtml, /In Dev/);
+  assert.match(expHtml, />Internship</);
+  assert.match(expHtml, />AI Training</);
+  assert.match(skillsHtml, /Technical Skills/);
+  for (const heading of [
+    'Programming Languages',
+    'Frontend',
+    'Backend',
+    'AI &amp; Machine Learning',
+    'Databases',
+    'Mobile Development',
+    'Tools &amp; Platforms',
+  ]) {
+    assert.match(skillsHtml, new RegExp(heading));
+  }
+  assert.equal(skillsHtml.includes('Skill Verification'), false);
+  assert.equal(/%/.test(skillsHtml), false);
 });
 
-test('P5 foundational skill filter suppresses project-verified evidence links and keeps counts accurate', async () => {
+test('P10.5 simplified 7-domain skill groups preserve verified inventory without duplicates or withheld terms', async () => {
+  const skillsRes = await esbuild.build({
+    entryPoints: [path.join(v2Root, 'src/sections/SkillsSection.tsx')],
+    bundle: true,
+    write: false,
+    platform: 'node',
+    format: 'cjs',
+    jsx: 'automatic',
+    loader: { '.css': 'empty' },
+    external: ['react', 'react-dom', 'react-dom/server'],
+  });
+  const skillsMod = { exports: {} };
+  new Function('require', 'module', 'exports', skillsRes.outputFiles[0].text)(
+    require,
+    skillsMod,
+    skillsMod.exports
+  );
   const res = await esbuild.build({
     entryPoints: [path.join(v2Root, 'src/components/skills/SkillCategoryCard.tsx')],
     bundle: true,
@@ -255,30 +279,20 @@ test('P5 foundational skill filter suppresses project-verified evidence links an
     mod.exports
   );
 
-  const validated = validateProfile(publicProfile);
-  const categories = getSkillCatalogCategories(validated);
+  const groups = skillsMod.exports.getSimplifiedSkillGroups();
+  assert.equal(groups.length, 7);
 
-  // Every category containing foundational items must render ONLY foundational badges
-  // and must NOT leak project-verified strips or "#/work/" project links
-  let totalFoundationalRendered = 0;
-  for (const cat of categories) {
-    const fItems = cat.items.filter((i) => i.classification === 'foundational');
-    totalFoundationalRendered += fItems.length;
-    const html = renderToStaticMarkup(
-      React.createElement(mod.exports.SkillCategoryCard, {
-        category: cat,
-        classificationFilter: 'foundational',
-      })
-    );
-    if (fItems.length === 0) {
-      assert.equal(html, '');
-      continue;
+  const seenSkillIds = new Set();
+  for (const group of groups) {
+    assert.ok(group.items.length > 0);
+    for (const item of group.items) {
+      assert.equal(seenSkillIds.has(item.id), false, `Duplicate skill across simplified groups: ${item.id}`);
+      seenSkillIds.add(item.id);
     }
-    assert.equal(html.includes('#/work/'), false, `${cat.title} leaked hash project link under foundational filter`);
-    assert.equal(html.includes('href="/work/'), false, `${cat.title} leaked clean project link under foundational filter`);
-    assert.equal(html.includes('Related Project &amp; Track Context'), false);
-    assert.equal(html.includes('Verified Evidence'), false);
-    assert.match(html, new RegExp(`${fItems.length} Foundational`));
+    const cardHtml = renderToStaticMarkup(
+      React.createElement(mod.exports.SkillCategoryCard, { group })
+    );
+    assert.match(cardHtml, new RegExp(group.id));
+    assert.equal(/\b(Angular|AWS|Spring Boot|DuckDB)\b/i.test(cardHtml), false);
   }
-  assert.equal(totalFoundationalRendered, 10);
 });

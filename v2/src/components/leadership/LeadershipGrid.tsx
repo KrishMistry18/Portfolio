@@ -66,13 +66,12 @@ export function LeadershipGrid({ leadership, onOpenCredential }: LeadershipGridP
                 />
             ) : null}
             <div className="v2-exp-title-group">
-              <div className="v2-tag-row" style={{ marginBottom: '0.35rem' }}>
-                <Badge tone={item.status === 'active' ? 'success' : 'neutral'}>
-                  {item.status === 'active' ? 'Active' : 'Completed'}
-                </Badge>
-                <Badge tone="primary">Leadership</Badge>
+              <div className="v2-card-top">
+                <h3 className="v2-card-title">{item.role}</h3>
+                {item.status === 'active' ? (
+                  <Badge tone="success">Active</Badge>
+                ) : null}
               </div>
-              <h3 className="v2-card-title">{item.role}</h3>
               <p className="v2-card-sub">
                 {item.organization} · {formatDateRange(item.start, item.end)}
               </p>
@@ -81,16 +80,8 @@ export function LeadershipGrid({ leadership, onOpenCredential }: LeadershipGridP
 
           {item.summary ? <p className="v2-exp-summary">{item.summary}</p> : null}
 
-          {item.highlights && item.highlights.length > 0 ? (
-            <ul className="v2-bullet-list">
-              {item.highlights.map((h) => (
-                <li key={h}>{h}</li>
-              ))}
-            </ul>
-          ) : null}
-
           {item.credentialNote ? (
-            <p className="v2-cred-note" style={{ marginTop: '0.6rem' }}>
+            <p className="v2-cred-note" style={{ marginTop: '0.45rem' }}>
               {item.credentialNote}
             </p>
           ) : null}
@@ -121,14 +112,12 @@ export function LeadershipGrid({ leadership, onOpenCredential }: LeadershipGridP
         >
           <div className="v2-exp-head">
             <div className="v2-exp-title-group">
-              <div className="v2-tag-row" style={{ marginBottom: '0.35rem' }}>
-                <Badge tone="neutral">Completed</Badge>
-                <Badge tone="success">Two NSS Leadership &amp; Service Roles · 2024–2026</Badge>
+              <div className="v2-card-top">
+                <h3 className="v2-card-title">National Service Scheme (NSS)</h3>
+                <Badge tone="neutral">2024–2026</Badge>
               </div>
-              <h3 className="v2-card-title">National Service Scheme (NSS) Progression</h3>
               <p className="v2-card-sub">
-                St. Francis Institute of Technology (University of Mumbai) · Jun 2024 – May
-                2026
+                St. Francis Institute of Technology · University of Mumbai
               </p>
             </div>
           </div>

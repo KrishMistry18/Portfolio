@@ -1,12 +1,7 @@
 import { FlagshipShowcase } from '../components/projects/FlagshipShowcase';
 import { ProjectDirectory } from '../components/projects/ProjectDirectory';
 import { SectionHeader } from '../components/ui/SectionHeader';
-import {
-  getCompletedProjectCount,
-  getFeaturedProjects,
-  getInDevelopmentProjectCount,
-  profileData,
-} from '../data/profile';
+import { getFeaturedProjects, profileData } from '../data/profile';
 
 interface ProjectsSectionProps {
   invalidSlug?: string | null;
@@ -18,8 +13,6 @@ export function ProjectsSection({
   onDismissInvalidRoute,
 }: ProjectsSectionProps) {
   const featuredProjects = getFeaturedProjects();
-  const completedCount = getCompletedProjectCount();
-  const inDevCount = getInDevelopmentProjectCount();
 
   return (
     <section id="work" aria-labelledby="work-heading" className="v2-section">
@@ -44,9 +37,9 @@ export function ProjectsSection({
 
         <SectionHeader
           headingId="work-heading"
-          eyebrow="/ WORK & TECHNICAL CASE STUDIES"
-          title={`Featured Systems & Engineering Work (${completedCount} Completed, ${inDevCount} In Development)`}
-          subtitle="Flagship builds ranked by systems depth, genuine runtime verification, and architectural trade-offs."
+          eyebrow="/ WORK"
+          title="Featured Projects"
+          subtitle="Selected AI systems, full-stack platforms, and mobile products — open any project for full architecture and engineering notes."
         />
 
         <FlagshipShowcase projects={featuredProjects} />

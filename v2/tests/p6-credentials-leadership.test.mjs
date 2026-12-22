@@ -145,8 +145,11 @@ test('P6 distinguishes verified Colloquium award from ICCC/ISRO participation an
   assert.equal(isro.credentialType, 'competition-participation');
 
   const combinedText = `${rawText}\n${JSON.stringify(publicProfile)}\n${JSON.stringify(publicCredentials)}`;
-  for (const forbidden of ['50+ volunteers', '50+ student volunteers', '100+ participants', '3 NGO partner', 'AIquiz', 'gemini_game_night']) {
+  for (const forbidden of ['AIquiz', 'gemini_game_night', 'ICCC 3rd prize', '79M', 'DuckDB']) {
     assert.equal(combinedText.toLowerCase().includes(forbidden.toLowerCase()), false, `Found withheld phrase: ${forbidden}`);
+  }
+  for (const confirmed of ['50+ student volunteers', '100+ participants', '3 NGOs']) {
+    assert.equal(combinedText.includes(confirmed), true, `Missing owner-confirmed civic stat: ${confirmed}`);
   }
 });
 
@@ -229,7 +232,7 @@ test('P6 SSR smoke checks verify LeadershipGrid, TrophyRoomGallery, CertificateV
   );
   assert.match(leadershipHtml, /Cipher Monks/);
   assert.match(leadershipHtml, /Google Student Ambassador/);
-  assert.match(leadershipHtml, /National Service Scheme \(NSS\) Progression/);
+  assert.match(leadershipHtml, /National Service Scheme \(NSS\)/);
   assert.match(leadershipHtml, /lead-cert-gsa-semester-1/);
 
   const galleryHtml = await renderComponentMarkup(
@@ -237,9 +240,9 @@ test('P6 SSR smoke checks verify LeadershipGrid, TrophyRoomGallery, CertificateV
     'TrophyRoomGallery',
     { credentials: publicCredentials, onOpenViewer: () => {} }
   );
-  assert.match(galleryHtml, /Featured Honors/);
-  assert.match(galleryHtml, /Certificate Showcase/);
-  assert.match(galleryHtml, /Certifications &amp; Credentials/);
+  assert.match(galleryHtml, /Featured Achievements/);
+  assert.match(galleryHtml, /Certificate Gallery/);
+  assert.equal(galleryHtml.includes('v2-cred-showcase-strip'), false);
   assert.match(galleryHtml, /Showing 6 of 35 credentials/);
   assert.match(galleryHtml, /Show All Credentials \(35\)/);
   const dirHtml = galleryHtml.split('data-testid="credential-directory"')[1] ?? '';
@@ -278,7 +281,7 @@ test('P6 SSR smoke checks verify LeadershipGrid, TrophyRoomGallery, CertificateV
     'ExperienceCard',
     { item: publicProfile.experience[0], onOpenCredential: () => {} }
   );
-  assert.match(expCardHtml, /View Completion Certificate/);
+  assert.match(expCardHtml, /View Certificate/);
 
   const validated = validateFullProfile(rawProfile, validateProfile);
   const ctx = buildAssistantSystemContext(validated, publicCredentials);

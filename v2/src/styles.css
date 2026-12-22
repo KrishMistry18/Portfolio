@@ -1,13 +1,28 @@
 @import "tailwindcss";
 
-/* Self-hosted OFL-1.1 typefaces (licenses retained in /fonts/LICENSES.txt) */
+/* Self-hosted OFL-1.1 static weight typefaces for consistent Chromium, Firefox & WebKit rendering */
 @font-face {
   font-family: "DM Sans";
   font-style: normal;
-  font-weight: 100 1000;
+  font-weight: 400;
   font-display: swap;
-  src: url("/fonts/dm-sans-latin-wght.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  src: url("/fonts/dm-sans-latin-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/dm-sans-latin-500.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/dm-sans-latin-700.woff2") format("woff2");
 }
 
 @font-face {
@@ -22,10 +37,25 @@
 @font-face {
   font-family: "Syne";
   font-style: normal;
-  font-weight: 400 800;
+  font-weight: 600;
   font-display: swap;
-  src: url("/fonts/syne-latin-wght.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  src: url("/fonts/syne-latin-600.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Syne";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/syne-latin-700.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Syne";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("/fonts/syne-latin-800.woff2") format("woff2");
 }
 
 @font-face {
@@ -74,7 +104,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5.5rem;
-  scroll-padding-bottom: 5.5rem;
+  scroll-padding-bottom: calc(5.75rem + env(safe-area-inset-bottom));
   overflow-x: clip;
 }
 
@@ -85,7 +115,7 @@ main select,
 main textarea,
 footer a,
 footer button {
-  scroll-margin-bottom: 5.5rem;
+  scroll-margin-bottom: calc(5.75rem + env(safe-area-inset-bottom));
 }
 
 body {
@@ -113,7 +143,7 @@ section[id] {
 }
 
 #journey {
-  contain-intrinsic-size: auto 1750px;
+  contain-intrinsic-size: auto 1050px;
 }
 
 section[id]:target {
@@ -434,12 +464,12 @@ section[id]:target {
 
 /* Sections & Typography */
 .v2-section {
-  padding-block: clamp(3rem, 6vw, 5.25rem);
+  padding-block: clamp(3rem, 5.5vw, 5.25rem);
   border-bottom: 1px solid var(--border);
 }
 
 .v2-section-head {
-  margin-bottom: 2rem;
+  margin-bottom: 1.75rem;
 }
 
 .v2-eyebrow {
@@ -479,70 +509,6 @@ section[id]:target {
   grid-template-columns: 1fr;
   gap: 0.85rem;
   align-items: center;
-}
-
-@media (max-width: 899px) {
-  .v2-hero-section {
-    padding-block: 0.5rem 1.85rem;
-  }
-  .v2-hero-grid {
-    gap: 0.38rem;
-  }
-  .v2-hero-meta-row {
-    margin-bottom: 0.16rem;
-    gap: 0.28rem 0.55rem;
-  }
-  .v2-hero-meta-row .v2-availability-pill {
-    font-size: 0.75rem;
-    padding: 0.25rem 0.65rem;
-    line-height: 1.3;
-  }
-  .v2-hero-title {
-    font-size: clamp(1.2rem, 5.1vw, 1.68rem);
-    margin-bottom: 0.06rem;
-    line-height: 1.06;
-  }
-  .v2-hero-role {
-    font-size: 0.92rem;
-    margin-bottom: 0.1rem;
-  }
-  .v2-hero-portrait-col {
-    margin-block: 0.15rem 0.25rem;
-  }
-  .v2-hero-portrait-col .v2-portrait-frame {
-    width: min(100%, 204px);
-    padding: 0.45rem;
-  }
-  .v2-hero-portrait-col .v2-portrait-caption {
-    font-size: 0.75rem;
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.25rem 0.45rem;
-    margin-top: 0.45rem;
-  }
-  .v2-hero-portrait-col .v2-portrait-caption .v2-badge {
-    white-space: nowrap;
-  }
-  .v2-hero-supporting {
-    font-size: 0.87rem;
-    margin-bottom: 0.35rem;
-    line-height: 1.38;
-  }
-  .v2-hero-cta-row {
-    margin-bottom: 0.4rem;
-  }
-  .v2-hero-social-row {
-    gap: 0.35rem;
-  }
-}
-
-@media (min-width: 540px) and (max-width: 899px) {
-  .v2-hero-portrait-col .v2-portrait-frame {
-    width: min(100%, 268px);
-    padding: 0.6rem;
-  }
 }
 
 @media (min-width: 900px) {
@@ -639,6 +605,70 @@ section[id]:target {
   display: flex;
   flex-wrap: wrap;
   gap: 0.65rem;
+}
+
+@media (max-width: 899px) {
+  .v2-hero-section {
+    padding-block: 0.6rem 1.85rem;
+  }
+  .v2-hero-grid {
+    gap: 0.4rem;
+  }
+  .v2-hero-meta-row {
+    margin-bottom: 0.2rem;
+    gap: 0.3rem 0.55rem;
+  }
+  .v2-hero-meta-row .v2-availability-pill {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.65rem;
+    line-height: 1.3;
+  }
+  .v2-hero-title {
+    font-size: clamp(1.42rem, 6vw, 1.85rem);
+    margin-bottom: 0.1rem;
+    line-height: 1.08;
+  }
+  .v2-hero-role {
+    font-size: 0.95rem;
+    margin-bottom: 0.12rem;
+  }
+  .v2-hero-portrait-col {
+    margin-block: 0.18rem 0.28rem;
+  }
+  .v2-hero-portrait-col .v2-portrait-frame {
+    width: min(100%, 190px);
+    padding: 0.42rem;
+  }
+  .v2-hero-portrait-col .v2-portrait-caption {
+    font-size: 0.75rem;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.25rem 0.45rem;
+    margin-top: 0.42rem;
+  }
+  .v2-hero-portrait-col .v2-portrait-caption .v2-badge {
+    white-space: nowrap;
+  }
+  .v2-hero-supporting {
+    font-size: 0.9rem;
+    margin-bottom: 0.48rem;
+    line-height: 1.42;
+  }
+  .v2-hero-cta-row {
+    margin-bottom: 0.45rem;
+  }
+  .v2-hero-social-row {
+    gap: 0.35rem;
+  }
+}
+
+@media (min-width: 540px) and (max-width: 899px) {
+  .v2-hero-portrait-col .v2-portrait-frame {
+    width: min(100%, 268px);
+    padding: 0.6rem;
+  }
 }
 
 .v2-social-link {
@@ -1127,14 +1157,21 @@ section[id]:target {
 .v2-projects-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-  gap: 1.25rem;
+  gap: 1rem;
+}
+
+@media (min-width: 900px) {
+  .v2-cards-grid,
+  .v2-projects-grid {
+    gap: 1.35rem;
+  }
 }
 
 .v2-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 1rem;
-  padding: 1.25rem;
+  padding: clamp(1rem, 2.2vw, 1.4rem);
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
@@ -1418,7 +1455,7 @@ section[id]:target {
 }
 
 .v2-footer {
-  padding: 2rem 0 5.5rem;
+  padding: 2rem 0 calc(5.75rem + env(safe-area-inset-bottom));
 }
 
 .v2-footer-inner {
@@ -1456,10 +1493,107 @@ section[id]:target {
    P3: Featured Flagship Showcase, Architecture Diagram,
    Project Directory Filters & Technical Case Study Views
    ========================================================= */
-.v2-flagship-stack {
+/* P10.5 Featured 2x2 Grid & Branded Cover Identity */
+.v2-featured-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 860px) {
+  .v2-featured-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.35rem;
+  }
+}
+
+.v2-featured-card {
+  gap: 0.85rem;
+}
+
+.v2-featured-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.v2-featured-heading-group {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 0.15rem;
+}
+
+.v2-featured-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 1.8vw, 1.4rem);
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.v2-project-brand-cover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 1.15rem;
+  box-sizing: border-box;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 20% 20%, color-mix(in srgb, var(--primary) 18%, transparent), transparent 60%),
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+    var(--elevated);
+  background-size: auto, 24px 24px, 24px 24px, auto;
+}
+
+.v2-project-brand-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.35rem;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.v2-project-brand-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.v2-project-brand-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 1.9vw, 1.6rem);
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.15;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+.v2-dir-card .v2-project-brand-name {
+  font-size: clamp(1rem, 1.35vw, 1.25rem);
+}
+
+.v2-project-brand-sub {
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.4;
+  max-width: 32ch;
+}
+
+.v2-symphonix-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
 }
 
 .v2-flagship-primary {
@@ -1849,8 +1983,15 @@ section[id]:target {
 .v2-dir-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.55rem;
+  align-items: center;
+  gap: 0.5rem;
   margin-top: auto;
+}
+
+.v2-dir-actions .v2-btn,
+.v2-flagship-actions .v2-btn {
+  padding: 0.52rem 0.85rem;
+  font-size: 0.85rem;
 }
 
 .v2-route-alert {
@@ -2143,160 +2284,112 @@ button:focus-visible,
   line-height: 1.5;
 }
 
-/* ── Skills Section ── */
-.v2-skills-controls {
+.v2-exp-meta-inline {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+/* ── Simplified Technical Skills (7 Domains, Legacy-Inspired Clean Chips) ── */
+.v2-skills-bento {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 720px) {
+  .v2-skills-bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .v2-skill-group:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1100px) {
+  .v2-skills-bento {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.35rem;
+  }
+
+  .v2-skill-group:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+
+  .v2-skill-group:last-child:nth-child(3n + 1) {
+    grid-column: 1 / -1;
+  }
+}
+
+.v2-skill-group {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.95rem;
+  padding: clamp(1rem, 2vw, 1.35rem);
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
-  margin-bottom: 1.35rem;
+  gap: 0.9rem;
 }
 
-.v2-skills-legend {
+.v2-skill-group-head {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 0.75rem;
-  margin: 0;
-  font-size: 0.82rem;
-  color: var(--muted);
+  align-items: center;
+  gap: 0.65rem;
 }
 
-.v2-skills-legend strong {
+.v2-skill-group-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.55rem;
+  background: color-mix(in srgb, var(--primary) 14%, var(--elevated));
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.v2-skill-group.is-accent-emerald .v2-skill-group-icon {
+  background: color-mix(in srgb, var(--success) 14%, var(--elevated));
+  color: var(--success);
+}
+
+.v2-skill-group.is-accent-violet .v2-skill-group-icon {
+  background: color-mix(in srgb, var(--secondary) 14%, var(--elevated));
+  color: var(--secondary);
+}
+
+.v2-skill-group-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0;
   color: var(--text);
 }
 
-.v2-skill-card {
-  gap: 0.8rem;
-}
-
-.v2-skill-summary {
-  margin: 0;
-  font-size: 0.9rem;
-  color: var(--muted);
-  line-height: 1.6;
-}
-
-.v2-skill-chip {
+.v2-tech-pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.36rem 0.7rem;
-  border-radius: 0.55rem;
+  padding: 0.38rem 0.75rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border-strong);
+  background: var(--elevated);
+  color: var(--text);
   font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 500;
-  line-height: 1.25;
+  line-height: 1.3;
+  transition: border-color var(--dur-fast) ease, transform var(--dur-fast) ease;
 }
 
-.v2-skill-chip.is-verified {
-  background: color-mix(in srgb, var(--primary) 13%, var(--elevated));
-  border: 1px solid color-mix(in srgb, var(--primary) 36%, var(--border));
-  color: var(--text);
-}
-
-.v2-skill-chip.is-foundational {
-  background: var(--surface);
-  border: 1px dashed var(--border-strong);
-  color: var(--nav-text);
-}
-
-.v2-skill-chip.is-capability {
-  background: color-mix(in srgb, var(--secondary) 13%, var(--elevated));
-  border: 1px solid color-mix(in srgb, var(--secondary) 36%, var(--border));
-  color: var(--text);
-}
-
-.v2-skill-kind-tag {
-  font-size: 0.75rem;
-  padding: 0.1rem 0.42rem;
-  border-radius: 999px;
-  background: color-mix(in srgb, currentColor 11%, transparent);
-  color: var(--muted);
-}
-
-.v2-skill-evidence-strip {
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-  padding-top: 0.6rem;
-  border-top: 1px solid var(--border);
-}
-
-.v2-skill-evidence-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-}
-
-.v2-evidence-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0.3rem 0.75rem;
-  border-radius: 999px;
-  border: 1px solid var(--border-strong);
-  background: var(--elevated);
-  color: var(--nav-text);
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  font-weight: 500;
-  text-decoration: none;
-  transition: border-color 0.15s ease;
-}
-
-.v2-evidence-link:hover {
-  border-color: var(--primary);
-  color: var(--text);
-}
-
-.v2-evidence-link.is-indev {
-  border-color: color-mix(in srgb, var(--secondary) 45%, var(--border));
-  color: var(--text);
-}
-
-.v2-evidence-link.is-exp {
-  border-color: color-mix(in srgb, var(--success) 42%, var(--border));
-}
-
-.v2-skill-evidence-drawer {
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--border);
-}
-
-.v2-skill-evidence-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.v2-skill-evidence-item {
-  padding: 0.6rem 0.75rem;
-  border-radius: 0.6rem;
-  border: 1px solid var(--border);
-  background: var(--elevated);
-}
-
-.v2-skill-evidence-item-head {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 0.4rem;
-  margin-bottom: 0.35rem;
-}
-
-.v2-skill-evidence-item-head strong {
-  color: var(--text);
-  font-size: 0.88rem;
-}
-
-.v2-skill-evidence-item-refs {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.4rem;
+@media (hover: hover) and (pointer: fine) {
+  .v2-tech-pill:hover {
+    border-color: var(--primary);
+    transform: translateY(-1px);
+  }
 }
 
 /* ============================================================================
@@ -2465,15 +2558,33 @@ button:focus-visible,
 }
 
 @media (max-width: 899px) {
+  .v2-assistant-fab-wrap {
+    left: auto;
+    right: max(0.85rem, env(safe-area-inset-right));
+    bottom: max(0.85rem, env(safe-area-inset-bottom));
+  }
   .v2-assistant-fab {
     padding: 0.48rem 0.85rem;
     font-size: 0.82rem;
   }
 }
 
+@media (max-width: 479px) {
+  .v2-assistant-fab-wrap {
+    left: auto;
+    right: max(0.75rem, env(safe-area-inset-right));
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+  .v2-assistant-fab {
+    padding: 0.42rem 0.72rem;
+    font-size: 0.78rem;
+  }
+}
+
 @media (max-height: 460px) {
   .v2-assistant-fab-wrap {
-    left: max(0.65rem, env(safe-area-inset-left));
+    left: auto;
+    right: max(0.65rem, env(safe-area-inset-right));
     bottom: max(0.5rem, env(safe-area-inset-bottom));
   }
   .v2-assistant-fab {

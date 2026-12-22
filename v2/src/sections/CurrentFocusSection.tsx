@@ -13,11 +13,6 @@ export function CurrentFocusSection() {
     return null;
   }
 
-  const sectionTitle =
-    symphonix.fullTitle && symphonix.fullTitle.startsWith(symphonix.name)
-      ? symphonix.fullTitle
-      : `${symphonix.name} — ${symphonix.fullTitle ?? 'Intelligent GPU Inference & Governance Stack'}`;
-
   const prototypeItems =
     symphonix.prototypeCapabilities ?? symphonix.ownerReportedCapabilities ?? [];
 
@@ -33,28 +28,26 @@ export function CurrentFocusSection() {
       >
         <SectionHeader
           headingId="engineering-focus-heading"
-          eyebrow="/ CURRENT ENGINEERING FOCUS"
-          title={sectionTitle}
-          subtitle="Active engineering project in development rather than a completed production system."
+          eyebrow="/ CURRENTLY BUILDING"
+          title="Symphonix"
+          subtitle="Single-GPU inference scheduling, policy gates, and tamper-evident audit logging — actively in development."
         />
 
         <Card elevated className="v2-symphonix-banner">
-          <div className="v2-symphonix-head">
+          <div className="v2-symphonix-top-row">
             <div className="v2-symphonix-badges">
               <Badge tone="secondary">In Development</Badge>
               {symphonix.period ? (
                 <Badge tone="neutral">Since {formatIsoDate(symphonix.period)}</Badge>
               ) : null}
-              <Badge tone="primary">Single-GPU Inference &amp; Governance</Badge>
             </div>
-            <p className="v2-muted" style={{ margin: 0 }}>
-              {symphonix.description}
-            </p>
-            {symphonix.hardestDecision ? (
-              <p className="v2-symphonix-decision">
-                <strong>Architectural direction:</strong> {symphonix.hardestDecision}
-              </p>
-            ) : null}
+            <a
+              href={`/work/${symphonix.slug}`}
+              data-case-study-trigger={symphonix.slug}
+              className="v2-inline-link"
+            >
+              Read Engineering Brief →
+            </a>
           </div>
 
           <div className="v2-symphonix-columns">
@@ -62,25 +55,21 @@ export function CurrentFocusSection() {
               [
                 [
                   'Prototype Architecture',
-                  'Core workflow components and local guardrails built during initial prototyping.',
                   prototypeItems.map((item) => item.replace(/\s*\(reported in owner résumé[^)]*\)/i, '')),
                 ],
                 [
                   'Current Development Focus',
-                  'Active orchestration refinement and verification work in progress.',
                   symphonix.inDevelopmentCapabilities,
                 ],
                 [
                   'Planned Capabilities',
-                  'Roadmap architecture designed for multi-node scale and production telemetry.',
                   symphonix.plannedCapabilities,
                 ],
               ] as const
-            ).map(([heading, note, items]) =>
+            ).map(([heading, items]) =>
               items?.length ? (
                 <div key={heading} className="v2-symphonix-col">
                   <h3 className="v2-symphonix-col-title">{heading}</h3>
-                  <p className="v2-symphonix-col-note">{note}</p>
                   <ul className="v2-plain-list">
                     {items.map((item) => (
                       <li key={item}>{item}</li>
@@ -89,20 +78,6 @@ export function CurrentFocusSection() {
                 </div>
               ) : null
             )}
-          </div>
-
-          <div className="v2-symphonix-foot">
-            <div className="v2-tag-row" aria-label="Symphonix technology stack">
-              {symphonix.technologies.map((tech) => (
-                <Badge key={tech} tone="primary">
-                  {tech}
-                </Badge>
-              ))}
-            </div>
-            <p className="v2-muted" style={{ margin: 0, fontSize: '0.82rem' }}>
-              Status: Active engineering build. Prototype modules are distinguished above from
-              in-progress work and planned distributed capabilities.
-            </p>
           </div>
         </Card>
       </div>

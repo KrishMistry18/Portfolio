@@ -123,10 +123,10 @@ export function HeroSection({ onOpenResume }: HeroSectionProps) {
         <dl className="v2-hero-stats" aria-label="Verified academic and engineering metrics">
           {(
             [
-              ['Academic Standing', `${stats.cgpaLabel} CGPA`, `${education.degree} · Class of ${stats.graduationYear}`],
-              ['Industry Experience', `${stats.completedInternships} Internships`, `+${stats.completedTrainings} completed AI training program`],
-              ['Engineering Builds', `${stats.completedProjects} Projects`, `+${stats.inDevelopmentProjects} active in development (Symphonix)`],
-              ['Current Focus', 'GPU Governance', `Building Symphonix & graduating ${stats.graduationYear}`],
+              ['Academic Standing', `${stats.cgpaLabel} CGPA`, `${education.degree} · ${stats.graduationYear}`],
+              ['Experience', `${stats.completedInternships} Internships`, `+${stats.completedTrainings} AI training program`],
+              ['Engineering Work', `${stats.completedProjects} Completed`, `+${stats.inDevelopmentProjects} in development`],
+              ['Current Focus', 'Symphonix', `GPU governance & graduating ${stats.graduationYear}`],
             ] as const
           ).map(([label, val, note]) => (
             <div key={label} className="v2-stat-card">

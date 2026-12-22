@@ -40,7 +40,7 @@ export function CredentialCard({
         </div>
       ) : (
         <div className="v2-cred-thumb-placeholder" aria-hidden="true">
-          <span className="v2-mono-label">Metadata-Only Record</span>
+          <span className="v2-mono-label">Certificate Record</span>
         </div>
       )}
 
@@ -48,10 +48,7 @@ export function CredentialCard({
         <div className="v2-tag-row">
           <Badge tone={typeTone}>{typeLabel}</Badge>
           {item.groupedVariantCount > 1 ? (
-            <Badge tone="neutral">{item.groupedVariantCount} co-issuer variants</Badge>
-          ) : null}
-          {item.programLinkId ? (
-            <Badge tone="secondary">FlyRank AI Fluency Track</Badge>
+            <Badge tone="neutral">{item.groupedVariantCount} variants</Badge>
           ) : null}
         </div>
 
@@ -60,26 +57,12 @@ export function CredentialCard({
           {item.issuer} · {item.dateLabel}
         </p>
 
-        {item.projectName ? (
-          <p className="v2-cred-meta-line">
-            <span className="v2-meta-label">Entry Project:</span> {item.projectName}
+        {variant === 'directory' ? (
+          <p className="v2-cred-summary">{item.summary}</p>
+        ) : item.projectName ? (
+          <p className="v2-cred-summary">
+            Project: <strong>{item.projectName === 'HistoryGate' ? 'HistoryGate (now HeritageGuide)' : item.projectName}</strong>
           </p>
-        ) : null}
-
-        <p className="v2-cred-summary">{item.summary}</p>
-
-        {item.coIssuers && item.coIssuers.length > 0 ? (
-          <div className="v2-tag-row" aria-label="Co-issuers and partners">
-            {item.coIssuers.map((co) => (
-              <Badge key={co} tone="neutral">
-                {co}
-              </Badge>
-            ))}
-          </div>
-        ) : null}
-
-        {item.programAttributionNote ? (
-          <p className="v2-cred-note">{item.programAttributionNote}</p>
         ) : null}
 
         <div className="v2-cred-actions">
@@ -96,15 +79,9 @@ export function CredentialCard({
             </button>
           ) : (
             <span className="v2-cred-metadata-only">
-              Certificate preview unavailable
+              Preview unavailable
             </span>
           )}
-
-          {item.experienceId ? (
-            <a href="#experience" className="v2-inline-link v2-cred-exp-link">
-              See Experience ↑
-            </a>
-          ) : null}
         </div>
       </div>
     </Card>

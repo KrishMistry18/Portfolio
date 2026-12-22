@@ -67,7 +67,7 @@ export function CaseStudyView({
             <Badge tone={isInDev ? 'secondary' : 'success'}>
               {isInDev ? 'In Development' : 'Completed'}
             </Badge>
-            {project.featured ? <Badge tone="primary">Flagship</Badge> : null}
+            {project.featured ? <Badge tone="primary">Featured</Badge> : null}
             {project.periodLabel ? (
               <Badge tone="neutral">{project.periodLabel}</Badge>
             ) : null}
@@ -86,31 +86,46 @@ export function CaseStudyView({
             {project.subtitle ?? project.description}
           </p>
 
-          <div className="v2-flagship-actions" style={{ marginTop: '1.25rem' }}>
-            {project.repoAccess === 'public' && project.repoUrl ? (
-              <a
-                href={project.repoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="v2-btn v2-btn-primary"
-              >
-                <span>GitHub Repository</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            ) : null}
-
-            {project.demoStatus === 'live' && project.liveUrl ? (
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="v2-btn v2-btn-secondary"
-              >
-                <span>Open Live Demo</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            ) : null}
+          <div
+            className="v2-tag-row"
+            aria-label={`${project.name} technology stack`}
+            style={{ marginTop: '1rem' }}
+          >
+            {project.technologies.map((tech) => (
+              <Badge key={tech} tone="neutral">
+                {tech}
+              </Badge>
+            ))}
           </div>
+
+          {(project.repoAccess === 'public' && project.repoUrl) ||
+          (project.demoStatus === 'live' && project.liveUrl) ? (
+            <div className="v2-flagship-actions" style={{ marginTop: '1.25rem' }}>
+              {project.repoAccess === 'public' && project.repoUrl ? (
+                <a
+                  href={project.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="v2-btn v2-btn-primary"
+                >
+                  <span>GitHub Repository</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              ) : null}
+
+              {project.demoStatus === 'live' && project.liveUrl ? (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="v2-btn v2-btn-secondary"
+                >
+                  <span>Open Live Demo</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              ) : null}
+            </div>
+          ) : null}
 
           {project.demoStatus !== 'live' && project.demoStatusNote ? (
             <p className="v2-case-notice" role="note">
@@ -132,7 +147,7 @@ export function CaseStudyView({
               optimizedSrc={project.optimizedImagePath}
               alt={`${project.name} genuine application screenshot`}
               width={1280}
-              height={640}
+              height={720}
               loading="eager"
               fetchPriority="high"
               className="v2-project-img"
@@ -143,11 +158,11 @@ export function CaseStudyView({
         {caseStudy?.metrics && caseStudy.metrics.length > 0 ? (
           <section aria-labelledby="case-metrics-heading" className="v2-case-block">
             <h2 id="case-metrics-heading" className="v2-subsection-title">
-              Verified Engineering Metrics
+              Key Metrics
             </h2>
             <div className="v2-case-metrics-grid">
               {caseStudy.metrics.map((metric) => (
-                <Card key={metric.label} elevated>
+                <div key={metric.label} className="v2-case-metric-item">
                   <dl className="v2-stat-dl">
                     <dt className="v2-meta-label">{metric.label}</dt>
                     <dd className="v2-stat-val" style={{ margin: '0.2rem 0' }}>
@@ -157,24 +172,24 @@ export function CaseStudyView({
                       <FormattedText text={metric.context} />
                     </dd>
                   </dl>
-                </Card>
+                </div>
               ))}
             </div>
           </section>
         ) : null}
 
-        <div className="v2-case-two-col">
+        <div className="v2-case-two-col v2-case-block">
           <Card>
             <h2 className="v2-card-title">Project Overview</h2>
-            <p className="v2-muted">
+            <p className="v2-muted v2-case-narrative">
               <FormattedText text={caseStudy?.overview ?? project.description} />
             </p>
             {caseStudy?.problemStatement ? (
               <>
-                <h3 className="v2-card-title" style={{ marginTop: '0.75rem' }}>
+                <h3 className="v2-card-title" style={{ marginTop: '0.85rem' }}>
                   Problem &amp; Constraints
                 </h3>
-                <p className="v2-muted">
+                <p className="v2-muted v2-case-narrative">
                   <FormattedText text={caseStudy.problemStatement} />
                 </p>
               </>
@@ -183,14 +198,14 @@ export function CaseStudyView({
 
           <Card>
             <h2 className="v2-card-title">
-              {caseStudy ? 'Architecture & Solution' : 'Verified Highlights'}
+              {caseStudy ? 'Architecture & Solution' : 'Engineering Highlights'}
             </h2>
             {caseStudy ? (
-              <p className="v2-muted">
+              <p className="v2-muted v2-case-narrative">
                 <FormattedText text={caseStudy.solution} />
               </p>
             ) : null}
-            <ul className="v2-plain-list">
+            <ul className="v2-plain-list v2-case-narrative">
               {project.highlights.map((h) => (
                 <li key={h}>
                   <FormattedText text={h} />
@@ -198,7 +213,7 @@ export function CaseStudyView({
               ))}
             </ul>
             {project.hardestDecision ? (
-              <p className="v2-symphonix-decision" style={{ marginTop: '0.5rem' }}>
+              <p className="v2-symphonix-decision" style={{ marginTop: '0.65rem' }}>
                 <strong>Core technical trade-off:</strong>{' '}
                 <FormattedText text={project.hardestDecision} />
               </p>
@@ -219,10 +234,10 @@ export function CaseStudyView({
         ) : null}
 
         {caseStudy ? (
-          <div className="v2-case-two-col" style={{ marginTop: '1.5rem' }}>
+          <div className="v2-case-two-col v2-case-block">
             <Card>
               <h2 className="v2-card-title">Engineering Challenges</h2>
-              <ul className="v2-plain-list">
+              <ul className="v2-plain-list v2-case-narrative">
                 {caseStudy.engineeringChallenges.map((item) => (
                   <li key={item}>
                     <FormattedText text={item} />
@@ -233,7 +248,7 @@ export function CaseStudyView({
 
             <Card>
               <h2 className="v2-card-title">Technical Decisions</h2>
-              <ul className="v2-plain-list">
+              <ul className="v2-plain-list v2-case-narrative">
                 {caseStudy.technicalDecisions.map((item) => (
                   <li key={item}>
                     <FormattedText text={item} />
@@ -245,37 +260,34 @@ export function CaseStudyView({
         ) : null}
 
         {caseStudy?.futureImprovements?.length ? (
-          <Card elevated className="v2-case-block" >
-            <h2 className="v2-card-title">Next Engineering Steps</h2>
-            <ul className="v2-plain-list">
-              {caseStudy.futureImprovements.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </Card>
-        ) : null}
-
-        <Card className="v2-case-block">
-          <h2 className="v2-card-title">Technology Stack</h2>
-          <div className="v2-tag-row">
-            {project.technologies.map((tech) => (
-              <Badge key={tech} tone="primary">
-                {tech}
-              </Badge>
-            ))}
+          <div className="v2-case-reading-wrap v2-case-block">
+            <Card>
+              <h2 className="v2-card-title">Next Engineering Steps</h2>
+              <ul className="v2-plain-list v2-case-narrative">
+                {caseStudy.futureImprovements.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </Card>
           </div>
-        </Card>
+        ) : null}
 
         <nav className="v2-case-pager" aria-label="Case study pagination">
           {prevProject ? (
-            <a href={`/work/${prevProject.slug}`} className="v2-btn v2-btn-secondary">
+            <a
+              href={`/work/${prevProject.slug}`}
+              className="v2-btn v2-btn-secondary"
+            >
               <span>← {prevProject.name}</span>
             </a>
           ) : (
             <span />
           )}
           {nextProject ? (
-            <a href={`/work/${nextProject.slug}`} className="v2-btn v2-btn-secondary">
+            <a
+              href={`/work/${nextProject.slug}`}
+              className="v2-btn v2-btn-secondary"
+            >
               <span>{nextProject.name} →</span>
             </a>
           ) : null}

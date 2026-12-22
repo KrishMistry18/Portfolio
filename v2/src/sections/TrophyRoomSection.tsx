@@ -46,18 +46,18 @@ export function TrophyRoomSection({ onOpenViewer }: TrophyRoomSectionProps) {
       <div className="v2-container">
         <SectionHeader
           headingId="trophy-room-heading"
-          eyebrow="/ TROPHY ROOM & CERTIFICATIONS"
-          title="Honors, Competitions & Credentials"
-          subtitle="Selected competition awards, campus leadership recognitions, and redacted certificate previews organized without duplicate counting."
+          eyebrow="/ ACHIEVEMENTS & CERTIFICATIONS"
+          title="Achievements & Certifications"
+          subtitle="Competition awards, campus leadership recognitions, and selected course and internship certificates."
         />
 
         <div className="v2-trophy-tier">
           {galleryEnabled ? (
-            <ChunkErrorBoundary label="Trophy Room & certificate gallery">
+            <ChunkErrorBoundary label="Achievements & Certifications gallery">
               <Suspense
                 fallback={
                   <div className="v2-cred-directory-loading" role="status">
-                    Loading Trophy Room &amp; certificate gallery…
+                    Loading certificates…
                   </div>
                 }
               >
@@ -72,7 +72,7 @@ export function TrophyRoomSection({ onOpenViewer }: TrophyRoomSectionProps) {
                 onClick={activate}
                 data-testid="load-credential-directory"
               >
-                Explore Verified Credentials
+                Load Achievements &amp; Certifications
               </button>
             </div>
           )}

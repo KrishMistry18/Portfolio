@@ -53,9 +53,9 @@ export function ContactSection({ onOpenResume }: ContactSectionProps) {
 
         <div className="v2-contact-grid">
           <Card className="v2-contact-card" elevated>
-            <p className="v2-contact-kicker">Direct Professional Outreach</p>
+            <p className="v2-contact-kicker">Direct Outreach</p>
             <p className="v2-contact-meta-line">
-              {profile.location} · {education.degree} ({education.shortName}, Class of {education.graduationYear})
+              {profile.location} · {education.degree} ({education.shortName})
             </p>
 
             <div className="v2-contact-email-box">
@@ -134,8 +134,7 @@ export function ContactSection({ onOpenResume }: ContactSectionProps) {
                   {resume?.statusLabel ?? 'Public résumé copy · October 2026 · Update pending'}
                 </p>
                 <p className="v2-muted" style={{ fontSize: '0.82rem', margin: '0.2rem 0 0.75rem' }}>
-                  Redacted public copy ({resume?.pageCount ?? 2} pages). Interactive links stripped
-                  for privacy; open Summary for December 2026 project updates.
+                  Redacted public PDF ({resume?.pageCount ?? 2} pages); open Summary for latest project updates.
                 </p>
                 <div className="v2-contact-actions-row">
                   {onOpenResume ? (

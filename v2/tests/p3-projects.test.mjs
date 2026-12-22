@@ -76,9 +76,10 @@ test('project catalog preserves 12 unique slugs, 4 flagships in exact order, and
   const featured = getFeaturedProjects(publicGenerated);
   assert.deepEqual(
     featured.map((p) => p.name),
-    ['NIGHTWATCH', 'ImpactGlobe', 'HemiSphere', 'Symphonix']
+    ['Symphonix', 'ImpactGlobe', 'HemiSphere', 'HeritageGuide']
   );
-  assert.equal(featured[3].status, 'in-development');
+  assert.equal(featured[0].status, 'in-development');
+  assert.equal(featured[3].status, 'completed');
 
   const additional = getAdditionalProjects(publicGenerated);
   assert.equal(additional.length, 8);
@@ -160,8 +161,10 @@ test('rendered ProjectsSection & CaseStudyView enforce demo/repo safeguards and 
   assert.equal(sectionHtml.includes('KrishMistry18/DigiPlus'), false);
   assert.equal(sectionHtml.includes('KrishMistry18/Hemisphere'), false);
 
+  const nightwatchProj = publicGenerated.projects.find((p) => p.slug === 'nightwatch');
+  assert.ok(nightwatchProj);
   const nwHtml = await bundleAndRender('src/components/projects/CaseStudyView.tsx', 'CaseStudyView', {
-    project: publicGenerated.projects[0],
+    project: nightwatchProj,
     onBackToWork: () => {},
   });
   assert.match(nwHtml, /Back to Work/);
@@ -180,8 +183,10 @@ test('rendered ProjectsSection & CaseStudyView enforce demo/repo safeguards and 
   assert.match(crowdHtml, /Passkey-protected demo \(public preview unavailable\)\./);
   assert.equal(crowdHtml.includes('krishmistry18-crowdpulse.hf.space'), false);
 
+  const symProj = publicGenerated.projects.find((p) => p.slug === 'symphonix');
+  assert.ok(symProj);
   const symHtml = await bundleAndRender('src/components/projects/CaseStudyView.tsx', 'CaseStudyView', {
-    project: publicGenerated.projects[3],
+    project: symProj,
     onBackToWork: () => {},
   });
   assert.equal(symHtml.includes('Symphonix — Symphonix'), false);

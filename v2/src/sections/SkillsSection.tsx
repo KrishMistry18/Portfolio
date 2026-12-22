@@ -1,77 +1,106 @@
-import { useState } from 'react';
 import { getSkillCatalogCategories, profileData } from '../data/profile';
-import type { SkillClassification } from '../types/profile';
-import { SkillCategoryCard } from '../components/skills/SkillCategoryCard';
+import type { SkillCatalogItem } from '../types/profile';
+import { SkillCategoryCard, type SkillDomainGroup } from '../components/skills/SkillCategoryCard';
 import { SectionHeader } from '../components/ui/SectionHeader';
 
-export function SkillsSection() {
-  const categories = getSkillCatalogCategories(profileData);
-  const [filter, setFilter] = useState<'all' | SkillClassification>('all');
+function pickItems(
+  byCat: Map<string, SkillCatalogItem[]>,
+  picks: readonly { catId: string; names?: readonly string[]; onlyTechnology?: boolean }[]
+): SkillCatalogItem[] {
+  const out: SkillCatalogItem[] = [];
+  const seen = new Set<string>();
+  for (const pick of picks) {
+    const list = byCat.get(pick.catId) ?? [];
+    for (const item of list) {
+      if (pick.onlyTechnology && item.kind !== 'technology') continue;
+      if (pick.names && !pick.names.includes(item.name)) continue;
+      if (seen.has(item.id)) continue;
+      seen.add(item.id);
+      out.push(item);
+    }
+  }
+  return out;
+}
 
-  const allItems = categories.flatMap((c) => c.items);
-  const verifiedCount = allItems.filter((i) => i.classification === 'verified').length;
-  const foundationalCount = allItems.filter(
-    (i) => i.classification === 'foundational'
-  ).length;
+export function getSimplifiedSkillGroups(): SkillDomainGroup[] {
+  const categories = getSkillCatalogCategories(profileData);
+  const byCat = new Map(categories.map((c) => [c.id, c.items]));
+
+  const groups: SkillDomainGroup[] = [
+    {
+      id: 'programming-languages',
+      title: 'Programming Languages',
+      accent: 'blue',
+      items: pickItems(byCat, [{ catId: 'programming-languages' }]),
+    },
+    {
+      id: 'frontend',
+      title: 'Frontend',
+      accent: 'sky',
+      items: pickItems(byCat, [
+        { catId: 'frontend-engineering' },
+        { catId: 'interactive-graphics-realtime', names: ['Three.js', 'Leaflet', 'Recharts'] },
+      ]),
+    },
+    {
+      id: 'backend',
+      title: 'Backend',
+      accent: 'emerald',
+      items: pickItems(byCat, [
+        { catId: 'backend-api-development' },
+        { catId: 'interactive-graphics-realtime', names: ['WebRTC', 'Socket.IO'] },
+      ]),
+    },
+    {
+      id: 'ai-ml',
+      title: 'AI & Machine Learning',
+      accent: 'violet',
+      items: pickItems(byCat, [{ catId: 'ai-ml-cv', onlyTechnology: true }]),
+    },
+    {
+      id: 'databases',
+      title: 'Databases',
+      accent: 'amber',
+      items: pickItems(byCat, [{ catId: 'databases-data-eng' }]),
+    },
+    {
+      id: 'mobile',
+      title: 'Mobile Development',
+      accent: 'cyan',
+      items: pickItems(byCat, [
+        { catId: 'mobile-development', onlyTechnology: true },
+        { catId: 'ai-ml-cv', names: ['On-Device Inference'] },
+      ]),
+    },
+    {
+      id: 'tools-platforms',
+      title: 'Tools & Platforms',
+      accent: 'slate',
+      items: pickItems(byCat, [
+        { catId: 'developer-tools-deployment' },
+        { catId: 'interactive-graphics-realtime', names: ['WebGL', 'Web Workers'] },
+      ]),
+    },
+  ];
+  return groups.filter((g) => g.items.length > 0);
+}
+
+export function SkillsSection() {
+  const groups = getSimplifiedSkillGroups();
 
   return (
     <section id="skills" aria-labelledby="skills-heading" className="v2-section">
       <div className="v2-container">
         <SectionHeader
           headingId="skills-heading"
-          eyebrow="/ TECHNICAL TOOLKIT"
-          title="Engineering Stack & Verified Capabilities"
-          subtitle="Eight engineering domains distinguishing technologies proven across shipped projects and internships from coursework and foundational tooling."
+          eyebrow="/ TECHNICAL SKILLS"
+          title="Technical Skills"
+          subtitle="Core languages, frameworks, ML tooling, and platforms I build with."
         />
 
-        <div className="v2-skills-controls">
-          <div
-            className="v2-filter-bar"
-            role="group"
-            aria-label="Filter toolkit by evidence tier"
-          >
-            {(
-              [
-                ['all', 'All Domains', categories.length],
-                ['verified', 'Project & Internship Verified', verifiedCount],
-                ['foundational', 'Coursework & Foundational', foundationalCount],
-              ] as const
-            ).map(([key, label, count]) => (
-              <button
-                key={key}
-                type="button"
-                className={`v2-filter-btn ${filter === key ? 'is-active' : ''}`}
-                aria-pressed={filter === key}
-                onClick={() => setFilter(key)}
-              >
-                <span>{label}</span>
-                <span className="v2-filter-count">{count}</span>
-              </button>
-            ))}
-          </div>
-
-          <p className="v2-skills-legend">
-            <span>
-              <strong>Solid chips:</strong> Project or internship-verified
-            </span>
-            <span>·</span>
-            <span>
-              <strong>Dashed chips:</strong> Foundational / résumé-supported
-            </span>
-            <span>·</span>
-            <span>
-              <strong>(In Dev):</strong> Prototype in active development
-            </span>
-          </p>
-        </div>
-
-        <div className="v2-cards-grid">
-          {categories.map((category) => (
-            <SkillCategoryCard
-              key={category.id}
-              category={category}
-              classificationFilter={filter}
-            />
+        <div className="v2-skills-bento">
+          {groups.map((group) => (
+            <SkillCategoryCard key={group.id} group={group} />
           ))}
         </div>
       </div>

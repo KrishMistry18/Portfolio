@@ -231,139 +231,107 @@
   ],
   "projects": [
     {
-      "name": "NIGHTWATCH",
-      "slug": "nightwatch",
-      "fullTitle": "Telecom Network Intelligence & Operations Dashboard",
-      "subtitle": "Deterministic RAN KPI ingestion, outage clustering, and read-only NOC API",
-      "category": "data-engineering",
-      "status": "completed",
+      "name": "Symphonix",
+      "slug": "symphonix",
+      "fullTitle": "Symphonix — Intelligent GPU Inference & Governance Stack",
+      "subtitle": "Single-GPU inference scheduling, policy gates, and cryptographic audit trail",
+      "category": "ai-ml",
+      "status": "in-development",
       "featured": true,
-      "period": "2026-12",
-      "periodLabel": "Dec 2026",
-      "demoStatus": "degraded",
-      "demoStatusNote": "Live demo temporarily unavailable.",
-      "description": "Telecom Network Intelligence & Operations Dashboard for streaming KPI telemetry, deterministic outage analytics, and NOC monitoring.",
+      "period": "2026-08",
+      "periodLabel": "Aug 2026 – Present",
+      "demoStatus": "unavailable",
+      "demoStatusNote": "In development.",
+      "description": "Intelligent GPU inference scheduling and governance stack currently under active development.",
       "highlights": [
-        "Bounded streaming ingestion and deduplication pipeline backed by WAL-mode SQLite (~273k cleaned telemetry records; Phase 8 single-worker CLI benchmark > 44k rows/s on isolated DB).",
-        "14-endpoint read-only FastAPI REST service with Pydantic schemas and 12/12 independent verification checks.",
-        "React, TypeScript, Tailwind CSS, and Recharts NOC console packaged with Docker alongside a Streamlit fallback."
+        "FastAPI control plane and React operations UI designed for single-GPU inference orchestration.",
+        "Governance pipeline uniting authentication/RBAC with pre-inference PII & prompt-injection screening gates.",
+        "VRAM/memory-aware request scheduling paired with SHA-256 tamper-evident audit logging."
       ],
-      "hardestDecision": "Separated deterministic SQLite analytics and bounded API aggregation from the UI so large telemetry histories remain responsive without streaming raw rows to the browser.",
+      "hardestDecision": "Enforced synchronous pre-execution governance checks and SHA-256 log chaining before GPU queue dispatch so unverified prompts never consume scarce VRAM.",
+      "ownerReportedCapabilities": [
+        "FastAPI + React inference management platform and monitoring UI (reported in owner résumé, Aug 2026 – Present; public source verification pending)",
+        "User authentication and role-based access control (RBAC)",
+        "Sensitive-information (PII) and prompt-injection screening gates",
+        "Single-GPU request scheduling and GPU memory checks",
+        "SHA-256-based audit logs and automated tests covering core workflows"
+      ],
+      "inDevelopmentCapabilities": [
+        "End-to-end single-GPU inference orchestration refinements and governance policy hardening",
+        "Public documentation, verification harness, and reproducible benchmark capture"
+      ],
+      "plannedCapabilities": [
+        "Multi-node GPU scheduling across heterogeneous workers",
+        "Production deployment hardening and continuous live telemetry dashboards"
+      ],
       "caseStudy": {
-        "overview": "NIGHTWATCH is a network operations intelligence platform engineered to ingest noisy, out-of-order 5-minute radio access network (RAN) CSV telemetry, reconcile duplicate readings deterministically, and expose operational views through a typed FastAPI service and React console.",
-        "problemStatement": "Raw network telemetry streams frequently contain out-of-order rows, overlapping batch duplicates, counter resets, and inconsistent vendor scaling formats. Loading unaggregated batches directly in browser clients stalls responsiveness and produces inconsistent KPI calculations.",
-        "solution": "Built an offline chunked CSV ingestion and normalization pipeline (`src/ingest.py`, `src/db.py`) writing to SQLite in WAL mode via conditional UPSERT (`(cell_id, ts)` ordered by `ingest_seq`), paired with a read-only 14-endpoint FastAPI server (`backend/`) and a virtualized React TypeScript console (`frontend/`).",
+        "overview": "Symphonix explores governance-first LLM serving on constrained single-GPU compute: placing identity, RBAC, content-safety inspection, VRAM admission control, and tamper-evident audit logging ahead of inference execution.",
+        "problemStatement": "Self-hosted inference endpoints often treat GPU request queuing and security governance as separate concerns, allowing oversized payloads or uninspected prompts to exhaust VRAM or bypass compliance logging.",
+        "solution": "Prototyping an integrated FastAPI orchestration layer and React inspection dashboard where every request traverses auth/RBAC, PII and prompt-injection filters, and live GPU memory validation before entering the scheduler queue.",
         "architecture": {
-          "summary": "Layered ETL, SQLite storage, read-only REST API, and dual UI delivery.",
+          "summary": "Layered request governance, single-GPU scheduling prototype, and planned distributed scheduler.",
           "layers": [
             {
-              "id": "ingest",
-              "label": "Streaming CSV Ingest",
-              "detail": "Chunked parsing, vendor unit normalization, multiprocessing & conditional UPSERT",
-              "status": "implemented"
+              "id": "gate",
+              "label": "Auth, RBAC & Safety Gates",
+              "detail": "Identity checks, role permissions, PII detection & prompt-injection filtering (Prototype)",
+              "status": "in-development"
             },
             {
-              "id": "storage",
-              "label": "SQLite WAL Store",
-              "detail": "Indexed `(cell_id, ts)` telemetry store with deterministic tie-breaking",
-              "status": "implemented"
+              "id": "sched",
+              "label": "Single-GPU Memory Scheduler",
+              "detail": "Queue admission & VRAM availability verification before dispatch (Prototype)",
+              "status": "in-development"
             },
             {
-              "id": "analytics",
-              "label": "Analytics Modules",
-              "detail": "Traffic deltas, contiguous outage clustering, PRB stats & sleeping-cell detection",
-              "status": "implemented"
+              "id": "audit",
+              "label": "SHA-256 Audit & React UI",
+              "detail": "Cryptographic audit trail & FastAPI/React status views (Prototype)",
+              "status": "in-development"
             },
             {
-              "id": "api",
-              "label": "FastAPI REST API",
-              "detail": "14 typed read-only endpoints + Pydantic response schemas (`backend/routes.py`)",
-              "status": "implemented"
-            },
-            {
-              "id": "ui",
-              "label": "React + TS NOC Console",
-              "detail": "Enterprise Tailwind + Recharts UI, Docker build & Streamlit fallback",
-              "status": "implemented"
+              "id": "cluster",
+              "label": "Multi-Node GPU Workers",
+              "detail": "Cross-node scheduling & continuous live cluster telemetry",
+              "status": "planned"
             }
           ],
           "flows": [
             {
-              "from": "ingest",
-              "to": "storage",
-              "label": "Conditional UPSERT"
+              "from": "gate",
+              "to": "sched",
+              "label": "Cleared requests"
             },
             {
-              "from": "storage",
-              "to": "analytics",
-              "label": "Indexed KPI queries"
+              "from": "sched",
+              "to": "audit",
+              "label": "Execution & SHA-256 log"
             },
             {
-              "from": "analytics",
-              "to": "api",
-              "label": "Aggregated JSON DTOs"
-            },
-            {
-              "from": "api",
-              "to": "ui",
-              "label": "Typed REST responses"
+              "from": "sched",
+              "to": "cluster",
+              "label": "Future multi-node dispatch"
             }
           ]
         },
         "engineeringChallenges": [
-          "Reconciling duplicate `(cell_id, ts)` telemetry rows arrival-independently using sequential ingestion tie-breakers.",
-          "Handling 64-bit counter resets during multi-day rollover intervals without negative traffic spikes.",
-          "Normalizing mismatched vendor percentage vs. ratio scales safely during streaming ingestion."
+          "Balancing pre-inference PII and injection inspection latency against interactive response expectations.",
+          "Designing deterministic GPU memory reservation checks before multi-node worker distribution exists."
         ],
         "technicalDecisions": [
-          "Selected WAL-mode SQLite with conditional `UPSERT` and indexed read views rather than loading full CSV series into client memory.",
-          "Built a zero-`src`-import independent CSV verification oracle (`scripts/verify_independent.py`) to cross-check analytics independently.",
-          "Enforced read-only FastAPI endpoints with Pydantic schemas so heavy aggregation stays bounded server-side."
-        ],
-        "metrics": [
-          {
-            "value": "~273K",
-            "label": "Clean KPI Records",
-            "context": "Cleaned telemetry rows persisted after deterministic deduplication (`FINAL_COMPLIANCE_AUDIT.md`, rev `20415e6`)"
-          },
-          {
-            "value": "58,514 rows/s",
-            "label": "Peak CLI Ingest",
-            "context": "Single-worker Phase 8 CLI benchmark on an isolated temporary DB (`>44K rows/s` target)"
-          },
-          {
-            "value": "14",
-            "label": "FastAPI REST Endpoints",
-            "context": "Read-only typed routes documented in `backend/routes.py`"
-          },
-          {
-            "value": "12 / 12",
-            "label": "Oracle Verification",
-            "context": "Independent verification checks passing in `scripts/verify_independent.py`"
-          },
-          {
-            "value": "25",
-            "label": "Documented Pytest Checks",
-            "context": "Automated tests recorded at Phase 8 audit revision `20415e6`"
-          }
+          "Stabilizing single-GPU governance, SHA-256 logging, and reproducible tests prior to distributed scheduling.",
+          "Keeping security gates and audit recording inside the FastAPI control path rather than optional sidecars."
         ],
         "futureImprovements": [
-          "Attach managed PostgreSQL/Timescale backing storage for the hosted Render deployment so DB state persists across restarts.",
-          "Add incremental streaming webhook ingestion alongside scheduled CLI batch loads."
+          "Publish source documentation and reproducible single-GPU latency/throughput benchmarks.",
+          "Extend the scheduler to coordinate heterogeneous multi-GPU worker pools."
         ]
       },
       "technologies": [
         "Python",
         "FastAPI",
-        "React",
-        "TypeScript",
-        "SQLite",
-        "Tailwind CSS",
-        "Recharts",
-        "Docker"
-      ],
-      "liveUrl": "https://nightwatch-5cpu.onrender.com/",
-      "repoUrl": "https://github.com/KrishMistry18/DigiPlus"
+        "React"
+      ]
     },
     {
       "name": "ImpactGlobe",
@@ -376,7 +344,7 @@
       "period": "2026-05",
       "periodLabel": "Apr – May 2026",
       "demoStatus": "live",
-      "description": "Real-time geopolitical and financial intelligence dashboard with a 3D globe.",
+      "description": "Real-time geopolitical monitor with synchronized 3D globe, live news extraction, environmental overlays, and FX telemetry.",
       "highlights": [
         "Dual Three.js 3D globe (animated ripple markers) and interactive Leaflet 2D map view.",
         "Google Gemini 2.0 Flash RSS pipeline classifying geopolitical events with structured Forex pair impacts.",
@@ -557,107 +525,166 @@
       "optimizedImagePath": "assets/projects/hemisphere.webp"
     },
     {
-      "name": "Symphonix",
-      "slug": "symphonix",
-      "fullTitle": "Symphonix — Intelligent GPU Inference & Governance Stack",
-      "subtitle": "Single-GPU inference scheduling, policy gates, and cryptographic audit trail",
-      "category": "ai-ml",
-      "status": "in-development",
+      "name": "HeritageGuide",
+      "slug": "heritageguide",
+      "fullTitle": "Interactive Heritage Discovery & Route Planning Platform",
+      "subtitle": "Django + Leaflet mapping, Redis route caching (formerly HistoryGate)",
+      "category": "full-stack",
+      "status": "completed",
       "featured": true,
-      "period": "2026-08",
-      "periodLabel": "Aug 2026 – Present",
-      "demoStatus": "unavailable",
-      "demoStatusNote": "In development.",
-      "description": "Intelligent GPU inference scheduling and governance stack currently under active development.",
+      "demoStatus": "live",
+      "description": "Interactive heritage discovery and route-planning platform with slot booking and live visitor reviews.",
       "highlights": [
-        "FastAPI control plane and React operations UI designed for single-GPU inference orchestration.",
-        "Governance pipeline uniting authentication/RBAC with pre-inference PII & prompt-injection screening gates.",
-        "VRAM/memory-aware request scheduling paired with SHA-256 tamper-evident audit logging."
+        "Dynamic map integration using Leaflet and OpenStreetMap.",
+        "Full-stack Django architecture with slot booking, auth, and Firebase real-time reviews."
       ],
-      "hardestDecision": "Enforced synchronous pre-execution governance checks and SHA-256 log chaining before GPU queue dispatch so unverified prompts never consume scarce VRAM.",
-      "ownerReportedCapabilities": [
-        "FastAPI + React inference management platform and monitoring UI (reported in owner résumé, Aug 2026 – Present; public source verification pending)",
-        "User authentication and role-based access control (RBAC)",
-        "Sensitive-information (PII) and prompt-injection screening gates",
-        "Single-GPU request scheduling and GPU memory checks",
-        "SHA-256-based audit logs and automated tests covering core workflows"
+      "hardestDecision": "Integrated OpenRouteService APIs and cached frequent routes in Redis to cut API cost and latency.",
+      "technologies": [
+        "Django 5",
+        "Leaflet",
+        "Firebase",
+        "Redis",
+        "OpenRouteService APIs"
       ],
-      "inDevelopmentCapabilities": [
-        "End-to-end single-GPU inference orchestration refinements and governance policy hardening",
-        "Public documentation, verification harness, and reproducible benchmark capture"
+      "liveUrl": "https://heritage-guide.vercel.app/",
+      "repoUrl": "https://github.com/KrishMistry18/HeritageGuide",
+      "imagePath": "assets/projects/heritageguide.png",
+      "optimizedImagePath": "assets/projects/heritageguide.webp"
+    },
+    {
+      "name": "NIGHTWATCH",
+      "slug": "nightwatch",
+      "fullTitle": "Telecom Network Intelligence & Operations Dashboard",
+      "subtitle": "Deterministic RAN KPI ingestion, outage clustering, and read-only NOC API",
+      "category": "data-engineering",
+      "status": "completed",
+      "featured": false,
+      "period": "2026-12",
+      "periodLabel": "Dec 2026",
+      "demoStatus": "degraded",
+      "demoStatusNote": "Live demo temporarily unavailable.",
+      "description": "Telecom Network Intelligence & Operations Dashboard for streaming KPI telemetry, deterministic outage analytics, and NOC monitoring.",
+      "highlights": [
+        "Bounded streaming ingestion and deduplication pipeline backed by WAL-mode SQLite (~273k cleaned telemetry records; Phase 8 single-worker CLI benchmark > 44k rows/s on isolated DB).",
+        "14-endpoint read-only FastAPI REST service with Pydantic schemas and 12/12 independent verification checks.",
+        "React, TypeScript, Tailwind CSS, and Recharts NOC console packaged with Docker alongside a Streamlit fallback."
       ],
-      "plannedCapabilities": [
-        "Multi-node GPU scheduling across heterogeneous workers",
-        "Production deployment hardening and continuous live telemetry dashboards"
-      ],
+      "hardestDecision": "Separated deterministic SQLite analytics and bounded API aggregation from the UI so large telemetry histories remain responsive without streaming raw rows to the browser.",
       "caseStudy": {
-        "overview": "Symphonix explores governance-first LLM serving on constrained single-GPU compute: placing identity, RBAC, content-safety inspection, VRAM admission control, and tamper-evident audit logging ahead of inference execution.",
-        "problemStatement": "Self-hosted inference endpoints often treat GPU request queuing and security governance as separate concerns, allowing oversized payloads or uninspected prompts to exhaust VRAM or bypass compliance logging.",
-        "solution": "Prototyping an integrated FastAPI orchestration layer and React inspection dashboard where every request traverses auth/RBAC, PII and prompt-injection filters, and live GPU memory validation before entering the scheduler queue.",
+        "overview": "NIGHTWATCH is a network operations intelligence platform engineered to ingest noisy, out-of-order 5-minute radio access network (RAN) CSV telemetry, reconcile duplicate readings deterministically, and expose operational views through a typed FastAPI service and React console.",
+        "problemStatement": "Raw network telemetry streams frequently contain out-of-order rows, overlapping batch duplicates, counter resets, and inconsistent vendor scaling formats. Loading unaggregated batches directly in browser clients stalls responsiveness and produces inconsistent KPI calculations.",
+        "solution": "Built an offline chunked CSV ingestion and normalization pipeline (`src/ingest.py`, `src/db.py`) writing to SQLite in WAL mode via conditional UPSERT (`(cell_id, ts)` ordered by `ingest_seq`), paired with a read-only 14-endpoint FastAPI server (`backend/`) and a virtualized React TypeScript console (`frontend/`).",
         "architecture": {
-          "summary": "Layered request governance, single-GPU scheduling prototype, and planned distributed scheduler.",
+          "summary": "Layered ETL, SQLite storage, read-only REST API, and dual UI delivery.",
           "layers": [
             {
-              "id": "gate",
-              "label": "Auth, RBAC & Safety Gates",
-              "detail": "Identity checks, role permissions, PII detection & prompt-injection filtering (Prototype)",
-              "status": "in-development"
+              "id": "ingest",
+              "label": "Streaming CSV Ingest",
+              "detail": "Chunked parsing, vendor unit normalization, multiprocessing & conditional UPSERT",
+              "status": "implemented"
             },
             {
-              "id": "sched",
-              "label": "Single-GPU Memory Scheduler",
-              "detail": "Queue admission & VRAM availability verification before dispatch (Prototype)",
-              "status": "in-development"
+              "id": "storage",
+              "label": "SQLite WAL Store",
+              "detail": "Indexed `(cell_id, ts)` telemetry store with deterministic tie-breaking",
+              "status": "implemented"
             },
             {
-              "id": "audit",
-              "label": "SHA-256 Audit & React UI",
-              "detail": "Cryptographic audit trail & FastAPI/React status views (Prototype)",
-              "status": "in-development"
+              "id": "analytics",
+              "label": "Analytics Modules",
+              "detail": "Traffic deltas, contiguous outage clustering, PRB stats & sleeping-cell detection",
+              "status": "implemented"
             },
             {
-              "id": "cluster",
-              "label": "Multi-Node GPU Workers",
-              "detail": "Cross-node scheduling & continuous live cluster telemetry",
-              "status": "planned"
+              "id": "api",
+              "label": "FastAPI REST API",
+              "detail": "14 typed read-only endpoints + Pydantic response schemas (`backend/routes.py`)",
+              "status": "implemented"
+            },
+            {
+              "id": "ui",
+              "label": "React + TS NOC Console",
+              "detail": "Enterprise Tailwind + Recharts UI, Docker build & Streamlit fallback",
+              "status": "implemented"
             }
           ],
           "flows": [
             {
-              "from": "gate",
-              "to": "sched",
-              "label": "Cleared requests"
+              "from": "ingest",
+              "to": "storage",
+              "label": "Conditional UPSERT"
             },
             {
-              "from": "sched",
-              "to": "audit",
-              "label": "Execution & SHA-256 log"
+              "from": "storage",
+              "to": "analytics",
+              "label": "Indexed KPI queries"
             },
             {
-              "from": "sched",
-              "to": "cluster",
-              "label": "Future multi-node dispatch"
+              "from": "analytics",
+              "to": "api",
+              "label": "Aggregated JSON DTOs"
+            },
+            {
+              "from": "api",
+              "to": "ui",
+              "label": "Typed REST responses"
             }
           ]
         },
         "engineeringChallenges": [
-          "Balancing pre-inference PII and injection inspection latency against interactive response expectations.",
-          "Designing deterministic GPU memory reservation checks before multi-node worker distribution exists."
+          "Reconciling duplicate `(cell_id, ts)` telemetry rows arrival-independently using sequential ingestion tie-breakers.",
+          "Handling 64-bit counter resets during multi-day rollover intervals without negative traffic spikes.",
+          "Normalizing mismatched vendor percentage vs. ratio scales safely during streaming ingestion."
         ],
         "technicalDecisions": [
-          "Stabilizing single-GPU governance, SHA-256 logging, and reproducible tests prior to distributed scheduling.",
-          "Keeping security gates and audit recording inside the FastAPI control path rather than optional sidecars."
+          "Selected WAL-mode SQLite with conditional `UPSERT` and indexed read views rather than loading full CSV series into client memory.",
+          "Built a zero-`src`-import independent CSV verification oracle (`scripts/verify_independent.py`) to cross-check analytics independently.",
+          "Enforced read-only FastAPI endpoints with Pydantic schemas so heavy aggregation stays bounded server-side."
+        ],
+        "metrics": [
+          {
+            "value": "~273K",
+            "label": "Clean KPI Records",
+            "context": "Cleaned telemetry rows persisted after deterministic deduplication (`FINAL_COMPLIANCE_AUDIT.md`, rev `20415e6`)"
+          },
+          {
+            "value": "58,514 rows/s",
+            "label": "Peak CLI Ingest",
+            "context": "Single-worker Phase 8 CLI benchmark on an isolated temporary DB (`>44K rows/s` target)"
+          },
+          {
+            "value": "14",
+            "label": "FastAPI REST Endpoints",
+            "context": "Read-only typed routes documented in `backend/routes.py`"
+          },
+          {
+            "value": "12 / 12",
+            "label": "Oracle Verification",
+            "context": "Independent verification checks passing in `scripts/verify_independent.py`"
+          },
+          {
+            "value": "25",
+            "label": "Documented Pytest Checks",
+            "context": "Automated tests recorded at Phase 8 audit revision `20415e6`"
+          }
         ],
         "futureImprovements": [
-          "Publish source documentation and reproducible single-GPU latency/throughput benchmarks.",
-          "Extend the scheduler to coordinate heterogeneous multi-GPU worker pools."
+          "Attach managed PostgreSQL/Timescale backing storage for the hosted Render deployment so DB state persists across restarts.",
+          "Add incremental streaming webhook ingestion alongside scheduled CLI batch loads."
         ]
       },
       "technologies": [
         "Python",
         "FastAPI",
-        "React"
-      ]
+        "React",
+        "TypeScript",
+        "SQLite",
+        "Tailwind CSS",
+        "Recharts",
+        "Docker"
+      ],
+      "liveUrl": "https://nightwatch-5cpu.onrender.com/",
+      "repoUrl": "https://github.com/KrishMistry18/DigiPlus"
     },
     {
       "name": "TransitOps",
@@ -768,33 +795,6 @@
       "repoUrl": "https://github.com/KrishMistry18/ChessAnalyzer",
       "imagePath": "assets/projects/chessanalyzer.png",
       "optimizedImagePath": "assets/projects/chessanalyzer.webp"
-    },
-    {
-      "name": "HeritageGuide",
-      "slug": "heritageguide",
-      "fullTitle": "Interactive Heritage Discovery & Route Planning Platform",
-      "subtitle": "Django + Leaflet mapping, OpenRouteService caching, and slot booking",
-      "category": "full-stack",
-      "status": "completed",
-      "featured": false,
-      "demoStatus": "live",
-      "description": "Interactive map with routing.",
-      "highlights": [
-        "Dynamic map integration using Leaflet and OpenStreetMap.",
-        "Full-stack Django architecture with slot booking, auth, and Firebase real-time reviews."
-      ],
-      "hardestDecision": "Integrated OpenRouteService APIs and cached frequent routes in Redis to cut API cost and latency.",
-      "technologies": [
-        "Django 5",
-        "Leaflet",
-        "Firebase",
-        "Redis",
-        "OpenRouteService APIs"
-      ],
-      "liveUrl": "https://heritage-guide.vercel.app/",
-      "repoUrl": "https://github.com/KrishMistry18/HeritageGuide",
-      "imagePath": "assets/projects/heritageguide.png",
-      "optimizedImagePath": "assets/projects/heritageguide.webp"
     },
     {
       "name": "EduCycle",
@@ -1927,10 +1927,10 @@
       "end": "2026-05",
       "status": "completed",
       "tenureLabel": "Mar 2025 – May 2026 · AY 2025–26 Recognition",
-      "summary": "Led SFIT's National Service Scheme student unit across Academic Year 2025–26, coordinating community programs and SAMADHAN 2026.",
+      "summary": "Led 50+ student volunteers across SFIT’s National Service Scheme unit during Academic Year 2025–26, coordinating community programs and SAMADHAN 2026.",
       "highlights": [
-        "Awarded Certificate of Appreciation for serving as NSS Head of SFIT during Academic Year 2025–26.",
-        "Co-organized SAMADHAN 2026 — Inter-Collegiate Ideathon at SFIT.",
+        "Led 50+ student volunteers as NSS Head of SFIT during Academic Year 2025–26 (Certificate of Appreciation).",
+        "Co-organized SAMADHAN 2026 — Inter-Collegiate Ideathon at SFIT with 100+ participants in partnership with 3 NGOs.",
         "Completed the 7-day NSS Special Camp (9–15 December 2025) at Naik Foundation, Tandulwadi, Saphale, Maharashtra during this unit service."
       ],
       "supportedEvents": [
@@ -2108,7 +2108,7 @@
       "category": "competitions",
       "credentialType": "competition-award",
       "evidenceStatus": "document-inspected",
-      "redactionStatus": "redacted",
+      "redactionStatus": "cleared",
       "featuredHonor": true,
       "honorRank": 1,
       "issuedDate": "2025-04-05",
@@ -2121,8 +2121,8 @@
       "width": 560,
       "height": 390,
       "altText": "Colloquium 2025 Second Prize Certificate of Excellence awarded to Krish Mistry for HistoryGate, with signatory details redacted",
-      "summary": "Certificate of Excellence awarding Second Prize for the competition entry HistoryGate at COLLOQUIUM'25 (IT for Good Governance).",
-      "redactionNote": "Official signatures and signatory names permanently redacted from public preview.",
+      "summary": "Secured Second Prize at Colloquium ’25 (IT for Good Governance) for HistoryGate (now HeritageGuide), organized by the Department of Information Technology at SFIT on 4–5 April 2025.",
+      "redactionNote": "Institutional certificate preview with original signatures intact and EXIF/XMP metadata stripped.",
       "groupedVariantCount": 1
     },
     {
@@ -2132,7 +2132,7 @@
       "category": "leadership-service",
       "credentialType": "leadership-recognition",
       "evidenceStatus": "document-inspected",
-      "redactionStatus": "redacted",
+      "redactionStatus": "cleared",
       "featuredHonor": true,
       "honorRank": 2,
       "issuedDate": null,
@@ -2145,7 +2145,7 @@
       "height": 530,
       "altText": "SFIT National Service Scheme Head appreciation certificate for Academic Year 2025–26, with signatures redacted",
       "summary": "Certificate of Appreciation recognizing leadership as NSS Head of St. Francis Institute of Technology for Academic Year 2025–26.",
-      "redactionNote": "Institutional signatory blocks permanently redacted.",
+      "redactionNote": "Institutional certificate preview with original signatures intact and EXIF/XMP metadata stripped.",
       "groupedVariantCount": 1
     },
     {
@@ -2155,7 +2155,7 @@
       "category": "leadership-service",
       "credentialType": "leadership-recognition",
       "evidenceStatus": "document-inspected",
-      "redactionStatus": "redacted",
+      "redactionStatus": "cleared",
       "featuredHonor": true,
       "honorRank": 3,
       "issuedDate": null,
@@ -2166,8 +2166,8 @@
       "width": 595,
       "height": 435,
       "altText": "SAMADHAN 2026 Inter-Collegiate Ideathon organizer Certificate of Appreciation, with signatures redacted",
-      "summary": "Certificate of Appreciation for organizing SAMADHAN 2026, SFIT's inter-collegiate ideathon.",
-      "redactionNote": "Official signatures permanently redacted.",
+      "summary": "Certificate of Appreciation for organizing SAMADHAN 2026 — Inter-Collegiate Ideathon at SFIT (100+ participants across 3 NGO partnerships).",
+      "redactionNote": "Institutional certificate preview with original signatures intact and EXIF/XMP metadata stripped.",
       "groupedVariantCount": 1
     },
     {
@@ -2193,7 +2193,7 @@
       "height": 801,
       "altText": "Google Student Ambassador Program 2026 Semester 1 Certificate of Participation, with QR code and signatures redacted",
       "summary": "Certificate of Participation recognizing active contribution as a Google Student Ambassador during Semester 1.",
-      "redactionNote": "Verification QR code and third-party signatures permanently redacted.",
+      "redactionNote": "Original signatures preserved; only verification QR code, certificate ID, or personal identifier is masked cleanly with metadata stripped.",
       "groupedVariantCount": 1
     },
     {
@@ -2218,7 +2218,7 @@
       "height": 450,
       "altText": "Google Cloud Gen AI Academy APAC 2026 Cohort 2 Certificate of Completion, with certificate ID redacted",
       "summary": "Hands-on completion credential focused on data, analytics, and intelligent AI systems on Google Cloud.",
-      "redactionNote": "Certificate verification ID permanently redacted.",
+      "redactionNote": "Original signatures preserved; only verification QR code, certificate ID, or personal identifier is masked cleanly with metadata stripped.",
       "groupedVariantCount": 1
     },
     {
@@ -2243,7 +2243,7 @@
       "height": 450,
       "altText": "ISRO Bharatiya Antariksh Hackathon 2026 Certificate of Participation, with certificate ID redacted",
       "summary": "Certificate of Participation recognizing successful national space challenge idea submission.",
-      "redactionNote": "Certificate verification ID permanently redacted.",
+      "redactionNote": "Original signatures preserved; only verification QR code, certificate ID, or personal identifier is masked cleanly with metadata stripped.",
       "groupedVariantCount": 1
     },
     {
@@ -2265,7 +2265,7 @@
       "height": 849,
       "altText": "India College Chess Championship Autumn 2026 Certificate of Participation in Division 20 representing SFIT, with signatures and ID redacted",
       "summary": "Represented St. Francis Institute of Technology in Division 20 across an event-wide field of 1,500+ players from 165 colleges across India.",
-      "redactionNote": "Verification ID and third-party signatory blocks permanently redacted.",
+      "redactionNote": "Original signatures preserved; only verification QR code, certificate ID, or personal identifier is masked cleanly with metadata stripped.",
       "groupedVariantCount": 1
     },
     {
@@ -2278,7 +2278,7 @@
       "category": "competitions",
       "credentialType": "competition-participation",
       "evidenceStatus": "document-inspected",
-      "redactionStatus": "redacted",
+      "redactionStatus": "cleared",
       "issuedDate": "2026-04-11",
       "dateLabel": "10–11 April 2026",
       "sortDate": "2026-04-11",
@@ -2289,7 +2289,7 @@
       "height": 651,
       "altText": "Colloquium 2026 Certificate of Participation on 10–11 April 2026, with signatures redacted",
       "summary": "Certificate of Participation in COLLOQUIUM'26 (IT for Smart Mobility) organized by the Department of IT, SFIT.",
-      "redactionNote": "Official signatures permanently redacted.",
+      "redactionNote": "Institutional certificate preview with original signatures intact and EXIF/XMP metadata stripped.",
       "groupedVariantCount": 1
     },
     {
@@ -2304,7 +2304,7 @@
       "category": "competitions",
       "credentialType": "event-participation",
       "evidenceStatus": "document-inspected",
-      "redactionStatus": "redacted",
+      "redactionStatus": "cleared",
       "issuedDate": "2024-03-13",
       "dateLabel": "13 March 2024",
       "sortDate": "2024-03-13",
@@ -2315,7 +2315,7 @@
       "height": 502,
       "altText": "PRAYAS 2024 Project Exhibition Certificate of Participation on 13 March 2024, with signatures redacted",
       "summary": "First-year Information Technology project exhibition participation organized with ISTE, IEEE Bombay Section, and IIC.",
-      "redactionNote": "Official signatures permanently redacted.",
+      "redactionNote": "Institutional certificate preview with original signatures intact and EXIF/XMP metadata stripped.",
       "groupedVariantCount": 1
     },
     {
@@ -2339,7 +2339,7 @@
       "height": 848,
       "altText": "University of Mumbai National Service Scheme Volunteer and 7-day Special Camp certificate, with serial number, family name, and signatures redacted",
       "summary": "National Service Scheme social service from 2024 to 2026 plus the 7-day Special Camp (9–15 December 2025) at Naik Foundation, Tandulwadi, Saphale, Maharashtra.",
-      "redactionNote": "Certificate serial number, family name, and all five official signatures permanently redacted.",
+      "redactionNote": "Original signatures preserved; only verification QR code, certificate ID, or personal identifier is masked cleanly with metadata stripped.",
       "groupedVariantCount": 1
     },
     {
@@ -2352,7 +2352,7 @@
       "category": "leadership-service",
       "credentialType": "volunteer-recognition",
       "evidenceStatus": "document-inspected",
-      "redactionStatus": "redacted",
+      "redactionStatus": "cleared",
       "issuedDate": "2025-04-05",
       "dateLabel": "4–5 April 2025",
       "sortDate": "2025-04-05",
@@ -2363,7 +2363,7 @@
       "height": 665,
       "altText": "Colloquium 2025 Volunteering Certificate of Appreciation on 4–5 April 2025, with signatures redacted",
       "summary": "Certificate of Appreciation for volunteering during COLLOQUIUM'25 (distinct from the Second Prize competition award).",
-      "redactionNote": "Official signatures permanently redacted.",
+      "redactionNote": "Institutional certificate preview with original signatures intact and EXIF/XMP metadata stripped.",
       "groupedVariantCount": 1
     },
     {
@@ -2674,7 +2674,7 @@
       "height": 672,
       "altText": "DevTown and GDG on Campus CSMU Machine Learning Mastery Bootcamp certificate dated 2 June 2026, with signature and QR code redacted",
       "summary": "Three co-issued certificates (DevTown, GDG CSMU, MSC GNIT) grouped into one verified learning program.",
-      "redactionNote": "Founder signature, QR code, and verification URLs permanently redacted.",
+      "redactionNote": "Original signatures preserved; only verification QR code, certificate ID, or personal identifier is masked cleanly with metadata stripped.",
       "groupedVariantCount": 3,
       "variants": [
         {
@@ -2730,7 +2730,7 @@
       "height": 707,
       "altText": "DevTown and GDG on Campus VIT-AP NoSQL Ninjas MongoDB certificate dated 6 September 2025, with signature and QR code redacted",
       "summary": "Three co-issued certificates (DevTown, GDG VIT-AP, MSC MSIT) grouped into one verified NoSQL bootcamp program.",
-      "redactionNote": "Founder signature, QR code, and verification URLs permanently redacted.",
+      "redactionNote": "Original signatures preserved; only verification QR code, certificate ID, or personal identifier is masked cleanly with metadata stripped.",
       "groupedVariantCount": 3,
       "variants": [
         {
@@ -2785,7 +2785,7 @@
       "height": 672,
       "altText": "DevTown Web Auth Intensive certificate dated 3 October 2025, with signature and QR code redacted",
       "summary": "Three co-issued certificates dated 3 October 2025 covering web authentication and application security fundamentals.",
-      "redactionNote": "Founder signature, QR code, and verification URLs permanently redacted.",
+      "redactionNote": "Original signatures preserved; only verification QR code, certificate ID, or personal identifier is masked cleanly with metadata stripped.",
       "groupedVariantCount": 3,
       "variants": [
         {
@@ -2836,7 +2836,7 @@
       "height": 840,
       "altText": "NoviTech R&D Data Analytics Bootcamp Certificate of Completion dated 7 June 2026, with signatures and ID redacted",
       "summary": "Completed the 3-hour Data Analytics bootcamp conducted by NoviTech R&D Private Limited on 7 June 2026.",
-      "redactionNote": "Certificate ID and third-party signatory blocks permanently redacted.",
+      "redactionNote": "Original signatures preserved; only verification QR code, certificate ID, or personal identifier is masked cleanly with metadata stripped.",
       "groupedVariantCount": 1
     },
     {
@@ -2856,7 +2856,7 @@
       "height": 848,
       "altText": "Forage Data Labeling Job Simulation Certificate of Completion dated 16 June 2026, with signature and verification codes redacted",
       "summary": "Completed practical job simulation modules in Batch Labeling & PII Awareness and Review, Quality Control & Iteration.",
-      "redactionNote": "Signature and Forage enrolment/user verification codes permanently redacted.",
+      "redactionNote": "Original signatures preserved; only verification QR code, certificate ID, or personal identifier is masked cleanly with metadata stripped.",
       "groupedVariantCount": 1
     },
     {
@@ -2866,7 +2866,7 @@
       "category": "engineering-bootcamps",
       "credentialType": "workshop-completion",
       "evidenceStatus": "document-inspected",
-      "redactionStatus": "redacted",
+      "redactionStatus": "cleared",
       "issuedDate": null,
       "dateLabel": "Date not printed · Issued to 'Krish Hitendra'",
       "sortDate": null,
@@ -2877,7 +2877,7 @@
       "height": 580,
       "altText": "BotCampus AI Agent Builder Workshop Certificate of Recognition issued to Krish Hitendra, with founder signature redacted",
       "summary": "Certificate of Recognition for attending the AI Agent Builder Workshop conducted by BotCampus AI (printed recipient: 'Krish Hitendra', no date printed).",
-      "redactionNote": "Founder signature permanently redacted; unprinted date and abbreviated recipient name preserved accurately.",
+      "redactionNote": "Institutional certificate preview with original signatures intact and EXIF/XMP metadata stripped.",
       "groupedVariantCount": 1
     },
     {
@@ -2898,7 +2898,7 @@
       "height": 651,
       "altText": "OVA and ORELSE AI/ML Internship Certificate of Completion for 20 July to 19 October 2026, with QR code and signature redacted",
       "summary": "Official 3-month Career Development Internship completion certificate on AI and Machine Learning under OVA with ORELSE Pvt. Ltd.",
-      "redactionNote": "Verification QR code, CEO signature, and registration IDs permanently redacted.",
+      "redactionNote": "Original signatures preserved; only verification QR code, certificate ID, or personal identifier is masked cleanly with metadata stripped.",
       "groupedVariantCount": 1
     },
     {
@@ -2919,7 +2919,7 @@
       "height": 651,
       "altText": "FlyRank AI Fluency structured training Certificate of Completion dated 13 September 2026, with signature and verification IDs redacted",
       "summary": "Completion certificate for the FlyRank AI Fluency curriculum (1 July – 13 September 2026).",
-      "redactionNote": "CEO signature, verification ID, and verification URL permanently redacted.",
+      "redactionNote": "Original signatures preserved; only verification QR code, certificate ID, or personal identifier is masked cleanly with metadata stripped.",
       "groupedVariantCount": 1
     },
     {
@@ -2940,7 +2940,7 @@
       "height": 651,
       "altText": "FlyRank Machine Learning Internship Certificate of Completion dated 3 September 2026, with signature and verification IDs redacted",
       "summary": "Completion certificate for the FlyRank Machine Learning internship track (1 July – 3 September 2026).",
-      "redactionNote": "CEO signature, verification ID, and verification URL permanently redacted.",
+      "redactionNote": "Original signatures preserved; only verification QR code, certificate ID, or personal identifier is masked cleanly with metadata stripped.",
       "groupedVariantCount": 1
     },
     {
@@ -2950,7 +2950,7 @@
       "category": "professional-experience",
       "credentialType": "internship-completion",
       "evidenceStatus": "document-inspected",
-      "redactionStatus": "redacted",
+      "redactionStatus": "cleared",
       "issuedDate": "2026-06-30",
       "dateLabel": "Issued 30 Jun 2026 · Internship 3–18 Jun 2026",
       "sortDate": "2026-06-30",
@@ -2961,7 +2961,7 @@
       "height": 650,
       "altText": "InAmigos Foundation Web Development Internship Certificate for 3 to 18 June 2026, with signature and registration IDs redacted",
       "summary": "Official Certificate of Internship for completing the remote Web Development Internship (3–18 June 2026).",
-      "redactionNote": "HR Operations Lead signature and corporate registration/Darpan/80G numbers permanently redacted.",
+      "redactionNote": "Institutional certificate preview with original signatures intact and EXIF/XMP metadata stripped.",
       "groupedVariantCount": 1
     }
   ],

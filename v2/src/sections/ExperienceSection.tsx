@@ -1,6 +1,5 @@
 import {
   getExperiencePrograms,
-  getExperienceSummaryStats,
   getSortedExperience,
   profileData,
 } from '../data/profile';
@@ -16,7 +15,6 @@ interface ExperienceSectionProps {
 
 export function ExperienceSection({ onOpenCredential }: ExperienceSectionProps) {
   const entries = getSortedExperience(profileData);
-  const stats = getExperienceSummaryStats(profileData);
   const programs = getExperiencePrograms(profileData);
 
   return (
@@ -28,26 +26,10 @@ export function ExperienceSection({ onOpenCredential }: ExperienceSectionProps) 
       <div className="v2-container">
         <SectionHeader
           headingId="experience-heading"
-          eyebrow="/ EXPERIENCE & TRAINING"
-          title="Engineering Internships & Applied AI Programs"
-          subtitle="Remote engineering internships alongside structured AI training, ordered chronologically with expandable technical context."
+          eyebrow="/ EXPERIENCE"
+          title="Experience & Training"
+          subtitle="Remote software, ML engineering internships, and applied AI programs."
         />
-
-        <div
-          className="v2-exp-summary-strip"
-          role="region"
-          aria-label="Experience and training summary counts"
-        >
-          <div className="v2-exp-summary-pill">
-            <strong>{stats.completedInternships}</strong> Completed Internships
-          </div>
-          <div className="v2-exp-summary-pill">
-            <strong>{stats.completedTrainings}</strong> Completed AI Training Program
-          </div>
-          <div className="v2-exp-summary-pill">
-            <strong>{stats.remoteCount}</strong> Remote Experiences
-          </div>
-        </div>
 
         <div className="v2-exp-grid">
           {entries.map((item) => (
@@ -68,24 +50,19 @@ export function ExperienceSection({ onOpenCredential }: ExperienceSectionProps) 
           >
             <div className="v2-card-top">
               <div>
-                <p className="v2-eyebrow" style={{ marginBottom: '0.25rem' }}>
-                  SHARED PROGRAM RECORD · {formatDateRange(program.periodStart, program.periodEnd)}
+                <p className="v2-eyebrow" style={{ marginBottom: '0.2rem' }}>
+                  {formatDateRange(program.periodStart, program.periodEnd)}
                 </p>
                 <h3 className="v2-card-title">{program.title}</h3>
               </div>
               <Badge tone="secondary">Combined ML + AI Fluency</Badge>
             </div>
 
-            <p className="v2-muted">
-              Consolidated outcomes documented across both FlyRank AI tracks (July 1 – September 13, 2026), reported once here to avoid double-counting shared program figures across individual cards.
-            </p>
-
             <div className="v2-flyrank-metrics-grid">
               {program.sharedMetrics.map((metric) => (
                 <div key={metric.label} className="v2-flyrank-metric-box">
                   <div className="v2-flyrank-metric-value">{metric.value}</div>
                   <div className="v2-flyrank-metric-label">{metric.label}</div>
-                  <p className="v2-flyrank-metric-detail">{metric.detail}</p>
                 </div>
               ))}
             </div>

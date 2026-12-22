@@ -47,16 +47,6 @@ export function generateValidatedPublicArtifacts(rawProfile, publicPolicy = {}) 
     leadership: [],
     projects: publicProfile.projects.map((p) => {
       if (!p.caseStudy) return p;
-      // Only NIGHTWATCH flagship card previews 4 metrics + architecture on initial homepage.
-      if (p.slug === 'nightwatch') {
-        return {
-          ...p,
-          caseStudy: {
-            metrics: p.caseStudy.metrics,
-            architecture: p.caseStudy.architecture,
-          },
-        };
-      }
       const { caseStudy: _omitted, ...rest } = p;
       return rest;
     }),

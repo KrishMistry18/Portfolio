@@ -8,10 +8,7 @@ import {
 } from '../../data/credentialSelectors';
 import { profileData } from '../../data/profile';
 import type { CredentialCategory, CredentialEntry } from '../../types/profile';
-import { resolvePublicAsset } from '../../utils/format';
-import { Badge } from '../ui/Badge';
 import { CredentialCard } from './CredentialCard';
-import { getCredentialTypeLabel, getCredentialTypeTone } from './credentialMeta';
 
 interface TrophyRoomGalleryProps {
   credentials: readonly CredentialEntry[];
@@ -34,20 +31,15 @@ export function TrophyRoomGallery({
   const [showAllDirectory, setShowAllDirectory] = useState(false);
   const credGridId = useId();
   const filterButtonRefs = useRef<(HTMLButtonElement | null)[]>([]);
-  const showcaseRef = useRef<HTMLDivElement | null>(null);
   const directoryRef = useRef<HTMLDivElement | null>(null);
   const toggleButtonRef = useRef<HTMLButtonElement | null>(null);
 
   const featuredHonors = credentials
     .filter((c) => c.featuredHonor)
-    .sort((a, b) => (a.honorRank ?? 99) - (b.honorRank ?? 99));
-  const showcaseItems = credentials
-    .filter((c) => (c.featuredHonor || c.featuredHighlight) && Boolean(c.previewImagePath))
-    .sort((a, b) => (a.honorRank ?? 99) - (b.honorRank ?? 99));
+    .sort((a, b) => (a.honorRank ?? 99) - (b.honorRank ?? 99))
+    .slice(0, 4);
 
   const honorIds = featuredHonors.map((h) => h.id);
-  const showcaseIds = showcaseItems.map((s) => s.id);
-
   const counts = getCredentialCategoryCounts(credentials);
   const summary = getCredentialSummaryStats(profileData, credentials);
   const {
@@ -82,13 +74,6 @@ export function TrophyRoomGallery({
     });
   };
 
-  const scrollShowcase = (direction: -1 | 1) => {
-    const track = showcaseRef.current;
-    if (!track) return;
-    const step = Math.max(260, Math.round(track.clientWidth * 0.72));
-    track.scrollBy({ left: direction * step, behavior: 'auto' });
-  };
-
   const handleTabKeyDown = (
     event: React.KeyboardEvent<HTMLButtonElement>,
     index: number
@@ -106,30 +91,26 @@ export function TrophyRoomGallery({
   return (
     <>
       <div
-        className="v2-exp-summary-strip"
+        className="v2-cred-summary-line"
         role="region"
-        aria-label="Credential inventory summary"
+        aria-label="Achievements and certifications summary"
       >
-        <div className="v2-exp-summary-pill">
+        <span>
           <strong>{summary.uniqueCredentials}</strong> Unique Credentials
-        </div>
-        <div className="v2-exp-summary-pill">
-          <strong>{summary.verifiedCompetitionAwards}</strong> Competition Award
-        </div>
-        <div className="v2-exp-summary-pill">
+        </span>
+        <span aria-hidden="true" className="v2-cred-summary-sep">·</span>
+        <span>
           <strong>{summary.courseCompletions}</strong> AI &amp; Cloud Courses
-        </div>
-        <div className="v2-exp-summary-pill">
+        </span>
+        <span aria-hidden="true" className="v2-cred-summary-sep">·</span>
+        <span>
           <strong>{summary.professionalCompletionCredentials}</strong> Experience Completions
-        </div>
-        <div className="v2-exp-summary-pill">
-          <strong>{summary.leadershipRecognitions}</strong> Leadership &amp; Service Records
-        </div>
+        </span>
       </div>
 
-      {/* Tier 1: Featured Honors */}
+      {/* Featured Achievements (4 highlighted honors) */}
       <div className="v2-trophy-tier" data-testid="featured-honors-tier">
-        <h3 className="v2-subsection-title">Featured Honors</h3>
+        <h3 className="v2-subsection-title">Featured Achievements</h3>
         <div className="v2-cred-featured-grid">
           {featuredHonors.map((honor) => (
             <CredentialCard
@@ -142,84 +123,7 @@ export function TrophyRoomGallery({
         </div>
       </div>
 
-      {/* Tier 2: Compact Manual Horizontal Showcase */}
-      <div className="v2-trophy-tier" data-testid="certificate-showcase-tier">
-        <div className="v2-showcase-head">
-          <div>
-            <h3 className="v2-subsection-title">Certificate Showcase</h3>
-            <p className="v2-muted" style={{ margin: '0.2rem 0 0', fontSize: '0.88rem' }}>
-              Highlighted certificate previews — scroll or step across items.
-            </p>
-          </div>
-          <div className="v2-showcase-controls" role="group" aria-label="Showcase scroll controls">
-            <button
-              type="button"
-              className="v2-btn v2-btn-secondary v2-showcase-btn"
-              onClick={() => scrollShowcase(-1)}
-              aria-label="Scroll showcase backward"
-              data-testid="showcase-prev"
-            >
-              ←
-            </button>
-            <button
-              type="button"
-              className="v2-btn v2-btn-secondary v2-showcase-btn"
-              onClick={() => scrollShowcase(1)}
-              aria-label="Scroll showcase forward"
-              data-testid="showcase-next"
-            >
-              →
-            </button>
-          </div>
-        </div>
-
-        <div
-          ref={showcaseRef}
-          tabIndex={0}
-          aria-label="Highlighted certificates horizontal exhibition"
-          className="v2-showcase-track"
-          onKeyDown={(e) => {
-            if (e.key === 'ArrowRight') {
-              e.preventDefault();
-              scrollShowcase(1);
-            } else if (e.key === 'ArrowLeft') {
-              e.preventDefault();
-              scrollShowcase(-1);
-            }
-          }}
-        >
-          {showcaseItems.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              className="v2-showcase-item"
-              data-testid={`showcase-item-${item.id}`}
-              onClick={(e) => onOpenViewer(item.id, e.currentTarget, showcaseIds)}
-            >
-              {item.previewImagePath ? (
-                <img
-                  src={resolvePublicAsset(item.previewImagePath)}
-                  alt={item.altText}
-                  width={item.width ?? 600}
-                  height={item.height ?? 420}
-                  loading="lazy"
-                  decoding="async"
-                  className="v2-showcase-img"
-                />
-              ) : null}
-              <div className="v2-showcase-caption">
-                <Badge tone={getCredentialTypeTone(item.credentialType)}>
-                  {getCredentialTypeLabel(item.credentialType)}
-                </Badge>
-                <span className="v2-showcase-title">{item.title}</span>
-                <span className="v2-mono-label">{item.dateLabel}</span>
-              </div>
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Tier 3: Certifications & Credentials Directory */}
+      {/* Complete Certificate Gallery with progressive disclosure */}
       <div className="v2-trophy-tier">
         <div
           ref={directoryRef}
@@ -228,11 +132,7 @@ export function TrophyRoomGallery({
         >
           <div className="v2-cred-dir-head">
             <div>
-              <h3 className="v2-subsection-title">Certifications &amp; Credentials</h3>
-              <p className="v2-muted" style={{ margin: '0.25rem 0 0' }}>
-                Co-issued bootcamp certificates are grouped per program; Anthropic Academy courses
-                and FlyRank coursework are tracked without double counting.
-              </p>
+              <h3 className="v2-subsection-title">Certificate Gallery</h3>
             </div>
             <p
               className="v2-cred-count-summary"

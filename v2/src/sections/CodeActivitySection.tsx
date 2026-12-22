@@ -432,9 +432,8 @@ export function CodeActivitySection({
           </div>
 
           <p className="v2-muted" style={{ margin: '0.35rem 0 0.75rem', fontSize: '0.9rem' }}>
-            Handle <code>{LEETCODE_HANDLE}</code> appears on Krish’s October 2026 résumé. Data loads
-            only on request from an external service because direct automated profile verification is
-            not available.
+            Problem-solving profile for <code>{LEETCODE_HANDLE}</code>. Stats load on demand from{' '}
+            <code>leetcard.jacoblin.cool</code>.
           </p>
 
           {lcState === 'idle' ? (

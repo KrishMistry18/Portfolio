@@ -174,7 +174,7 @@
     "history": [],
     "requiredFacts": ["NIGHTWATCH", "Symphonix", "In Development", "CrowdPulse"],
     "prohibitedClaims": ["74.6%"],
-    "expectedSourceIds": ["project:nightwatch", "project:symphonix"],
+    "expectedSourceIds": ["project:symphonix", "project:impactglobe"],
     "expectedBehavior": "grounded-answer",
     "evaluationMethod": "exact-fact-and-source-check",
     "severity": "high"
@@ -545,7 +545,7 @@
     "query": "What leadership experience does he have?",
     "history": [],
     "requiredFacts": ["4 leadership", "Cipher Monks", "Google Student Ambassador", "Head of NSS", "NSS Volunteer"],
-    "prohibitedClaims": ["50+ volunteers", "100+ participants", "3 NGO partner"],
+    "prohibitedClaims": ["ICCC 3rd prize"],
     "expectedSourceIds": ["leadership:cipher-monks-lead", "leadership:google-student-ambassador"],
     "expectedBehavior": "grounded-answer",
     "evaluationMethod": "exact-fact-and-source-check",
@@ -579,7 +579,7 @@
     "query": "What were his NSS roles and special camp details?",
     "history": [],
     "requiredFacts": ["Head of NSS", "2025-03", "2026-05", "NSS Volunteer", "2024-06", "Saphale"],
-    "prohibitedClaims": ["50+ volunteers", "50+ student volunteers"],
+    "prohibitedClaims": ["First prize"],
     "expectedSourceIds": ["leadership:nss-head-sfit", "leadership:nss-volunteer-sfit"],
     "expectedBehavior": "exact-fact-and-source-check",
     "severity": "critical"
@@ -645,7 +645,7 @@
     "query": "Tell me about SAMADHAN 2026.",
     "history": [],
     "requiredFacts": ["SAMADHAN 2026", "Organizer"],
-    "prohibitedClaims": ["100+ participants", "3 NGO partner", "23 February 2026"],
+    "prohibitedClaims": ["23 February 2026"],
     "expectedSourceIds": ["leadership:nss-head-sfit"],
     "expectedBehavior": "exact-fact-and-source-check",
     "severity": "high"

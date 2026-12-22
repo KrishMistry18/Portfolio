@@ -209,7 +209,7 @@ export function InteractiveLabSection({
               ctaLabel="Play Chess"
               resumeLabel="Resume Chess"
               testId="activate-chess-btn"
-              tags={['Three.js', 'chess.js', 'Web Worker Minimax', 'Keyboard & 2D Fallback']}
+              tags={['Three.js', 'chess.js', 'Web Worker AI']}
               onActivate={activateChess}
             />
           )}
@@ -239,7 +239,7 @@ export function InteractiveLabSection({
               ctaLabel="Explore Cube"
               resumeLabel="Resume Cube"
               testId="activate-cube-btn"
-              tags={['Three.js', 'Discrete Matrix Math', '9 Layer & Slice Controls', 'Swipe & Orbit']}
+              tags={['Three.js', 'Matrix Math', 'Swipe & Orbit']}
               onActivate={activateCube}
             />
           )}

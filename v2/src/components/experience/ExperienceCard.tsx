@@ -33,19 +33,15 @@ export function ExperienceCard({ item, onOpenCredential }: ExperienceCardProps) 
         ) : null}
 
         <div className="v2-exp-title-group">
-          <div className="v2-tag-row" style={{ marginBottom: '0.35rem' }}>
+          <div className="v2-card-top">
+            <h3 className="v2-card-title">{item.role}</h3>
             <Badge tone={isInternship ? 'primary' : 'secondary'}>
-              {isInternship ? 'Internship' : 'Structured AI Training'}
+              {isInternship ? 'Internship' : 'AI Training'}
             </Badge>
-            <Badge tone="success">
-              {item.status === 'completed' ? 'Completed' : 'Active'}
-            </Badge>
-            {item.mode ? <Badge tone="neutral">{item.mode}</Badge> : null}
           </div>
-          <h3 className="v2-card-title">{item.role}</h3>
           <p className="v2-card-sub">
             {item.company} · {formatDateRange(item.start, item.end)}
-            {item.durationLabel ? ` · ${item.durationLabel}` : ''}
+            {item.mode ? ` · ${item.mode}` : ''}
           </p>
         </div>
       </div>
@@ -53,23 +49,19 @@ export function ExperienceCard({ item, onOpenCredential }: ExperienceCardProps) 
       <p className="v2-exp-summary">{item.summary}</p>
 
       {item.capstoneTitle ? (
-        <div className="v2-exp-track-callout">
-          <span className="v2-meta-label">Accepted ML Capstone</span>
-          <p className="v2-exp-callout-text">{item.capstoneTitle}</p>
-        </div>
+        <p className="v2-exp-meta-inline">
+          <strong>Capstone:</strong> {item.capstoneTitle}
+        </p>
       ) : null}
 
       {typeof item.verifiedCourseCount === 'number' ? (
-        <div className="v2-exp-track-callout">
-          <span className="v2-meta-label">Program Coursework</span>
-          <p className="v2-exp-callout-text">
-            {item.verifiedCourseCount} Anthropic Academy courses completed within this track
-          </p>
-        </div>
+        <p className="v2-exp-meta-inline">
+          <strong>Coursework:</strong> {item.verifiedCourseCount} Anthropic Academy courses completed
+        </p>
       ) : null}
 
-      <div className="v2-tag-row" aria-label="Primary technologies and capabilities">
-        {item.technologies.map((tech) => (
+      <div className="v2-tag-row" aria-label="Primary technologies">
+        {item.technologies.slice(0, 4).map((tech) => (
           <Badge key={tech} tone="neutral">
             {tech}
           </Badge>
@@ -80,7 +72,7 @@ export function ExperienceCard({ item, onOpenCredential }: ExperienceCardProps) 
         <ExpandToggleButton
           expanded={expanded}
           controlsId={detailsId}
-          label={expanded ? 'Hide Engineering Details' : 'View Engineering Details'}
+          label={expanded ? 'Hide Details' : 'Details'}
           testId={`exp-expand-${item.id}`}
           onToggle={() => setExpanded((prev) => !prev)}
         />
@@ -92,7 +84,7 @@ export function ExperienceCard({ item, onOpenCredential }: ExperienceCardProps) 
             data-testid={`exp-cert-${item.id}`}
             onClick={(e) => onOpenCredential(item.completionCredentialId!, e.currentTarget)}
           >
-            View Completion Certificate
+            View Certificate
           </button>
         ) : null}
       </div>
@@ -109,9 +101,6 @@ export function ExperienceCard({ item, onOpenCredential }: ExperienceCardProps) 
             </p>
           ) : null}
 
-          <p className="v2-meta-label" style={{ marginBottom: '0.4rem' }}>
-            Engineering Contributions &amp; Workflow
-          </p>
           <ul className="v2-bullet-list">
             {item.highlights.map((bullet) => (
               <li key={bullet}>{bullet}</li>
@@ -119,22 +108,13 @@ export function ExperienceCard({ item, onOpenCredential }: ExperienceCardProps) 
           </ul>
 
           {item.capabilities && item.capabilities.length > 0 ? (
-            <div style={{ marginTop: '0.75rem' }}>
-              <p className="v2-meta-label" style={{ marginBottom: '0.35rem' }}>
-                Engineering Focus Areas
-              </p>
-              <div className="v2-tag-row">
-                {item.capabilities.map((cap) => (
-                  <Badge key={cap} tone="primary">
-                    {cap}
-                  </Badge>
-                ))}
-              </div>
+            <div className="v2-tag-row" style={{ marginTop: '0.75rem' }}>
+              {item.capabilities.map((cap) => (
+                <Badge key={cap} tone="primary">
+                  {cap}
+                </Badge>
+              ))}
             </div>
-          ) : null}
-
-          {item.documentStatusNote ? (
-            <p className="v2-exp-doc-note">{item.documentStatusNote}</p>
           ) : null}
         </div>
       ) : null}

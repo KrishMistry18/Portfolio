@@ -1,194 +1,92 @@
-import { useId, useState } from 'react';
-import { profileData, resolveCategoryEvidenceSummary, resolveSkillItemEvidence } from '../../data/profile';
-import type { SkillCategoryCatalog, SkillClassification } from '../../types/profile';
-import { Badge } from '../ui/Badge';
-import { Card, ExpandToggleButton } from '../ui/Card';
+import type { SkillCatalogItem } from '../../types/profile';
+
+export type SkillAccent = 'blue' | 'sky' | 'emerald' | 'violet' | 'amber' | 'cyan' | 'slate';
+
+export interface SkillDomainGroup {
+  id: string;
+  title: string;
+  accent: SkillAccent;
+  items: SkillCatalogItem[];
+}
 
 interface SkillCategoryCardProps {
-  category: SkillCategoryCatalog;
-  classificationFilter: 'all' | SkillClassification;
+  group: SkillDomainGroup;
 }
 
-const EVIDENCE_BADGE_LABELS: Record<string, string> = {
-  'completed-project': 'Completed Project',
-  'in-development-prototype': 'In-Development Prototype',
-  internship: 'Internship',
-  'coursework-foundational': 'Coursework / Résumé',
-};
-
-function EvidenceLinks({
-  ev,
-  inDevSuffix,
-  labLabel,
-  withExpRole,
-}: {
-  ev: ReturnType<typeof resolveSkillItemEvidence>;
-  inDevSuffix: string;
-  labLabel: string;
-  withExpRole?: boolean;
-}) {
-  return (
-    <>
-      {ev.projects.map((proj) => (
-        <a
-          key={proj.slug}
-          href={`/work/${proj.slug}`}
-          className={`v2-evidence-link ${proj.status === 'in-development' ? 'is-indev' : ''}`}
-        >
-          {proj.name}
-          {proj.status === 'in-development' ? inDevSuffix : ''}
-        </a>
-      ))}
-      {ev.hasLab ? (
-        <a href="#lab" className="v2-evidence-link">
-          {labLabel}
-        </a>
-      ) : null}
-      {ev.experiences.map((exp) => (
-        <a key={exp.id} href="#experience" className="v2-evidence-link is-exp">
-          {withExpRole ? `${exp.company} (${exp.role})` : exp.company}
-        </a>
-      ))}
-    </>
-  );
-}
-
-export function SkillCategoryCard({
-  category,
-  classificationFilter,
-}: SkillCategoryCardProps) {
-  const [expanded, setExpanded] = useState(false);
-  const detailsId = useId();
-
-  const visibleItems =
-    classificationFilter === 'all'
-      ? category.items
-      : category.items.filter((item) => item.classification === classificationFilter);
-
-  if (visibleItems.length === 0) {
-    return null;
+function DomainGlyph({ id }: { id: string }) {
+  switch (id) {
+    case 'programming-languages':
+      return (
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+          <polyline points="16 18 22 12 16 6" />
+          <polyline points="8 6 2 12 8 18" />
+        </svg>
+      );
+    case 'frontend':
+      return (
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+          <rect width="20" height="14" x="2" y="3" rx="2" />
+          <line x1="8" x2="16" y1="21" y2="21" />
+          <line x1="12" x2="12" y1="17" y2="21" />
+        </svg>
+      );
+    case 'backend':
+      return (
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+          <rect width="20" height="8" x="2" y="2" rx="2" />
+          <rect width="20" height="8" x="2" y="14" rx="2" />
+        </svg>
+      );
+    case 'ai-ml':
+      return (
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+          <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+        </svg>
+      );
+    case 'databases':
+      return (
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+          <ellipse cx="12" cy="5" rx="9" ry="3" />
+          <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+          <path d="M3 12a9 3 0 0 0 18 0" />
+        </svg>
+      );
+    case 'mobile':
+      return (
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+          <rect width="14" height="20" x="5" y="2" rx="2" />
+          <path d="M12 18h.01" />
+        </svg>
+      );
+    default:
+      return (
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+          <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+        </svg>
+      );
   }
+}
 
-  const isFoundationalFilter = classificationFilter === 'foundational';
-  const filteredCategory: SkillCategoryCatalog = {
-    ...category,
-    items: visibleItems,
-  };
-  const evidence = isFoundationalFilter
-    ? { projects: [], hasLab: false, experiences: [] }
-    : resolveCategoryEvidenceSummary(filteredCategory, profileData);
-  const verifiedCount = visibleItems.filter((i) => i.classification === 'verified').length;
-  const foundationalCount = visibleItems.filter(
-    (i) => i.classification === 'foundational'
-  ).length;
-
+export function SkillCategoryCard({ group }: SkillCategoryCardProps) {
   return (
-    <Card className="v2-skill-card" data-testid={`skill-category-${category.id}`}>
-      <div className="v2-card-top">
-        <div>
-          <h3 className="v2-card-title">{category.title}</h3>
-        </div>
-        <div className="v2-tag-row">
-          {verifiedCount > 0 ? (
-            <Badge tone="primary">{verifiedCount} Verified</Badge>
-          ) : null}
-          {foundationalCount > 0 ? (
-            <Badge tone="neutral">{foundationalCount} Foundational</Badge>
-          ) : null}
-        </div>
+    <div
+      className={`v2-skill-group is-accent-${group.accent}`}
+      data-testid={`skill-category-${group.id}`}
+    >
+      <div className="v2-skill-group-head">
+        <span className="v2-skill-group-icon">
+          <DomainGlyph id={group.id} />
+        </span>
+        <h3 className="v2-skill-group-title">{group.title}</h3>
       </div>
 
-      <p className="v2-skill-summary">{category.capabilitySummary}</p>
-
-      <div className="v2-tag-row" aria-label={`${category.title} skills`}>
-        {visibleItems.map((item) => (
-          <span
-            key={item.id}
-            className={[
-              'v2-skill-chip',
-              item.classification === 'foundational' ? 'is-foundational' : 'is-verified',
-              item.kind === 'capability' ? 'is-capability' : '',
-            ]
-              .filter(Boolean)
-              .join(' ')}
-          >
-            <span>{item.name}</span>
-            {item.kind === 'capability' ? (
-              <span className="v2-skill-kind-tag">Capability</span>
-            ) : item.classification === 'foundational' ? (
-              <span className="v2-skill-kind-tag">Foundational</span>
-            ) : null}
+      <div className="v2-tag-row" aria-label={`${group.title} technologies`}>
+        {group.items.map((item) => (
+          <span key={item.id} className="v2-tech-pill">
+            {item.name}
           </span>
         ))}
       </div>
-
-      {!isFoundationalFilter &&
-      (evidence.projects.length > 0 || evidence.hasLab || evidence.experiences.length > 0) ? (
-        <div className="v2-skill-evidence-strip">
-          <span className="v2-meta-label">
-            Related Project &amp; Track Context (varies by skill):
-          </span>
-          <div className="v2-skill-evidence-links">
-            <EvidenceLinks
-              ev={{
-                ...evidence,
-                projects: evidence.projects.slice(0, 4),
-              }}
-              inDevSuffix=" (In Dev)"
-              labLabel="Interactive Lab"
-            />
-          </div>
-        </div>
-      ) : null}
-
-      <div className="v2-dir-expand-row">
-        <ExpandToggleButton
-          expanded={expanded}
-          controlsId={detailsId}
-          label={expanded ? 'Hide Evidence Mapping' : 'Show Evidence Mapping'}
-          testId={`skill-expand-${category.id}`}
-          onToggle={() => setExpanded((prev) => !prev)}
-        />
-      </div>
-
-      {expanded ? (
-        <div
-          id={detailsId}
-          className="v2-skill-evidence-drawer"
-          data-testid={`skill-details-${category.id}`}
-        >
-          <ul className="v2-skill-evidence-list">
-            {visibleItems.map((item) => {
-              const itemEv = resolveSkillItemEvidence(item, profileData);
-              return (
-                <li key={item.id} className="v2-skill-evidence-item">
-                  <div className="v2-skill-evidence-item-head">
-                    <strong>{item.name}</strong>
-                    <span className="v2-mono-label">
-                      {item.evidenceTypes
-                        .map((ev) => EVIDENCE_BADGE_LABELS[ev] ?? ev)
-                        .join(' · ')}
-                    </span>
-                  </div>
-                  <div className="v2-skill-evidence-item-refs">
-                    <EvidenceLinks
-                      ev={itemEv}
-                      inDevSuffix=" (In Development)"
-                      labLabel="Interactive Lab (#lab)"
-                      withExpRole
-                    />
-                    {item.evidenceNote ? (
-                      <span className="v2-muted" style={{ fontSize: '0.82rem' }}>
-                        {item.evidenceNote}
-                      </span>
-                    ) : null}
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      ) : null}
-    </Card>
+    </div>
   );
 }

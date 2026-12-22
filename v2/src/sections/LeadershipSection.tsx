@@ -24,9 +24,9 @@ export function LeadershipSection({ onOpenCredential }: LeadershipSectionProps) 
       <div className="v2-container">
         <SectionHeader
           headingId="leadership-heading"
-          eyebrow="/ LEADERSHIP & COMMUNITY IMPACT"
-          title="Student Engineering Leadership & Civic Impact"
-          subtitle="Leadership and community service roles across technical teams, campus ambassadorship, and University of Mumbai NSS."
+          eyebrow="/ LEADERSHIP"
+          title="Leadership & Community"
+          subtitle="Student engineering teams, campus developer programs, and university social outreach."
         />
 
         {loaded ? (

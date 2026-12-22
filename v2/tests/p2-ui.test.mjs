@@ -49,11 +49,13 @@ test('rendered P2 App preserves dynamic stats, Symphonix headings without audit 
   // Dynamic canonical counts rendered in Hero
   assert.match(html, /9\.2\/10 CGPA/);
   assert.match(html, /3 Internships/);
-  assert.match(html, /11 Projects/);
+  assert.match(html, /11 Completed/);
   assert.match(html, /Class of 2027/);
 
   // Symphonix professional headings & clean omission of internal audit phrasing
-  assert.match(html, /Symphonix — Intelligent GPU Inference &amp; Governance Stack/);
+  assert.match(html, /id="engineering-focus-heading"[^>]*>Symphonix<\/h2>/);
+  assert.match(html, /Single-GPU inference scheduling, policy gates, and tamper-evident audit/);
+  assert.equal(html.includes('Symphonix — Symphonix'), false);
   assert.match(html, /Prototype Architecture/);
   assert.match(html, /Current Development Focus/);
   assert.match(html, /Planned Capabilities/);

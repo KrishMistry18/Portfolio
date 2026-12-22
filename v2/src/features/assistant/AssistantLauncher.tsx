@@ -70,7 +70,7 @@ export function AssistantLauncher({
         </ChunkErrorBoundary>
       ) : null}
 
-      {!hiddenBehindModal ? (
+      {!(hiddenBehindModal || (open && isMobileSheet)) ? (
         <div className="v2-assistant-fab-wrap">
           <button
             ref={triggerRef}
