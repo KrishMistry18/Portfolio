@@ -3528,7 +3528,7 @@
                                     <span class="journey-v2-title">First Full-Stack Projects</span>
                                     <span class="journey-v2-date">2024</span>
                                 </div>
-                                <div class="journey-v2-org-row"><span class="journey-v2-org">EduCycle &amp; HeritageGuide</span></div>
+                                <div class="journey-v2-org-row"><span class="journey-v2-org">EduCycle</span></div>
                                 <ul class="journey-v2-points">
                                     <li>Turned academic knowledge into practical applications with backends, interactive maps, authentication, and API integrations.</li>
                                     <li>Collaborated with teammates across Git workflows, code reviews, and modular feature delivery.</li>
@@ -3706,6 +3706,39 @@
                     background: rgba(167, 139, 250, 0.22);
                     border-color: rgba(167, 139, 250, 0.65);
                     box-shadow: 0 6px 18px rgba(167, 139, 250, 0.18);
+                }
+
+                .symph-repo-btn.is-private {
+                    cursor: default;
+                    color: var(--text-secondary);
+                    background: rgba(255, 255, 255, 0.04);
+                    border-color: var(--border-bright);
+                }
+
+                .symph-repo-btn.is-private svg {
+                    color: #a78bfa;
+                }
+
+                .symph-repo-btn.is-private:hover {
+                    transform: none;
+                    background: rgba(255, 255, 255, 0.04);
+                    border-color: var(--border-bright);
+                    box-shadow: none;
+                }
+
+                .symph-desc {
+                    margin: 0 0 1.15rem;
+                    font-size: .92rem;
+                    line-height: 1.55;
+                    color: rgba(240, 240, 245, 0.84);
+                    max-width: 78ch;
+                }
+
+                .symph-note {
+                    margin: .85rem 0 0;
+                    font-family: 'DM Mono', monospace;
+                    font-size: .71rem;
+                    color: var(--text-secondary);
                 }
 
                 .symph-repo-btn:focus-visible {
@@ -3931,15 +3964,18 @@
                             <span class="symph-dot" aria-hidden="true"></span>
                             In Development
                         </span>
-                        <span class="symph-since">Since August 2026</span>
+                        <span class="symph-since">Started August 2026</span>
                     </div>
-                    <a href="https://github.com/KrishMistry18/Symphonix" class="symph-repo-btn" target="_blank" rel="noopener noreferrer">
-                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+                    <span class="symph-repo-btn is-private" aria-label="Symphonix is a private repository">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
                         </svg>
-                        <span>View Project ↗</span>
-                    </a>
+                        <span>Private Repository</span>
+                    </span>
                 </div>
+
+                <p class="symph-desc">Building a single-GPU AI inference and governance platform combining intelligent request scheduling, access control, policy enforcement, GPU admission checks and tamper-evident audit logging.</p>
 
                 <div class="symph-grid">
                     <div class="symph-card symph-blue">
@@ -3952,14 +3988,17 @@
                                 </svg>
                             </span>
                             <div>
-                                <h3 class="symph-card-title">Core Architecture</h3>
-                                <span class="symph-card-stage">Prototype Design</span>
+                                <h3 class="symph-card-title">Prototype Components</h3>
+                                <span class="symph-card-stage">Implemented</span>
                             </div>
                         </div>
                         <ul class="symph-list">
-                            <li>Intelligent GPU scheduling</li>
-                            <li>Inference policy gates</li>
-                            <li>Tamper-evident audit logs</li>
+                            <li>EDF request scheduling &amp; admission gates</li>
+                            <li>Role-based access control</li>
+                            <li>PII redaction &amp; prompt-injection checks</li>
+                            <li>Policy enforcement using OPA</li>
+                            <li>SHA-256 hash-chained audit logging</li>
+                            <li>Operations dashboard &amp; automated testing</li>
                         </ul>
                     </div>
 
@@ -3973,13 +4012,13 @@
                             </span>
                             <div>
                                 <h3 class="symph-card-title">Current Focus</h3>
-                                <span class="symph-card-stage">In Progress</span>
+                                <span class="symph-card-stage">In Development</span>
                             </div>
                         </div>
                         <ul class="symph-list">
-                            <li>Inference optimization</li>
-                            <li>Security &amp; governance</li>
-                            <li>Performance benchmarking</li>
+                            <li>Physical GPU LLM integration</li>
+                            <li>Live multi-service validation</li>
+                            <li>End-to-end performance benchmarking</li>
                         </ul>
                     </div>
 
@@ -3994,24 +4033,28 @@
                                 </svg>
                             </span>
                             <div>
-                                <h3 class="symph-card-title">What's Next</h3>
+                                <h3 class="symph-card-title">Future Scope</h3>
                                 <span class="symph-card-stage">Planned</span>
                             </div>
                         </div>
                         <ul class="symph-list">
                             <li>Multi-GPU orchestration</li>
                             <li>Scalable deployment</li>
-                            <li>Real-time monitoring</li>
                         </ul>
                     </div>
                 </div>
+
+                <p class="symph-note">Implemented components represent prototype subsystems currently under integration, not a production release.</p>
 
                 <div class="symph-tech-row" role="group" aria-label="Symphonix technologies">
                     <span class="symph-chip">Python</span>
                     <span class="symph-chip">FastAPI</span>
                     <span class="symph-chip">React</span>
-                    <span class="symph-chip">GPU Computing</span>
-                    <span class="symph-chip">AI Infrastructure</span>
+                    <span class="symph-chip">TypeScript</span>
+                    <span class="symph-chip">Redis</span>
+                    <span class="symph-chip">PostgreSQL</span>
+                    <span class="symph-chip">OPA</span>
+                    <span class="symph-chip">NVML</span>
                 </div>
             </div>
         </div>
@@ -4514,9 +4557,8 @@
                     </div>
                     <div class="exp-details" id="exp-details-ova" hidden>
                         <ul>
-                            <li>Contributed to the development of an AI/ML model for estimating CO₂ emissions in industrial furnace operations.</li>
-                            <li>Worked on emission estimation involving different materials, including wood, aluminium and plastic.</li>
-                            <li>Focused on applying machine learning to industrial sustainability and environmental compliance challenges.</li>
+                            <li>Contributed to an applied machine learning workflow for industrial carbon-emissions estimation.</li>
+                            <li>Supported environmental monitoring and regulatory compliance objectives through structured modeling.</li>
                             <li>Completed a three-month Career Development Internship Program in Artificial Intelligence and Machine Learning.</li>
                         </ul>
                     </div>
@@ -4919,30 +4961,24 @@
                             <a href="https://github.com/KrishMistry18/ImpactGlobe" class="proj-link" style="padding:0.42rem 0.8rem;font-size:0.78rem;white-space:nowrap;" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
                         </div>
                     </div>
-                    <div class="flagship-subtitle">For traders &amp; analysts who need geopolitical context without digging
-                        through 20 news tabs — a live intelligence layer that maps world events directly to Forex
-                        impact.</div>
+                    <div class="flagship-subtitle">ImpactGlobe is an interactive 3D/2D geospatial intelligence dashboard combining geopolitical event visualization, AI-generated intelligence summaries, financial market data and environmental monitoring.</div>
                     <ul class="flagship-points">
-                        <li>3D globe (Three.js + Leaflet) mapping live geopolitical events with severity tiers
-                            (Critical, High, Medium) and historical 24-hour replay.</li>
-                        <li>Gemini 2.0 Flash auto-generates structured news intelligence with direct Forex impact
-                            analysis (e.g., EUR/USD, XAU/USD).</li>
-                        <li>Real-time event tracking and live market panel powered by Next.js and Firebase — zero manual
-                            refresh needed.</li>
+                        <li>Three.js 3D globe and Leaflet 2D map with automatic WebGL-to-2D fallback, 24-hour historical event replay, and Firebase Firestore real-time synchronization.</li>
+                        <li>RSS ingestion supporting 23 public feeds with Gemini/Groq AI-generated summaries and Twelve Data Forex integration (indicative estimates, not verified predictions).</li>
+                        <li>Seven environmental overlays integrating Open-Meteo, USGS, and NASA EONET public feeds.</li>
                     </ul>
                     <div style="margin-bottom: 2rem;">
                         <h4
                             style="font-family: 'DM Mono', monospace; font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.05em;">
                             ⚙️ Hardest Technical Decision</h4>
-                        <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.6; margin: 0;">The
-                            trickiest challenge was syncing live geopolitical event data with Three.js globe rendering
-                            without causing frame drops. Solved it by debouncing Firebase listeners and batching DOM
-                            updates outside the animation loop.</p>
+                        <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.6; margin: 0;">Keeping live geospatial synchronization responsive on the 3D globe while remaining usable on devices without reliable WebGL. Solved by debouncing Firestore updates, batching DOM changes outside the render loop, and adding an automatic fallback to Leaflet 2D.</p>
                     </div>
                     <div class="flagship-footer">
                         <div class="tags"><span class="tag tag-blue">Next.js</span><span
-                                class="tag tag-blue">TypeScript</span><span class="tag tag-blue">Three.js</span><span
-                                class="tag tag-green">Gemini AI</span><span class="tag tag-amber">Firebase</span></div>
+                                class="tag tag-blue">TypeScript</span><span class="tag tag-blue">React</span><span
+                                class="tag tag-blue">Three.js</span><span class="tag tag-blue">Leaflet</span><span
+                                class="tag tag-amber">Firebase</span><span class="tag tag-green">Gemini/Groq</span><span
+                                class="tag">Twelve Data</span></div>
                     </div>
                 </div>
             </div>
@@ -4954,28 +4990,21 @@
                     <div class="flagship-title-row" style="gap:.75rem;align-items:center;flex-wrap:wrap;">
                         <h3 class="flagship-title" style="font-size:clamp(1.75rem,2.2vw,2.05rem);margin:0;">HemiSphere</h3>
                         <div style="display:flex;align-items:center;gap:.45rem;flex-wrap:nowrap;flex-shrink:0;">
-                            <a href="https://hemisphere-dev.vercel.app/" class="proj-link" style="padding:0.42rem 0.8rem;font-size:0.78rem;white-space:nowrap;" target="_blank" rel="noopener noreferrer">Live Web ↗</a>
+                            <a href="https://hemisphere-dev.vercel.app/" class="proj-link" style="padding:0.42rem 0.8rem;font-size:0.78rem;white-space:nowrap;" target="_blank" rel="noopener noreferrer">Flutter Web Preview ↗</a>
                             <a href="https://github.com/KrishMistry18/Hemisphere" class="proj-link" style="padding:0.42rem 0.8rem;font-size:0.78rem;white-space:nowrap;" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
                         </div>
                     </div>
-                    <div class="flagship-subtitle">Urban communities lack fast, low-cost tools to report and act on
-                        safety hazards. HemiSphere puts AI-powered incident classification and CO₂ tracking directly in
-                        residents' hands — no cloud dependency needed.</div>
+                    <div class="flagship-subtitle">HemiSphere is a community safety and environmental awareness platform combining location-based incident reporting, neighborhood maps, community messaging and on-device mobile AI architecture.</div>
                     <ul class="flagship-points">
-                        <li>MobileNetV3 CNN (Transfer Learning) classifies accidents, construction hazards, and garbage
-                            from incident photos with on-device inference.</li>
-                        <li>Heuristic regression for real-time CO₂ emissions tracking — gives communities actionable
-                            environmental data locally.</li>
-                        <li>Flutter + Firebase Firestore backend with real-time sync across all community members.</li>
+                        <li>Flutter and Firebase Firestore for location-based incident reporting, community messaging, and interactive OpenStreetMap-based maps.</li>
+                        <li>Native Android TensorFlow Lite and MobileNetV3 classification, personal emissions tracking, and SOS functionality for supported native devices (not fully active in the web preview).</li>
+                        <li>AI-powered vehicle lookup is temporarily unavailable and is not presented as an active feature.</li>
                     </ul>
                     <div style="margin-bottom: 2rem;">
                         <h4
                             style="font-family: 'DM Mono', monospace; font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.05em;">
                             ⚙️ Hardest Technical Decision</h4>
-                        <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.6; margin: 0;">The
-                            key decision was choosing on-device inference (MobileNetV3) over a cloud API — this
-                            eliminated latency, worked offline, and kept sensitive incident photos off external servers.
-                            The tradeoff was a larger app bundle, offset with lazy loading.</p>
+                        <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.6; margin: 0;">Pairing Firebase-backed community features with native Android TensorFlow Lite/MobileNetV3 image classification introduced platform tradeoffs: mobile builds carry a larger model bundle, and native AI and SOS features are scoped separately from the deployed Flutter Web Preview.</p>
                     </div>
                     <div class="flagship-footer">
                         <div class="tags"><span class="tag tag-green">Flutter</span><span
@@ -5622,7 +5651,7 @@
                             <div class="proj-card-foot">
                                 <div class="proj-card-info">
                                     <div class="proj-card-name">HeritageGuide <span class="proj-award-chip">2nd · Colloquium '25</span></div>
-                                    <p class="proj-card-sub">Interactive map with routing &amp; site discovery.</p>
+                                    <p class="proj-card-sub">Heritage discovery, slot booking &amp; interactive maps.</p>
                                 </div>
                                 <button type="button" class="proj-mobile-toggle" aria-expanded="false" aria-controls="proj-drawer-heritageguide">
                                     <span>Details</span><span class="proj-chev" aria-hidden="true">▾</span>
@@ -5633,15 +5662,15 @@
                             <div class="proj-drawer-head">
                                 <div class="proj-drawer-title">HeritageGuide <span class="proj-award-chip">2nd · Colloquium '25</span></div>
                             </div>
-                            <p class="proj-drawer-sub">Heritage site discovery and multimodal route planning platform (HistoryGate).</p>
+                            <p class="proj-drawer-sub">Django &amp; Firebase Firestore travel companion (HistoryGate · IT for Good Governance Track, 2025).</p>
                             <ul class="proj-drawer-points">
-                                <li>Dynamic map integration using Leaflet and OpenStreetMap for accurate site discovery.</li>
-                                <li>Full-stack Django architecture handling secure slot booking, authentication, and routing.</li>
-                                <li>Firebase-backed real-time data flow for peak hour updates and visitor reviews.</li>
+                                <li>Leaflet &amp; OpenStreetMap with OSRM driving directions (optional Google Maps multi-mode routing).</li>
+                                <li>Pathfindr rule-based itinerary planner and Roamly keyword-based travel assistant.</li>
+                                <li>Django backend with Firebase Firestore for attraction slot booking with availability checks.</li>
                             </ul>
                             <div class="proj-drawer-decision">
                                 <h4>⚙️ Hardest Technical Decision</h4>
-                                <p>Integrated OpenRouteService APIs for fast multimodal routing and cached frequent routes in Redis to reduce API costs and latency.</p>
+                                <p>Used Leaflet and OpenStreetMap with OSRM driving directions by default while keeping Google Maps multi-mode routing optional and itinerary/assistant flows deterministic and rule-based.</p>
                             </div>
                             <div class="proj-drawer-tags">
                                 <span class="tag tag-green">Django 5</span>
